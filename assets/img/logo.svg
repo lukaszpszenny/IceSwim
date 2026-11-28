@@ -1,0 +1,15 @@
+<!-- Ice Swim — znak (własny, roboczy): kryształ lodu nad falą -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs><radialGradient id="g" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#1b5a86"/><stop offset="1" stop-color="#06182b"/></radialGradient></defs>
+  <circle cx="256" cy="256" r="256" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#6fd8ff" stroke-opacity=".35" stroke-width="6"/>
+  <g fill="none" stroke="#6fd8ff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="92" x2="256" y2="268"/>
+    <line x1="180" y1="136" x2="332" y2="224"/>
+    <line x1="332" y1="136" x2="180" y2="224"/>
+  </g>
+  <g fill="none" stroke="#eaf8ff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 340 q39 -42 78 0 t78 0 t78 0 t78 0"/>
+    <path d="M130 406 q31 -30 62 0 t62 0 t62 0 t62 0" stroke-opacity=".6"/>
+  </g>
+</svg>

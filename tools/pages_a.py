@@ -1,0 +1,55 @@
+"""Podstrony: wsparcie i polityka prywatności."""
+from common import EMAIL, prose
+
+def support():
+    inner = '''
+      <p>⟦Pytania, błąd, pomysł albo chęć dołączenia do bety — napisz. Odpowiadam osobiście.§A question, a bug, an idea or a wish to join the beta — write to me. I reply personally.⟧</p>
+      <div class="request-box" style="margin:24px 0">
+        <div class="mail-row"><a class="btn" href="mailto:@@MAIL@@?subject=Ice%20Swim">⟦Napisz e-mail§Send an email⟧</a><code class="mail">@@MAIL@@</code><button type="button" class="btn btn-ghost" data-copy="@@MAIL@@">⟦Kopiuj adres§Copy address⟧</button></div>
+        <p class="note">⟦W wiadomości podaj model zegarka i wersję aplikacji (gdy już będzie dostępna).§Please include your watch model and the app version (once available).⟧</p>
+      </div>
+      <h2>⟦Sklep Connect IQ§Connect IQ store⟧</h2>
+      <p><span class="btn btn-soon" role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span></p>
+      <p>⟦Ice Swim nie jest jeszcze opublikowana. Link do sklepu pojawi się na stronie głównej i tutaj.§Ice Swim is not published yet. The store link will appear on the home page and here.⟧</p>
+      <h2>⟦Beta§Beta⟧</h2>
+      <p>⟦Beta będzie instalowana ze sklepu Connect IQ (a nie ręcznym plikiem), żeby pola dodatkowe — poprawiony dystans, temperatura i miejsce — były widoczne w Garmin Connect. Napisz, podając model zegarka.§The beta will be installed through the Connect IQ store (not a manual file) so the additional fields — corrected distance, temperature and place — show up in Garmin Connect. Write to me with your watch model.⟧</p>
+      <h2>⟦Rozwiązywanie problemów§Troubleshooting⟧</h2>
+      <div class="faq">
+        <details><summary><h3>⟦Nie widzę poprawionego dystansu w Garmin Connect§I can't see the corrected distance in Garmin Connect⟧</h3></summary><p class="answer">⟦Connect pokazuje natywny dystans. Poprawiony dystans, temperaturę i miejsce szukaj w polach dodatkowych aktywności; zwykle pojawiają się po instalacji ze sklepu lub bety. W samej aplikacji statystyki liczą się z poprawionego dystansu.§Connect shows the native distance. Look for the corrected distance, temperature and place in the activity's additional fields; they usually appear after installing from the store or a beta. In the app itself the stats use the corrected distance.⟧</p></details>
+        <details><summary><h3>⟦Mojego zegarka nie ma na liście§My watch is not on the list⟧</h3></summary><p class="answer">⟦Napisz model — sprawdzę, czy ma Connect IQ 3.3+ i wystarczająco pamięci. Garmin Swim 2 nie obsługuje aplikacji.§Send me the model — I will check whether it has Connect IQ 3.3+ and enough memory. The Garmin Swim 2 does not support apps.⟧</p></details>
+        <details><summary><h3>⟦Ekran dotykowy nie reaguje w wodzie§The touchscreen does not respond in the water⟧</h3></summary><p class="answer">⟦To zamierzone zachowanie wielu zegarków podczas pływania. Ice Swim da się obsługiwać przyciskami. Dane wpisujesz po wyjściu z wody.§This is intended behaviour on many watches during swimming. Ice Swim can be used with buttons. You enter the data after leaving the water.⟧</p></details>
+        <details><summary><h3>⟦Nie widzę swoich miejsc na liście§My places are not in the list⟧</h3></summary><p class="answer">⟦Miejsca dopisujesz w ustawieniach aplikacji w Garmin Connect Mobile (do 24 znaków każde). Po zapisaniu zsynchronizuj zegarek.§Add places in the app settings in Garmin Connect Mobile (up to 24 characters each). Sync the watch after saving.⟧</p></details>
+        <details><summary><h3>⟦Czas w Garmin Connect jest dłuższy niż w Ice Swim§The time in Garmin Connect is longer than in Ice Swim⟧</h3></summary><p class="answer">⟦Zegar aktywności Garmin działa do zakończenia sesji, także podczas wpisywania danych. Ice Swim zatrzymuje własny stoper przy „Koniec” i to ten czas wchodzi do statystyk.§The Garmin activity clock runs until the session ends, including while you enter data. Ice Swim stops its own timer at “Finish” and that time feeds the stats.⟧</p></details>
+      </div>
+      <h2>⟦Bezpieczeństwo§Safety⟧</h2>
+      <p>⟦Pływanie w zimnej wodzie jest ryzykowne. Ice Swim nie jest wyrobem medycznym, nie ocenia Twojego stanu i nigdy nie mówi, jak długo możesz zostać w wodzie. Zadbaj o asekurację, a przy wątpliwościach zdrowotnych skonsultuj się z lekarzem.§Swimming in cold water is risky. Ice Swim is not a medical device, does not assess your condition and never tells you how long you can stay in the water. Arrange safety support and see a doctor if you have health concerns.⟧</p>
+    '''.replace("@@MAIL@@", EMAIL)
+    return prose("⟦Wsparcie i kontakt§Support and contact⟧", inner, "⟦Wsparcie§Support⟧")
+
+def privacy():
+    inner = '''
+      <p><em>⟦Ostatnia aktualizacja: 28 listopada 2026§Last updated: 28 November 2026⟧</em></p>
+      <h2>⟦Kto odpowiada§Who is responsible⟧</h2>
+      <p>⟦Autor aplikacji i strony: Łukasz Pszenny, Bydgoszcz, <a href="mailto:@@MAIL@@">@@MAIL@@</a>.§Author of the app and site: Łukasz Pszenny, Bydgoszcz, Poland, <a href="mailto:@@MAIL@@">@@MAIL@@</a>.⟧</p>
+      <h2>⟦Aplikacja Ice Swim§The Ice Swim app⟧</h2>
+      <ul>
+        <li>⟦Aplikacja działa na zegarku Garmin. Nie ma własnego serwera ani kont i <strong>nie wysyła Twoich danych do autora</strong>.§The app runs on your Garmin watch. It has no server or accounts and <strong>does not send your data to the author</strong>.⟧</li>
+        <li>⟦Dane pływania — czas, dystans (także poprawiony), temperatura wody, miejsce, a jeśli zegarek je mierzy, tętno i lokalizacja GPS — zapisują się na zegarku oraz w aktywności zapisanej w Garmin Connect, na zasadach <a href="https://www.garmin.com/privacy/" rel="noopener">Garmin</a>.§Swim data — time, distance (including the corrected one), water temperature, place and, if your watch measures them, heart rate and GPS location — is stored on the watch and in the activity saved to Garmin Connect, under <a href="https://www.garmin.com/privacy/" rel="noopener">Garmin's</a> terms.⟧</li>
+        <li>⟦Lista miejsc, którą wpisujesz w ustawieniach aplikacji w Garmin Connect Mobile, jest przechowywana przez Garmin jako ustawienie aplikacji i synchronizowana z zegarkiem.§The list of places you enter in the app settings in Garmin Connect Mobile is stored by Garmin as an app setting and synced to the watch.⟧</li>
+        <li>⟦Historia i statystyki są trzymane lokalnie na zegarku. Odinstalowanie aplikacji usuwa dane lokalne; aktywności w Garmin Connect usuwasz w Garmin Connect.§History and stats are kept locally on the watch. Uninstalling the app removes the local data; you delete activities in Garmin Connect itself.⟧</li>
+        <li>⟦Aplikacja nie zawiera reklam ani analityki.§The app contains no ads or analytics.⟧</li>
+      </ul>
+      <h2>⟦Strona internetowa§The website⟧</h2>
+      <ul>
+        <li>⟦Nie używa ciasteczek, trackerów, analityki ani zewnętrznych czcionek i skryptów. Niczego nie zapisuje w przeglądarce.§It uses no cookies, trackers, analytics, external fonts or scripts. It stores nothing in your browser.⟧</li>
+        <li>⟦Demonstracje na stronie liczą się w Twojej przeglądarce; wpisane wartości nigdzie nie są wysyłane.§The demos on the page run in your browser; the values you type are not sent anywhere.⟧</li>
+        <li>⟦Strona jest hostowana na zewnętrznej platformie (np. GitHub Pages), która może zapisywać standardowe logi techniczne, takie jak adres IP, na własnych zasadach.§The site is hosted on a third-party platform (e.g. GitHub Pages), which may keep standard technical logs such as IP addresses under its own policy.⟧</li>
+      </ul>
+      <h2>⟦Wiadomości e-mail§Emails⟧</h2>
+      <p>⟦Jeśli napiszesz na podany adres, użyję Twojego adresu i treści wyłącznie do odpowiedzi. Na prośbę usunę korespondencję.§If you write to the address above I will use your address and message only to reply. I will delete the correspondence on request.⟧</p>
+      <h2>⟦Twoje prawa§Your rights⟧</h2>
+      <p>⟦Autor nie przechowuje danych z aplikacji, więc nie ma czego udostępniać ani usuwać po swojej stronie. W sprawach dotyczących korespondencji napisz na adres kontaktowy.§The author does not hold data from the app, so there is nothing to export or delete on his side. For anything about correspondence, write to the contact address.⟧</p>
+      <h2>⟦Zmiany§Changes⟧</h2>
+      <p>⟦Jeśli aplikacja zacznie zbierać więcej danych (np. gdy pojawi się aplikacja towarzysząca), ta polityka zostanie zaktualizowana przed wydaniem.§If the app starts collecting more data (for example a companion app), this policy will be updated before release.⟧</p>
+    '''.replace("@@MAIL@@", EMAIL)
+    return prose("⟦Polityka prywatności§Privacy policy⟧", inner, "⟦Polityka prywatności§Privacy policy⟧")

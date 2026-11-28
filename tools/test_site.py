@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Test dymny strony (Playwright + Chrome): interakcje, wideo, błędy konsoli, martwe linki wewnętrzne.
+Wymaga serwera:  python -m http.server 8765  w katalogu strony."""
+import re, sys, pathlib, urllib.request
+from playwright.sync_api import sync_playwright
+BASE = "http://127.0.0.1:8765/"; ROOT = pathlib.Path(__file__).resolve().parent.parent
+ok = True
+def check(name, cond, info=""):
+    global ok; ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name, info if not cond else "")
+errs = []
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
+    for lang, path in (("pl", ""), ("en", "en/")):
+        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.goto(BASE + path, wait_until="networkidle"); T = lang
+        def iw(v):
+            pg.fill("#temp-num", str(v)); return pg.inner_text("#temp-out")
+        check(f"[{T}] IWSA -1 → A", "A" in iw(-1) and "−2" not in iw(-1)[:3])
+        check(f"[{T}] IWSA 0 → A / B", "A / B" in iw(0))
+        check(f"[{T}] IWSA 2.4 → B", iw(2.4).startswith("B"))
+        check(f"[{T}] IWSA 7 → C", iw(7).startswith("C"))
+        check(f"[{T}] IWSA 12 → poza zakresem", iw(12).startswith("?"))
+        pg.click("#tab-pace")
+        pg.fill("#pace-time", "3:48"); check(f"[{T}] tempo 250 m / 3:48 = 1:31", "1:31" in pg.inner_text("#pace-out"))
+        pg.fill("#pace-real", "287"); check(f"[{T}] korekta 287 m → 1:19", "1:19" in pg.inner_text("#pace-out"), pg.inner_text("#pace-out"))
+        pg.click("#dist-chips button[data-d='1000']"); pg.fill("#pace-real", ""); pg.fill("#pace-time", "26:00")
+        check(f"[{T}] limit 25:00 przekroczony", ("25:00" in pg.inner_text("#pace-out")) and ("Powyżej" in pg.inner_text("#pace-out") or "Over" in pg.inner_text("#pace-out")))
+        pg.click("#tab-stats"); pg.wait_for_selector("#chart circle")
+        n = pg.locator("#chart circle").count(); pg.locator("#chart circle").nth(3).click()
+        check(f"[{T}] wykres: {n} punktów, klik pokazuje szczegóły", n == 8 and "°C" in pg.inner_text("#chart-out"))
+        pg.click("#chart-dist button[data-d='500']"); check(f"[{T}] wykres 500 m", pg.locator("#chart circle").count() == 8)
+        pg.click("[data-bezel='fenix']"); check(f"[{T}] przełącznik fēnix", "fenix" in pg.get_attribute(".shot img", "src"))
+        pg.click("[data-bezel='venu']")
+        pg.locator(".shot button").nth(2).scroll_into_view_if_needed(); pg.locator(".shot button").nth(2).click()
+        check(f"[{T}] lightbox otwarty", pg.evaluate("document.getElementById('lightbox').open"))
+        c1 = pg.inner_text("#lb-cap"); pg.click("#lb-next"); c2 = pg.inner_text("#lb-cap"); check(f"[{T}] lightbox następny", c1 != c2)
+        pg.keyboard.press("Escape"); check(f"[{T}] lightbox Esc", not pg.evaluate("document.getElementById('lightbox').open"))
+        pg.fill("#model-q", "venu 3"); check(f"[{T}] sprawdzarka Venu 3", pg.locator("#model-list li").count() >= 1)
+        pg.fill("#model-q", "swim 2"); check(f"[{T}] Swim 2 nieobsługiwany", pg.locator(".st-no").count() == 1)
+        pg.fill("#model-q", "xyz"); check(f"[{T}] brak modelu", pg.locator("#model-list li").count() == 0 and len(pg.inner_text("#model-out")) > 10)
+        d = pg.locator(".faq details").first; d.locator("summary").click(); check(f"[{T}] FAQ rozwija", d.evaluate("e=>e.open"))
+        # wideo
+        pg.locator(".player").scroll_into_view_if_needed(); pg.click(".player-big")
+        pg.wait_for_timeout(2500); ct = pg.evaluate("document.querySelector('.player video').currentTime"); dur = pg.evaluate("document.querySelector('.player video').duration")
+        check(f"[{T}] wideo gra (t={ct:.1f}s, dł. {dur:.1f}s)", ct > 1 and 15 < dur < 25)
+        pg.click(".player-btn"); check(f"[{T}] wideo pauza", pg.evaluate("document.querySelector('.player video').paused"))
+        pg.close()
+    # mobile menu
+    m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True).new_page()
+    m.goto(BASE, wait_until="networkidle"); m.click(".menu summary"); check("[mobile] menu otwiera się", m.locator(".menu-panel").is_visible())
+    m.click(".menu-panel a >> nth=1"); m.wait_for_timeout(400); check("[mobile] menu zamyka się po kliknięciu", not m.locator(".menu-panel").is_visible())
+    check("[mobile] brak przewijania poziomego", m.evaluate("document.documentElement.scrollWidth") <= 390)
+    b.close()
+# martwe linki wewnętrzne i zasoby
+bad = []
+for f in ROOT.rglob("*.html"):
+    if ".git" in f.parts or "preview" in f.parts: continue
+    html = f.read_text(encoding="utf-8")
+    for m in re.finditer(r'(?:href|src|poster)="([^"#?]+)', html):
+        u = m.group(1)
+        if re.match(r"^(https?:|mailto:|data:|/)", u): continue
+        t = (f.parent / u).resolve()
+        if u.endswith("/") or t.is_dir(): t = t / "index.html"
+        if not t.exists(): bad.append((str(f.relative_to(ROOT)), u))
+    for m in re.finditer(r'href="[^"]*#([\w-]+)"', html):
+        pass
+check("brak martwych linków/zasobów wewnętrznych", not bad, bad[:10])
+check("brak błędów JS/konsoli", not errs, errs[:5])
+print("WYNIK:", "OK" if ok else "BŁĘDY"); sys.exit(0 if ok else 1)

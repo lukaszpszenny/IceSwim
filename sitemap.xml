@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/en/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/wsparcie.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/wsparcie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/support.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/en/support.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/wsparcie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/support.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/prywatnosc.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/prywatnosc.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/en/privacy.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/prywatnosc.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/poradnik/dystanse-icp-i-kategorie-iwsa.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/poradnik/dystanse-icp-i-kategorie-iwsa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/guides/icp-distances-and-iwsa-categories.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/en/guides/icp-distances-and-iwsa-categories.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/poradnik/dystanse-icp-i-kategorie-iwsa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/guides/icp-distances-and-iwsa-categories.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/poradnik/gps-w-wodzie-i-korekta-dystansu.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/poradnik/gps-w-wodzie-i-korekta-dystansu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/guides/gps-in-water-and-distance-correction.html"/>
+  </url>
+  <url>
+    <loc>https://lukaszpszenny.github.io/IceSwim/en/guides/gps-in-water-and-distance-correction.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/poradnik/gps-w-wodzie-i-korekta-dystansu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/guides/gps-in-water-and-distance-correction.html"/>
+  </url>
+</urlset>
