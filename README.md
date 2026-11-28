@@ -19,23 +19,22 @@ tożsamością (lodowy błękit, motyw torów pływackich i kryształu lodu).
 Wszystkie linki są względne, więc strona działa zarówno na domenie głównej, jak i jako projekt GitHub Pages (`użytkownik.github.io/IceSwim/`).
 Wyboru języka nie zapisujemy w przeglądarce — strona nie używa ciasteczek, localStorage ani trackerów.
 
-## Makiety do podmiany na prawdziwe zrzuty
+## Prawdziwe zrzuty z symulatora
 
-Wszystko, co pokazuje ekrany zegarka, to **MAKIETY** (oznaczone komentarzami `MOCKUP` w HTML i podpisem na stronie):
+Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice Swim v0.2.0, dane testowe, interfejs po polsku — strona EN używa tych samych zrzutów):
 
-* `assets/img/screens/<ekran>-<venu|fenix>-<pl|en>.webp` — 10 ekranów × 2 obudowy × 2 języki (źródła SVG: `assets/img/mockups-src/`).
-  Ekrany: `start, pool, distance, swim, finish, correct, temp, place, summary, stats`.
-* `assets/video/ice-swim-promo-<pl|en>.mp4` + `.jpg` (plakat) — film ~18 s złożony z makiet.
-* `assets/img/og-<pl|en>.jpg` — obraz do udostępniania (też z makiet).
+* `assets/img/screens/<ekran>-<venu|fenix>.webp` — 15 ekranów × 2 obudowy (Venu 2 Plus 416 px, fēnix 7 260 px), okrągła maska alfa.
+  Generuje je `tools/real_screens.py` ze źródeł `/workspace/ice-swim-app/media/{venu2plus,fenix7}/NN_*.png`.
+  Ekrany: `home, rodzaj, dystans, temperatura, bezpieczenstwo, plywanie, ostrzezenie75, limit, koniec, korekta, zapis, pb, historia, statystyki, ow`.
+* `assets/video/ice-swim-promo-<pl|en>.mp4` + `.jpg` (plakat) — film ~20 s ze zrzutów (`tools/make_video.py`, ffmpeg, ~0,4 MB).
+* `assets/img/og-<pl|en>.jpg` — obraz do udostępniania (`tools/brand.py`).
 
-Gdy pojawią się prawdziwe zrzuty z symulatora (np. z `/workspace/ice-swim-app/media/`): zapisz je jako 800×800 WebP pod **tymi samymi nazwami**
-i usuń napisy „makiety” z `tools/home_*.py` (szukaj „Makiety”/„mockups”), po czym uruchom `python tools/build_pages.py`.
-Prawdziwe nagranie z symulatora podmień pod nazwą `ice-swim-promo-*.mp4`.
+Status projektu: prototyp, testy w symulatorze, przed testami na zegarku. Strona nie ma przycisku sklepu (jest „wkrótce”).
 
 ## Narzędzia (opcjonalne, w `tools/`)
 
 * `build_pages.py` — generuje wszystkie `.html` (PL+EN) z jednego źródła; treść w `tools/home_*.py`, `pages_*.py`; składnia `⟦PL§EN⟧`.
-* `mockups.py` — rysuje makiety (SVG → WebP). `brand.py` — ikony, favicon, obraz OG. `make_video.py` — film z makiet (ffmpeg).
+* `real_screens.py` — zrzuty z symulatora → okrągłe WebP. `brand.py` — ikony, favicon, obraz OG. `make_video.py` — film ze zrzutów (ffmpeg).
 * `screenshots.py` — pełne zrzuty do `preview/`. `test_site.py` — test interakcji (Playwright).
   Wymagają `pip install playwright` i Chrome; serwer: `python -m http.server 8765`.
 

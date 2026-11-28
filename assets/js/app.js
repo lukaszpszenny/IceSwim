@@ -4,10 +4,9 @@
   var LANG = (document.documentElement.lang || "pl").slice(0, 2) === "en" ? "en" : "pl";
   var T = {
     pl: {
-      dec: ",", cat: { A: "Woda lodowa", B: "Woda mroźna", C: "Woda zimna" },
-      dists: "Dystanse IWSA w tej kategorii: ", dist450: " (450 m opcjonalnie)", dist1000: " (1000 m opcjonalnie)",
-      cats: "Kategoria ", border: "Na granicy kategorii (", borderTail: ") — o przypisaniu decyduje regulamin imprezy.",
-      below: "Poniżej −2 °C — poza zakresem kategorii IWSA.", above: "Powyżej +10 °C — poza zakresem kategorii IWSA.",
+      dec: ",", cat: { A: "Woda lodowa", B: "Woda mroźna", C: "Woda zimna", D: "Powyżej kategorii IWSA" },
+      cats: "Kategoria ", limit: "Orientacyjny limit w aplikacji: ", warn: "wibracja ostrzegawcza przy 75%: ", full: ", przy 100%: ", nolimit: "Brak limitu w aplikacji (powyżej +10 °C).", minu: " min",
+      note: "Granice jak w aplikacji: 0,0 °C = A, 5,0 °C = B, 10,0 °C = C.", out: "Poza zakresem temperatury w aplikacji (−2…15 °C).",
       sprint: "Sprint (do 100 m)", endurance: "Endurance (od 101 m)", pace: "Tempo", per100: " /100 m",
       limitOk: "Mieści się w limicie 25:00 w wodzie (zasady ICP, skrót).", limitOver: "Powyżej limitu 25:00 w wodzie z zasad ICP (skrót).",
       noTime: "Wpisz czas, np. 3:48.", badTime: "Nie rozumiem tego czasu. Wpisz mm:ss, np. 3:48.", diff: "Różnica względem dystansu z listy: ",
@@ -19,10 +18,9 @@
       close: "Zamknij", prev: "Poprzedni", next: "Następny"
     },
     en: {
-      dec: ".", cat: { A: "Ice water", B: "Freezing water", C: "Cold water" },
-      dists: "IWSA distances in this category: ", dist450: " (450 m optional)", dist1000: " (1000 m optional)",
-      cats: "Category ", border: "On the category border (", borderTail: ") — the event rules decide which one applies.",
-      below: "Below −2 °C — outside the IWSA categories.", above: "Above +10 °C — outside the IWSA categories.",
+      dec: ".", cat: { A: "Ice water", B: "Freezing water", C: "Cold water", D: "Above the IWSA categories" },
+      cats: "Category ", limit: "Indicative limit in the app: ", warn: "warning vibration at 75%: ", full: ", at 100%: ", nolimit: "No limit in the app (above +10 °C).", minu: " min",
+      note: "Boundaries as in the app: 0.0 °C = A, 5.0 °C = B, 10.0 °C = C.", out: "Outside the app's temperature range (−2…15 °C).",
       sprint: "Sprint (up to 100 m)", endurance: "Endurance (from 101 m)", pace: "Pace", per100: " /100 m",
       limitOk: "Within the 25:00 in-water limit (ICP rules, summary).", limitOver: "Over the 25:00 in-water limit from the ICP rules (summary).",
       noTime: "Enter a time, e.g. 3:48.", badTime: "I can't read that time. Use mm:ss, e.g. 3:48.", diff: "Difference from the list distance: ",
@@ -59,26 +57,26 @@
 
   /* 1) kategoria IWSA wg temperatury */
   var tRange = $("#temp-range"), tNum = $("#temp-num"), tOut = $("#temp-out"), tBig = $("#temp-big");
+  var LIM = { A: 8, B: 15, C: 30 };
   function iwsa() {
     var v = parseFloat(String(tNum.value).replace(",", "."));
     if (isNaN(v)) return;
     v = Math.round(v * 10) / 10;
     tBig.textContent = fmtNum(v, 1) + " °C";
     var html = "";
-    if (v < -2) html = '<span class="cat cat-X">?</span><h3>' + T.below + "</h3>";
-    else if (v > 10) html = '<span class="cat cat-X">?</span><h3>' + T.above + "</h3>";
+    if (v < -2 || v > 15) html = '<span class="cat cat-X">?</span><h3>' + T.out + "</h3>";
     else {
-      var c = v <= 0 ? "A" : v <= 5 ? "B" : "C";
-      var border = (v === 0) ? "A / B" : (v === 5) ? "B / C" : "";
-      var d = c === "A" ? "25, 50, 100, 200 m" : c === "B" ? "25, 50, 100, 200 m" + T.dist450 : "25, 50, 100, 200, 450 m" + T.dist1000;
-      html = '<span class="cat cat-' + c + '">' + (border || c) + "</span><h3>" + T.cats + (border || c) + " — " + T.cat[c] + "</h3><p>" + T.dists + d + ".</p>" +
-        (border ? "<p>" + T.border + border + T.borderTail + "</p>" : "");
+      var c = v <= 0 ? "A" : v <= 5 ? "B" : v <= 10 ? "C" : "D";
+      html = '<span class="cat cat-' + c + '">' + c + "</span><h3>" + T.cats + c + " — " + T.cat[c] + "</h3>";
+      if (c === "D") html += "<p>" + T.nolimit + "</p>";
+      else { var m = LIM[c]; html += "<p>" + T.limit + "<b>" + m + T.minu + "</b></p><p>" + T.warn + fmtTime(m * 45) + T.full + fmtTime(m * 60) + ".</p>"; }
+      html += "<p>" + T.note + "</p>";
     }
     tOut.innerHTML = html;
   }
   if (tRange) {
     tRange.addEventListener("input", function () { tNum.value = tRange.value; iwsa(); });
-    tNum.addEventListener("input", function () { var v = parseFloat(String(tNum.value).replace(",", ".")); if (!isNaN(v)) tRange.value = Math.max(-2.5, Math.min(11, v)); iwsa(); });
+    tNum.addEventListener("input", function () { var v = parseFloat(String(tNum.value).replace(",", ".")); if (!isNaN(v)) tRange.value = Math.max(-2, Math.min(15, v)); iwsa(); });
     iwsa();
   }
 
@@ -158,7 +156,7 @@
   $$("[data-bezel]").forEach(function (b) {
     b.addEventListener("click", function () {
       kind = b.dataset.bezel; $$("[data-bezel]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      shots.forEach(function (im) { im.src = im.dataset.base + "-" + kind + "-" + LANG + ".webp"; });
+      shots.forEach(function (im) { im.src = im.dataset.base + "-" + kind + ".webp"; });
     });
   });
   function show(i) {
@@ -193,18 +191,20 @@
   });
 
   /* sprawdzanie modelu zegarka */
+  // s = sprawdzony w symulatorze (v0.2.0), m = w manifeście, p = odłożony, n = nieobsługiwany
   var MODELS = [
-    ["Venu", "tbc"], ["Venu 2", "plan"], ["Venu 2 Plus", "plan"], ["Venu 2S", "plan"], ["Venu 3", "plan"], ["Venu 3S", "plan"], ["Venu 4", "plan"], ["Venu Sq", "plan"], ["Venu Sq 2", "plan"], ["Venu X1", "plan"],
-    ["Forerunner 55", "tbc"], ["Forerunner 165", "plan"], ["Forerunner 255", "plan"], ["Forerunner 265", "plan"], ["Forerunner 955", "plan"], ["Forerunner 965", "plan"], ["Forerunner 170", "plan"], ["Forerunner 570", "plan"], ["Forerunner 970", "plan"],
-    ["fēnix 6", "plan"], ["fēnix 6S", "plan"], ["fēnix 6X Pro", "plan"], ["fēnix 7", "plan"], ["fēnix 7S", "plan"], ["fēnix 7X", "plan"], ["fēnix 8", "plan"],
-    ["Swim 2", "no"]
+    ["Venu 2", "m"], ["Venu 2 Plus", "s"], ["Venu 2S", "m"], ["Venu 3", "m"], ["Venu 3S", "m"], ["Venu 4", "m"], ["Venu X1", "s"],
+    ["Forerunner 55", "s", "fr55"], ["Forerunner 165", "m", "fr165"], ["Forerunner 170", "m", "fr170"], ["Forerunner 255", "m", "fr255"], ["Forerunner 265", "m", "fr265"], ["Forerunner 570", "m", "fr570"], ["Forerunner 955", "m", "fr955"], ["Forerunner 965", "m", "fr965"], ["Forerunner 970", "s", "fr970"],
+    ["fēnix 6", "m"], ["fēnix 7", "s"], ["fēnix 8", "m"], ["fēnix 9", "m"], ["fēnix E", "m"],
+    ["Venu (1)", "p"], ["Venu Sq", "p"], ["Venu Sq 2", "p"],
+    ["Swim 2", "n"]
   ];
-  var ST = { pl: { plan: "Planowany", tbc: "Do potwierdzenia", no: "Nieobsługiwany" }, en: { plan: "Planned", tbc: "To be confirmed", no: "Not supported" } }[LANG];
-  var NOTE = { pl: { no: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", tbc: "Starszy model bez wybierania tekstu — wejdzie, jeśli pozwolą testy." }, en: { no: "Swim 2 only supports watch faces, not apps.", tbc: "Older model without text picker — included if testing allows." } }[LANG];
+  var ST = { pl: { s: "Sprawdzony w symulatorze", m: "W manifeście", p: "Odłożony", n: "Nieobsługiwany" }, en: { s: "Checked in simulator", m: "In the manifest", p: "Postponed", n: "Not supported" } }[LANG];
+  var NOTE = { pl: { n: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", p: "Odłożony na później — brak wyboru tekstu i mało przycisków.", s: "Zbudowany i przeklikany w symulatorze Garmin; test na zegarku dopiero przed nami.", m: "Jest w manifeście v0.2.0; jeszcze niesprawdzony w symulatorze ani na zegarku." }, en: { n: "Swim 2 only supports watch faces, not apps.", p: "Postponed — no text picker and few buttons.", s: "Built and clicked through in the Garmin simulator; a real-watch test is still ahead.", m: "In the v0.2.0 manifest; not yet checked in the simulator or on a watch." } }[LANG];
   function norm(s) { return s.toLowerCase().replace(/ē/g, "e").replace(/[^a-z0-9]+/g, ""); }
   var q = $("#model-q"), ql = $("#model-list");
   function renderModels() {
-    var n = norm(q.value), res = MODELS.filter(function (m) { return !n || norm(m[0]).indexOf(n) !== -1; });
+    var n = norm(q.value), res = MODELS.filter(function (m) { return !n || norm(m[0]).indexOf(n) !== -1 || (m[2] && m[2].indexOf(n) !== -1); });
     var out = $("#model-out");
     out.textContent = !n ? T.none2 : (res.length ? "" : T.nomatch);
     ql.innerHTML = res.map(function (m) { return '<li><span>' + m[0] + '</span><span class="st st-' + m[1] + '" title="' + (NOTE[m[1]] || "") + '">' + ST[m[1]] + "</span></li>"; }).join("");

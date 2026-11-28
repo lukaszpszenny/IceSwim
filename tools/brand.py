@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ikony, favicon i obraz OG dla Ice Swim (z assets/img/logo.svg i makiet zegarka)."""
+"""Ikony, favicon i obraz OG dla Ice Swim (z assets/img/logo.svg i zrzutów z symulatora)."""
 import pathlib
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -7,8 +7,8 @@ ROOT=pathlib.Path(__file__).resolve().parent.parent; IMG=ROOT/"assets/img"
 logo=(IMG/"logo.svg").read_text()
 def og_html(lang):
     P=lang=="pl"
-    watch=IMG/"screens"/f"swim-venu-{lang}.webp"
-    watch2=IMG/"screens"/f"distance-fenix-{lang}.webp"
+    watch=IMG/"screens"/f"plywanie-venu.webp"
+    watch2=IMG/"screens"/f"bezpieczenstwo-fenix.webp"
     return f'''<meta charset="utf-8"><body style="margin:0;width:1200px;height:630px;overflow:hidden;font-family:Inter,sans-serif;color:#eaf8ff;
     background:radial-gradient(900px 500px at 85% 20%,#1d6a99 0,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0d3a5e 0,transparent 55%),#04101d;position:relative">
     <div style="position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 58px,#6fd8ff 58px 60px)"></div>
@@ -17,9 +17,9 @@ def og_html(lang):
       <div style="font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.03em">{"Pływanie lodowe na zegarku Garmin" if P else "Ice swimming on your Garmin watch"}</div>
       <div style="margin-top:22px;font-size:24px;color:#9fc4d8">{"Dystanse Ice Cup, korekta dystansu, temperatura wody, miejsce i statystyki." if P else "Ice Cup distances, distance correction, water temperature, place and stats."}</div>
       <div style="margin-top:34px;display:inline-block;padding:12px 24px;border-radius:99px;border:2px solid #6fd8ff;color:#6fd8ff;font-size:24px;font-weight:700">{"Wkrótce w Connect IQ" if P else "Coming soon to Connect IQ"}</div></div>
-    <img src="{watch2.as_uri()}" style="position:absolute;right:290px;top:190px;width:300px;transform:rotate(-6deg);opacity:.95">
-    <img src="{watch.as_uri()}" style="position:absolute;right:30px;top:220px;width:350px;transform:rotate(5deg)">
-    <div style="position:absolute;right:30px;bottom:18px;font-size:15px;color:#7ea3b8">{"makieta ekranów" if P else "screen mockups"}</div></body>'''
+    <img src="{watch2.as_uri()}" style="position:absolute;right:290px;top:190px;width:300px;transform:rotate(-6deg);border-radius:50%;box-shadow:0 0 0 6px #1b2b3a">
+    <img src="{watch.as_uri()}" style="position:absolute;right:30px;top:220px;width:350px;transform:rotate(5deg);border-radius:50%;box-shadow:0 0 0 8px #1b2b3a">
+    <div style="position:absolute;right:30px;bottom:18px;font-size:15px;color:#7ea3b8">{"zrzuty z symulatora Garmin" if P else "Garmin simulator screenshots"}</div></body>'''
 def main():
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])

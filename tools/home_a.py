@@ -10,21 +10,29 @@ ICON = {
  "chart": '<path d="M4 4v16h16"/><path d="m8 15 3-4 3 2 4-6"/>',
  "swim": '<circle cx="16" cy="6" r="2"/><path d="m4 14 5-3 4 2 3-3M3 19c2 0 2-1.5 4-1.5S9 19 11 19s2-1.5 4-1.5S17 19 19 19s2-1 2-1"/>',
  "btn": '<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M19 8v3M19 14v2"/>',
+ "shield": '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.500 7-4.500 7-9V6z"/><path d="M12 8v5M12 16h.01"/>',
+ "bell": '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>',
+ "heart": '<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.600-7 10-7 10z"/>',
+ "trophy": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>',
+ "undo": '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
  "calm": '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>',
 }
 def card(icon, title, body):
     return '<article class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></div><h3>%s</h3><p>%s</p></article>' % (ICON[icon], title, body)
 
 CARDS = [
- ("pool", "Basen i otwarta woda§Pool and open water", "Dwa tryby pływania. Na basenie wybierasz długość toru (25, 50 lub własną) i zaliczasz długości przyciskiem; na otwartej wodzie GPS jest tylko podpowiedzią.§Two swim modes. In the pool you pick the lane length (25, 50 or custom) and count lengths with a button; in open water GPS is only a hint."),
- ("list", "Dystanse Ice Cup§Ice Cup distances", "Lista 25, 50, 100, 250, 500, 750 i 1000 m — tak jak w regulaminie ICP. Aplikacja pamięta ostatni wybór.§The list 25, 50, 100, 250, 500, 750 and 1000 m — as in the ICP rules. The app remembers your last choice."),
- ("ruler", "Ręczna korekta dystansu§Manual distance correction", "GPS na nadgarstku w wodzie bywa niedokładny. Po wyjściu ustawiasz faktyczny dystans — i to on liczy się w statystykach Ice Swim.§Wrist GPS can drift in water. After you get out you set the real distance — and that is what Ice Swim's stats use."),
- ("temp", "Temperatura wody§Water temperature", "Wpisujesz ją po pływaniu, w zakresie od −2 do 15 °C. Domyślnie podpowiada wartość z ostatniego pływania w tym miejscu.§You enter it after the swim, from −2 to 15 °C. By default it suggests the value from your last swim at that place."),
- ("pin", "Miejsce§Place", "Własna lista miejsc ustawiana w Garmin Connect Mobile; na zegarku wybierasz z listy jednym przyciskiem.§Your own list of places set in Garmin Connect Mobile; on the watch you pick from the list with one button."),
- ("chart", "Czas a temperatura§Time vs temperature", "Najlepszy czas na dystansie, wyniki w zbliżonej temperaturze i grupy IWSA A/B/C — z poprawionego dystansu i zatrzymanego czasu.§Best time at a distance, results at similar temperatures and IWSA groups A/B/C — from the corrected distance and the stopped time."),
- ("swim", "Zapis jako pływanie§Recorded as a swim", "Aktywność trafia do Garmin Connect jako pływanie (basen lub otwarta woda), z polami dodatkowymi: poprawiony dystans, temperatura, miejsce i czas.§The activity goes to Garmin Connect as a swim (pool or open water), with extra fields: corrected distance, temperature, place and time."),
- ("btn", "Sterowanie przyciskami§Button controls", "W wodzie dotyk bywa zablokowany, więc wszystko da się zrobić przyciskami. Przycisk Wstecz nie wyłączy aplikacji w trakcie pływania.§Touch is often locked in water, so everything works with buttons. The Back button will not exit the app mid-swim."),
- ("calm", "Bez presji§No pressure", "Aplikacja nie sędziuje, nie liczy oficjalnych punktów i nigdy nie namawia, żeby zostać w wodzie dłużej.§The app does not judge, does not count official points and never urges you to stay in the water longer."),
+ ("pool", "Basen i otwarta woda§Pool and open water", "Basen: długość 25, 50, 20, 33 m lub własna 10–100 m, długości zaliczasz przyciskiem. Otwarta woda: GPS jest tylko podpowiedzią.§Pool: lane length 25, 50, 20, 33 m or custom 10–100 m, lengths counted with a button. Open water: GPS is only a hint."),
+ ("list", "Dystanse Ice Cup§Ice Cup distances", "Lista 25, 50, 100, 250, 500, 750 i 1000 m jak w regulaminie ICP — albo „bez celu”. Aplikacja pamięta ostatni wybór.§The list 25, 50, 100, 250, 500, 750 and 1000 m as in the ICP rules — or “no target”. The app remembers your last choice."),
+ ("shield", "Ekran bezpieczeństwa IWSA§IWSA safety screen", "Przed wejściem: kategoria A/B/C/D z temperatury wody, orientacyjny limit czasu i przypomnienie o asekuracji. Można go wyłączyć w ustawieniach.§Before you enter: category A/B/C/D from the water temperature, an indicative time limit and a reminder to have safety cover. It can be switched off in the settings."),
+ ("bell", "Wibracja przy 75% i 100%§Vibration at 75% and 100%", "Zegarek wibruje przy 75% i 100% orientacyjnego limitu (A: 8 min, B: 15, C: 30), potem co minutę. Na basenie także po przepłynięciu planowanego dystansu.§The watch vibrates at 75% and 100% of the indicative limit (A: 8 min, B: 15, C: 30), then every minute. In the pool also when the planned distance is done."),
+ ("heart", "Tętno na żywo§Live heart rate", "Tętno z czujnika zegarka widać na ekranie pływania, a średnie zapisuje się w historii.§Heart rate from the watch sensor shows on the swim screen and the average is stored in the history."),
+ ("ruler", "Korekta po wyjściu z wody§Correction after the swim", "Dystans (krok 1 → 5 → 10 m przy przytrzymaniu), temperatura wody (0,1 → 0,5 → 1,0 °C, od −2 do 15 °C) i miejsce. Domyślna temperatura: z ostatniego pływania w tym miejscu, inaczej 2,0 °C.§Distance (step 1 → 5 → 10 m when held), water temperature (0.1 → 0.5 → 1.0 °C, from −2 to 15 °C) and place. Default temperature: from your last swim at that place, otherwise 2.0 °C."),
+ ("trophy", "Rekordy PB§Personal bests", "PB osobno dla dystansu, trybu (basen / otwarta woda) i kategorii temperatury: „NOWY REKORD”, „PB w kat. B”, „+0:05 do PB”. Liczą się pływania w ±10% planowanego dystansu.§PB separately for distance, mode (pool / open water) and temperature category: “NEW RECORD”, “PB in cat. B”, “+0:05 to PB”. Swims within ±10% of the planned distance count."),
+ ("chart", "Historia i statystyki§History and stats", "Do 100 ostatnich pływań oraz najlepszy czas ogółem i w każdej kategorii IWSA — z poprawionego dystansu i zatrzymanego czasu.§Up to 100 recent swims and the best time overall and in each IWSA category — from the corrected distance and the stopped time."),
+ ("pin", "Miejsce§Place", "Lista miejsc ustawiana w Garmin Connect Mobile (do 8, po 24 znaki) plus ostatnio użyte; na zegarku wybierasz z listy.§A list of places set in Garmin Connect Mobile (up to 8, 24 characters each) plus recently used; on the watch you pick from the list."),
+ ("undo", "„Zakończyć?” i „Wróć do pływania”§“Finish?” and “Back to swimming”", "Przycisk Wstecz w wodzie nie zamyka aplikacji — pyta „Zakończyć pływanie?” i zatrzymuje Twój czas. Na ekranie zapisu możesz zapisać, edytować, odrzucić albo wrócić do pływania.§The Back button in the water does not close the app — it asks “Finish the swim?” and freezes your time. On the save screen you can save, edit, discard or go back to swimming."),
+ ("btn", "Sterowanie przyciskami§Button controls", "Dotyk na ekranie pływania jest ignorowany (krople). Na Venu, gdy dotyk jest zablokowany: START = +, BACK = −, po 4 s bez ruchu wartość się zatwierdza.§Touch on the swim screen is ignored (water drops). On Venu with touch locked: START = +, BACK = −, and after 4 s idle the value is confirmed."),
+ ("swim", "Zapis jako pływanie§Recorded as a swim", "Aktywność trafia do Garmin Connect jako pływanie, z polami dodatkowymi: poprawiony dystans, temperatura, miejsce, czas pływania i planowany dystans.§The activity goes to Garmin Connect as a swim, with extra fields: corrected distance, temperature, place, swim time and planned distance."),
 ]
 def cards():
     return "".join(card(i, "⟦%s⟧" % t, "⟦%s⟧" % b) for i, t, b in CARDS)
@@ -34,9 +42,9 @@ def hero_how():
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="badge">⟦Aplikacja na zegarki Garmin · w przygotowaniu§Garmin watch app · in development⟧</span>
+          <span class="badge">⟦Prototyp v0.2.0 · testy w symulatorze§Prototype v0.2.0 · tested in the simulator⟧</span>
           <h1>Ice Swim</h1>
-          <p class="tagline">⟦Pływanie lodowe zapisane jak należy: dystans z listy Ice Cup, korekta dystansu, temperatura wody, miejsce i statystyki.§Ice swimming recorded properly: Ice Cup distances, distance correction, water temperature, place and stats.⟧</p>
+          <p class="tagline">⟦Pływanie lodowe zapisane jak należy: dystanse Ice Cup, ekran bezpieczeństwa IWSA, korekta dystansu, temperatura wody, rekordy PB i statystyki.§Ice swimming recorded properly: Ice Cup distances, IWSA safety screen, distance correction, water temperature, PB records and stats.⟧</p>
           <div class="cta-row">
             <span class="btn btn-xl btn-soon" role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span>
             <a class="btn btn-ghost" href="#demo">⟦Wypróbuj demo§Try the demo⟧</a>
@@ -45,18 +53,18 @@ def hero_how():
           <p class="byline">⟦Tworzy Łukasz Pszenny, pływak lodowy z Bydgoszczy i autor <a href="@@COLD@@pl/" rel="noopener">Cold Dip</a>.§Made by Łukasz Pszenny, an ice swimmer from Bydgoszcz, Poland, and the author of <a href="@@COLD@@" rel="noopener">Cold Dip</a>.⟧</p>
         </div>
         <div>
-          <!-- MOCKUP: makiety ekranów (assets/img/screens). Podmień na prawdziwe zrzuty z symulatora pod tymi samymi nazwami plików. -->
+          <!-- Prawdziwe zrzuty z symulatora Garmin (fēnix 7, Venu 2 Plus), wersja 0.2.0; źródło: tools/real_screens.py -->
           <div class="watch-stage">
-            <img class="w1" src="{{R}}assets/img/screens/distance-fenix-⟦pl§en⟧.webp" width="800" height="800" alt="⟦Makieta: wybór dystansu ICP na zegarku w stylu fēnix§Mockup: ICP distance picker on a fēnix-style watch⟧" decoding="async">
-            <img class="w2" src="{{R}}assets/img/screens/swim-venu-⟦pl§en⟧.webp" width="800" height="800" alt="⟦Makieta: ekran pływania z czasem i długościami na zegarku w stylu Venu§Mockup: swim screen with time and lengths on a Venu-style watch⟧" fetchpriority="high">
-            <img class="w3" src="{{R}}assets/img/screens/summary-venu-⟦pl§en⟧.webp" width="800" height="800" alt="⟦Makieta: podsumowanie pływania§Mockup: swim summary⟧" decoding="async">
+            <img class="w1" src="{{R}}assets/img/screens/bezpieczenstwo-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): ekran bezpieczeństwa IWSA przed wejściem§Simulator screenshot (fēnix 7): IWSA safety screen before entering⟧" decoding="async">
+            <img class="w2" src="{{R}}assets/img/screens/plywanie-venu.webp" width="416" height="416" alt="⟦Zrzut z symulatora (Venu 2 Plus): ekran pływania z czasem, długościami i tętnem§Simulator screenshot (Venu 2 Plus): swim screen with time, lengths and heart rate⟧" fetchpriority="high">
+            <img class="w3" src="{{R}}assets/img/screens/pb-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): podsumowanie z rekordem PB§Simulator screenshot (fēnix 7): summary with a personal best⟧" decoding="async">
           </div>
-          <p class="mock-cap">⟦Ilustracja — makiety ekranów. Zrzuty z symulatora Garmin pojawią się przed premierą.§Illustration — screen mockups. Garmin simulator screenshots will replace them before release.⟧</p>
+          <p class="mock-cap">⟦Prawdziwe zrzuty z symulatora Garmin (Venu 2 Plus, fēnix 7), wersja 0.2.0. Interfejs po polsku.§Real Garmin simulator screenshots (Venu 2 Plus, fēnix 7), version 0.2.0. Polish interface.⟧</p>
         </div>
       </div>
     </section>
     <div class="band"><div class="wrap"><ul class="chips">
-      <li>⟦Basen i otwarta woda§Pool and open water⟧</li><li>⟦Dystanse ICP 25–1000 m§ICP distances 25–1000 m⟧</li><li>⟦Korekta dystansu§Distance correction⟧</li><li>⟦Temperatura wody i miejsce§Water temperature and place⟧</li><li>Venu · Forerunner · fēnix</li>
+      <li>⟦Basen i otwarta woda§Pool and open water⟧</li><li>⟦Dystanse ICP 25–1000 m§ICP distances 25–1000 m⟧</li><li>⟦Ekran bezpieczeństwa IWSA§IWSA safety screen⟧</li><li>⟦Korekta dystansu§Distance correction⟧</li><li>⟦Rekordy PB§PB records⟧</li><li>Venu · Forerunner · fēnix</li>
     </ul></div></div>
 
     <section id="features"><div class="wrap">
@@ -70,20 +78,21 @@ def hero_how():
       <p class="sec-lead">⟦Od wyboru dystansu do zapisu — w jednym przepływie, na przyciskach.§From picking a distance to saving — in one flow, on buttons.⟧</p>
       <div class="howto-grid">
         <div>
-          <!-- MOCKUP VIDEO: film złożony z makiet (ffmpeg, tools/make_video.py). Podmień na nagranie z symulatora. -->
+          <!-- Film złożony ze zrzutów z symulatora Garmin (ffmpeg, tools/make_video.py). -->
           <div class="player">
-            <video src="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.mp4" poster="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.jpg" width="1280" height="720" preload="none" playsinline controls aria-label="⟦Film z makiet: Ice Swim od wyboru dystansu do zapisu§Mockup video: Ice Swim from distance selection to saving⟧"></video>
+            <video src="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.mp4" poster="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.jpg" width="1280" height="720" preload="none" playsinline controls aria-label="⟦Film ze zrzutów z symulatora: Ice Swim od wyboru dystansu do rekordu PB§Video from simulator screenshots: Ice Swim from distance selection to a personal best⟧"></video>
             <button class="player-big" type="button" aria-label="⟦Odtwórz film§Play video⟧"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
             <div class="player-ui"><button class="player-btn" type="button" aria-label="⟦Odtwórz§Play⟧"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="player-bar" tabindex="0" role="slider" aria-label="⟦Postęp filmu§Video progress⟧"><i></i></div><span class="player-time">0:00</span></div>
           </div>
-          <p class="player-cap">⟦Animacja z makiet ekranów (~18 s), bez prawdziwych wyników. Nagranie z symulatora zastąpi ją po testach.§Animation built from screen mockups (~18 s), no real results. A simulator recording will replace it after testing.⟧</p>
+          <p class="player-cap">⟦Animacja (~20 s) ze zrzutów z symulatora Garmin (Venu 2 Plus), wersja 0.2.0. Dane w zrzutach są testowe.§Animation (~20 s) built from Garmin simulator screenshots (Venu 2 Plus), version 0.2.0. The data in the screenshots is test data.⟧</p>
         </div>
         <ol class="steps">
-          <li>⟦<b>Wybierz tryb i dystans</b>: Basen lub Otwarta woda, potem dystans z listy ICP.§<b>Pick the mode and distance</b>: Pool or Open water, then a distance from the ICP list.⟧</li>
-          <li>⟦<b>Płyń</b>. Na basenie zaliczasz długości przyciskiem; w otwartej wodzie czas po prostu leci.§<b>Swim</b>. In the pool you count lengths with a button; in open water the time just runs.⟧</li>
-          <li>⟦<b>Koniec</b> zatrzymuje stoper aplikacji — wpisywanie na brzegu nie wydłuża Twojego czasu w statystykach.§<b>Finish</b> stops the app's timer — entering data on the shore does not lengthen your time in the stats.⟧</li>
-          <li>⟦<b>Skoryguj dystans</b>, wpisz temperaturę wody i wybierz miejsce.§<b>Correct the distance</b>, enter the water temperature and choose the place.⟧</li>
-          <li>⟦<b>Zapisz</b> i zobacz tempo oraz porównanie z poprzednim razem na tym dystansie.§<b>Save</b> and see the pace and comparison with your last time at this distance.⟧</li>
+          <li>⟦<b>Wybierz tryb, dystans, miejsce i temperaturę wody</b>: basen lub otwarta woda, dystans z listy ICP.§<b>Pick the mode, distance, place and water temperature</b>: pool or open water, a distance from the ICP list.⟧</li>
+          <li>⟦<b>Ekran bezpieczeństwa</b>: kategoria IWSA, orientacyjny limit czasu i przypomnienie o asekuracji.§<b>Safety screen</b>: IWSA category, an indicative time limit and a safety reminder.⟧</li>
+          <li>⟦<b>Płyń</b>: czas, długości i tętno. Wibracja przy 75% i 100% limitu.§<b>Swim</b>: time, lengths and heart rate. Vibration at 75% and 100% of the limit.⟧</li>
+          <li>⟦<b>„Zakończyć pływanie?”</b> zatrzymuje Twój czas — wpisywanie na brzegu go nie wydłuża.§<b>“Finish the swim?”</b> freezes your time — entering data on the shore does not extend it.⟧</li>
+          <li>⟦<b>Skoryguj dystans</b> i temperaturę wody. Na zapisie możesz też wrócić do pływania.§<b>Correct the distance</b> and water temperature. On the save screen you can also go back to swimming.⟧</li>
+          <li>⟦<b>Zapisz</b> i zobacz podsumowanie: tempo, PB w kategorii temperatury i różnicę do rekordu.§<b>Save</b> and see the summary: pace, PB in the temperature category and the gap to your record.⟧</li>
         </ol>
       </div>
     </div></section>

@@ -1,20 +1,25 @@
 """Strona główna, część 2: demo, galeria, zasady."""
 SHOTS = [
- ("start", "Start: basen albo otwarta woda§Start: pool or open water"),
- ("pool", "Długość basenu§Pool length"),
- ("distance", "Dystans z listy ICP§Distance from the ICP list"),
- ("swim", "Pływanie: czas i długości§Swimming: time and lengths"),
- ("finish", "Koniec: czas zatrzymany§Finish: time stopped"),
- ("correct", "Korekta dystansu§Distance correction"),
- ("temp", "Temperatura wody§Water temperature"),
- ("place", "Miejsce§Place"),
- ("summary", "Podsumowanie§Summary"),
- ("stats", "Czas vs temperatura§Time vs temperature"),
+ ("home", "Start: nowe pływanie, historia, statystyki§Start: new swim, history, stats"),
+ ("rodzaj", "Basen czy otwarta woda§Pool or open water"),
+ ("dystans", "Dystans z listy ICP§Distance from the ICP list"),
+ ("temperatura", "Temperatura wody i kategoria§Water temperature and category"),
+ ("bezpieczenstwo", "Ekran bezpieczeństwa IWSA§IWSA safety screen"),
+ ("plywanie", "Pływanie: czas, długości, tętno§Swimming: time, lengths, heart rate"),
+ ("ostrzezenie75", "Ostrzeżenie przy 75% limitu§Warning at 75% of the limit"),
+ ("limit", "Limit IWSA osiągnięty§IWSA limit reached"),
+ ("koniec", "Zakończyć pływanie?§Finish the swim?"),
+ ("korekta", "Korekta dystansu§Distance correction"),
+ ("zapis", "Zapis: zapisz, edytuj, wróć§Save: save, edit, go back"),
+ ("pb", "Podsumowanie z rekordem PB§Summary with a personal best"),
+ ("historia", "Historia pływań§Swim history"),
+ ("statystyki", "Statystyki: najlepszy w kategoriach§Stats: best in each category"),
+ ("ow", "Otwarta woda§Open water"),
 ]
 def shots():
     out = []
     for n, cap in SHOTS:
-        out.append('<figure class="shot"><button type="button" aria-label="⟦Powiększ§Enlarge⟧: ⟦%s⟧"><img src="{{R}}assets/img/screens/%s-venu-⟦pl§en⟧.webp" data-base="{{R}}assets/img/screens/%s" width="800" height="800" loading="lazy" decoding="async" alt="⟦Makieta ekranu§Screen mockup⟧: ⟦%s⟧"></button><figcaption>⟦%s⟧</figcaption></figure>' % (cap, n, n, cap, cap))
+        out.append('<figure class="shot"><button type="button" aria-label="⟦Powiększ§Enlarge⟧: ⟦%s⟧"><img src="{{R}}assets/img/screens/%s-venu.webp" data-base="{{R}}assets/img/screens/%s" width="416" height="416" loading="lazy" decoding="async" alt="⟦Zrzut z symulatora§Simulator screenshot⟧: ⟦%s⟧"></button><figcaption>⟦%s⟧</figcaption></figure>' % (cap, n, n, cap, cap))
     return "".join(out)
 
 def demo_gallery():
@@ -32,9 +37,9 @@ def demo_gallery():
           <div class="demo-grid">
             <div>
               <div class="field"><label class="f" for="temp-num">⟦Temperatura wody, °C§Water temperature, °C⟧</label><div class="temp-big" id="temp-big" aria-hidden="true">2,4 °C</div>
-                <input type="range" id="temp-range" min="-2.5" max="11" step="0.1" value="2.4" aria-label="⟦Temperatura wody§Water temperature⟧">
-                <input type="number" id="temp-num" min="-5" max="20" step="0.1" value="2.4" inputmode="decimal"></div>
-              <p class="note">⟦Kategorie wg zasad IWSA: A od −2 do 0 °C, B od 0 do +5 °C, C od +5 do +10 °C. To informacja, nie oficjalne narzędzie — ICP ma własne klasy.§Categories per IWSA rules: A from −2 to 0 °C, B from 0 to +5 °C, C from +5 to +10 °C. This is information, not an official tool — ICP has its own classes.⟧</p>
+                <input type="range" id="temp-range" min="-2" max="15" step="0.1" value="2.4" aria-label="⟦Temperatura wody§Water temperature⟧">
+                <input type="number" id="temp-num" min="-2" max="15" step="0.1" value="2.4" inputmode="decimal"></div>
+              <p class="note">⟦Tak ekran bezpieczeństwa w aplikacji dobiera kategorię i orientacyjny limit: A (−2…0 °C) 8 min, B (0…5 °C) 15 min, C (5…10 °C) 30 min, D (powyżej 10 °C) bez limitu. To podpowiedź, nie ocena Twojego stanu ani oficjalne narzędzie.§This is how the app's safety screen picks the category and an indicative limit: A (−2…0 °C) 8 min, B (0…5 °C) 15 min, C (5…10 °C) 30 min, D (above 10 °C) no limit. It is a hint, not an assessment of your condition nor an official tool.⟧</p>
             </div>
             <div class="result" id="temp-out" aria-live="polite"></div>
           </div>
@@ -70,11 +75,12 @@ def demo_gallery():
     <section id="gallery" class="alt"><div class="wrap">
       <div class="gallery-head">
         <div><h2 class="sec-title">⟦Na zegarku§On the watch⟧</h2>
-        <p class="sec-lead" style="margin:0">⟦Ekrany aplikacji — kliknij, żeby powiększyć. Makiety; prawdziwe zrzuty z symulatora dojdą przed premierą.§App screens — click to enlarge. Mockups; real simulator screenshots will be added before release.⟧</p></div>
+        <p class="sec-lead" style="margin:0">⟦Prawdziwe zrzuty z symulatora Garmin, wersja 0.2.0 — kliknij, żeby powiększyć. Przełącznik zmienia zegarek: Venu 2 Plus albo fēnix 7.§Real Garmin simulator screenshots, version 0.2.0 — click to enlarge. The switch changes the watch: Venu 2 Plus or fēnix 7.⟧</p></div>
         <div class="seg" role="group" aria-label="⟦Styl zegarka§Watch style⟧"><button type="button" data-bezel="venu" aria-pressed="true">Venu</button><button type="button" data-bezel="fenix" aria-pressed="false">fēnix</button></div>
       </div>
-      <!-- MOCKUP: makiety zegarka (SVG → WebP, tools/mockups.py). Podmień pliki w assets/img/screens/ na zrzuty z symulatora (te same nazwy). -->
+      <!-- Prawdziwe zrzuty z symulatora (tools/real_screens.py). -->
       <div class="shots">@@SHOTS@@</div>
+      <p class="shots-note">⟦Zrzuty pochodzą z symulatora, nie z zegarka. Dane na ekranach są testowe, a interfejs jest po polsku (aplikacja ma też angielski). Test na prawdziwym zegarku dopiero przed nami.§The screenshots come from the simulator, not a watch. The data on screen is test data and the interface is in Polish (the app also has English). A test on a real watch is still ahead.⟧</p>
     </div></section>
     <dialog class="lightbox" id="lightbox" aria-label="⟦Podgląd ekranu§Screen preview⟧"><div class="lb"><img id="lb-img" alt="" width="800" height="800"><p id="lb-cap"></p></div>
       <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="⟦Poprzedni§Previous⟧">‹</button><button class="lb-btn lb-next" id="lb-next" type="button" aria-label="⟦Następny§Next⟧">›</button><button class="lb-close" id="lb-close" type="button" aria-label="⟦Zamknij§Close⟧">×</button></dialog>
@@ -89,9 +95,9 @@ def demo_gallery():
             <tr><td>250 m</td><td>endurance</td></tr><tr><td>500 m</td><td>endurance</td></tr><tr><td>750 m</td><td>endurance</td></tr><tr><td>1000 m</td><td>endurance</td></tr></tbody></table></div>
           <p class="note">⟦Endurance — od 101 m; limit 25:00 w wodzie. Zegarek jest dozwolony, neopren nie.§Endurance — from 101 m; 25:00 limit in the water. A watch is allowed, a wetsuit is not.⟧</p></div>
         <div><h3 class="sub">⟦Kategorie IWSA§IWSA categories⟧</h3>
-          <div class="table-wrap"><table><thead><tr><th>⟦Kat.§Cat.⟧</th><th>⟦Woda§Water⟧</th><th>⟦Zakres§Range⟧</th></tr></thead><tbody>
-            <tr><td>A</td><td>⟦lodowa§ice⟧</td><td>−2 … 0 °C</td></tr><tr><td>B</td><td>⟦mroźna§freezing⟧</td><td>0 … +5 °C</td></tr><tr><td>C</td><td>⟦zimna§cold⟧</td><td>+5 … +10 °C</td></tr></tbody></table></div>
-          <p class="note">⟦Źródła: <a href="https://www.icp.org.pl/zasady" rel="noopener">icp.org.pl/zasady</a>, <a href="https://iwsa.me/winter-swimming-world-championship/rules/" rel="noopener">iwsa.me</a>. Więcej w <a href="{{link:g1}}">poradniku</a>.§Sources: <a href="https://www.icp.org.pl/zasady" rel="noopener">icp.org.pl/zasady</a>, <a href="https://iwsa.me/winter-swimming-world-championship/rules/" rel="noopener">iwsa.me</a>. More in the <a href="{{link:g1}}">guide</a>.⟧</p></div>
+          <div class="table-wrap"><table><thead><tr><th>⟦Kat.§Cat.⟧</th><th>⟦Woda§Water⟧</th><th>⟦Zakres§Range⟧</th><th>⟦Limit w aplikacji§App limit⟧</th></tr></thead><tbody>
+            <tr><td>A</td><td>⟦lodowa§ice⟧</td><td>−2 … 0 °C</td><td>8 min</td></tr><tr><td>B</td><td>⟦mroźna§freezing⟧</td><td>0 … +5 °C</td><td>15 min</td></tr><tr><td>C</td><td>⟦zimna§cold⟧</td><td>+5 … +10 °C</td><td>30 min</td></tr><tr><td>D</td><td>⟦powyżej kategorii§above the categories⟧</td><td>&gt; +10 °C</td><td>⟦brak§none⟧</td></tr></tbody></table></div>
+          <p class="note">⟦Źródła: <a href="https://www.icp.org.pl/zasady" rel="noopener">icp.org.pl/zasady</a>, <a href="https://iwsa.me/winter-swimming-world-championship/rules/" rel="noopener">iwsa.me</a>. Limity w aplikacji są tylko orientacyjne (to nie regulamin zawodów). Więcej w <a href="{{link:g1}}">poradniku</a>.§Sources: <a href="https://www.icp.org.pl/zasady" rel="noopener">icp.org.pl/zasady</a>, <a href="https://iwsa.me/winter-swimming-world-championship/rules/" rel="noopener">iwsa.me</a>. The limits in the app are indicative only (not competition rules). More in the <a href="{{link:g1}}">guide</a>.⟧</p></div>
       </div>
       <div class="callout" style="margin-top:22px">⟦<strong>Społeczność Ice Cup.</strong> Ice Swim powstaje z myślą o pływakach lodowych, także tych startujących w <a href="https://www.icp.org.pl" rel="noopener">Ice Cup Poland</a>. To niezależny projekt — nie jest oficjalną aplikacją ICP ani IWSA, nie sędziuje i nie liczy oficjalnych punktów.§<strong>The Ice Cup community.</strong> Ice Swim is made with ice swimmers in mind, including those racing in <a href="https://www.icp.org.pl" rel="noopener">Ice Cup Poland</a>. It is an independent project — not an official ICP or IWSA app, it does not judge and does not count official points.⟧</div>
     </div></section>
