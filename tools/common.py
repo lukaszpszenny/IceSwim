@@ -5,7 +5,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://lukaszpszenny.github.io/IceSwim/"   # ZAŁOŻENIE: repo nazywa się IceSwim — zmień, jeśli inaczej
 EMAIL = "lukasz.pszenny@gmail.com"                  # ten sam adres jest publicznie na stronie Cold Dip
 COLDDIP = "https://lukaszpszenny.github.io/ColdDip/"
-UPDATED = "2026-11-28"
+UPDATED = "2026-11-30"
+V = "20261130b"   # wersja assetów (cache-busting)
+EXTRA_LD = {}    # klucz strony -> funkcja(lang) zwracająca dodatkowe <script type="application/ld+json">
+
+def store_btns(cls="btn btn-xl", extra=""):
+    """Przycisk sklepu (ukryty, dopóki w assets/js/config.js nie ma storeUrl) + plakietka „wkrótce” (widoczna, dopóki go nie ma)."""
+    return ('<a class="%s" data-store hidden rel="noopener"%s>⟦Pobierz z Connect IQ Store§Get it on Connect IQ Store⟧</a>'
+            '<span class="%s btn-soon" data-store-soon role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span>') % (cls, extra, cls)
 
 PAGES = {
  "home":    {"pl": "index.html", "en": "en/index.html"},
@@ -48,10 +55,21 @@ def head(lang, key, cur):
               '"applicationCategory":"SportsApplication","operatingSystem":"Garmin Connect IQ","inLanguage":["pl","en"],'
               '"description":"%s","author":{"@type":"Person","name":"Łukasz Pszenny"}}</script>' % d.replace('"', "'"))
     loc = "pl_PL" if lang == "pl" else "en_US"
+    ld += EXTRA_LD[key](lang) if key in EXTRA_LD else ""
+    redirect = ""
+    if key == "home" and lang == "pl":
+        # pierwsza wizyta na polskiej stronie głównej: gdy przeglądarka nie ma polskiego, przejdź na /en/ (bez zapisu czegokolwiek;
+        # pomijamy roboty, wejścia z tej samej witryny i wybór zapamiętany po kliknięciu przełącznika języka)
+        redirect = ('<script>(function(){try{if(location.protocol==="file:"||/bot|crawl|spider|slurp|lighthouse|pagespeed|facebookexternalhit|preview/i.test(navigator.userAgent))return;'
+                    'if(localStorage.getItem("iceswim-lang"))return;if(document.referrer&&new URL(document.referrer).origin===location.origin)return;'
+                    'var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"pl"];'
+                    'for(var i=0;i<l.length;i++)if(/^pl([-_]|$)/i.test(String(l[i])))return;location.replace("en/"+location.search+location.hash);}catch(e){}})();</script>')
+    preload = f'<link rel="preload" as="image" type="image/webp" href="{R}assets/img/screens/plywanie-venu.webp" fetchpriority="high">' if key == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
+  {redirect}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{d}">
@@ -71,6 +89,10 @@ def head(lang, key, cur):
   <meta name="twitter:title" content="{t}">
   <meta name="twitter:description" content="{d}">
   <meta name="twitter:image" content="{og}">
+  <meta property="og:image:alt" content="{t}">
+  <meta name="apple-mobile-web-app-title" content="Ice Swim">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{SITE}sitemap.xml">
+  {preload}
   <link rel="canonical" href="{u(lang)}">
   <link rel="alternate" hreflang="pl" href="{u('pl')}">
   <link rel="alternate" hreflang="en" href="{u('en')}">
@@ -79,15 +101,16 @@ def head(lang, key, cur):
   <link rel="icon" type="image/png" href="{R}assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="{R}assets/img/apple-touch-icon.png">
   <link rel="manifest" href="{R}site.webmanifest">
-  <link rel="stylesheet" href="{R}assets/css/style.css?v=20261128a">
+  <link rel="stylesheet" href="{R}assets/css/style.css?v={V}">
   {ld}
 </head>
 '''
 
 NAV = [("features", "Funkcje§Features"), ("demo", "Demo§Demo"), ("gallery", "Na zegarku§On the watch"), ("rules", "Zasady§Rules"), ("watches", "Zegarki§Watches"), ("faq", "FAQ§FAQ")]
+NAV_MENU_EXTRA = [("notify", "Powiadom mnie / beta§Notify me / beta"), ("clubs", "Dla klubów§For clubs")]
 def header(lang):
     items = "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV)
-    items_menu = items + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'
+    items_menu = items + "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV_MENU_EXTRA) + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'
     cur_pl = ' aria-current="page"' if lang == "pl" else ""
     cur_en = ' aria-current="page"' if lang == "en" else ""
     return '''<body>
@@ -97,12 +120,12 @@ def header(lang):
     <div class="wrap">
       <a class="brand" href="{{link:home}}" aria-label="Ice Swim"><img src="{{R}}assets/img/logo.webp" width="36" height="36" alt="" decoding="async">Ice Swim</a>
       <nav class="nav" aria-label="⟦Główna nawigacja§Main navigation⟧">%s<a href="{{link:support}}">⟦Kontakt§Contact⟧</a></nav>
-      <span class="header-cta" title="⟦Przycisk sklepu pojawi się po publikacji§The store button will appear after release⟧">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span>
+      %s
       <div class="lang-switch" role="group" aria-label="Language / Język"><a href="{{ALTPL}}" hreflang="pl" lang="pl"%s>PL</a><a href="{{ALTEN}}" hreflang="en" lang="en"%s>EN</a></div>
       <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel">%s</div></details>
     </div>
   </header>
-''' % (items, cur_pl, cur_en, items_menu)
+''' % (items, store_btns('header-cta', ' target="_blank"').replace('class="header-cta btn-soon"', 'class="header-cta"'), cur_pl, cur_en, items_menu)
 
 def footer():
     return '''  <footer class="footer">
@@ -114,15 +137,22 @@ def footer():
       <p>⟦Poradnik: <a href="{{link:g1}}">Dystanse ICP i kategorie IWSA</a> · <a href="{{link:g2}}">GPS w wodzie i korekta dystansu</a> · <a href="{{link:privacy}}">Polityka prywatności</a> · <a href="{{link:support}}">Wsparcie</a>§Guides: <a href="{{link:g1}}">ICP distances and IWSA categories</a> · <a href="{{link:g2}}">GPS in water and distance correction</a> · <a href="{{link:privacy}}">Privacy policy</a> · <a href="{{link:support}}">Support</a>⟧</p>
       <p>⟦Tworzone przez autora <a href="%(cold)spl/" rel="noopener">Cold Dip</a> (morsowanie) — Ice Swim to osobna aplikacja do pływania.§By the author of <a href="%(cold)s" rel="noopener">Cold Dip</a> (cold-water dips) — Ice Swim is a separate app for swimming.⟧</p>
       <p class="fine">⟦Ice Swim jest niezależną aplikacją. Nie jest oficjalnym narzędziem ani produktem Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA ani Garmin Ltd. i nie jest z nimi powiązana. Garmin, Connect IQ, Venu, Forerunner i fēnix są znakami towarowymi Garmin Ltd. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza — pływanie w lodowatej wodzie niesie ryzyko; pływaj rozważnie i najlepiej nie sam.§Ice Swim is an independent app. It is not an official tool or product of Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA or Garmin Ltd., and is not affiliated with them. Garmin, Connect IQ, Venu, Forerunner and fēnix are trademarks of Garmin Ltd. The app is not a medical device and does not replace a doctor's advice — swimming in ice-cold water carries risk; swim sensibly and preferably not alone.⟧</p>
-      <p class="fine">⟦Ta strona nie używa ciasteczek, trackerów ani zewnętrznych skryptów i niczego nie zapisuje w przeglądarce.§This site uses no cookies, trackers or external scripts and stores nothing in your browser.⟧</p>
+      <p class="fine" data-counter-text="⟦Ta strona liczy wizyty anonimowo w GoatCounter — bez ciasteczek i bez danych osobowych; w przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.§This site counts visits anonymously with GoatCounter — no cookies and no personal data; it only remembers your language choice in the browser if you click the PL/EN switch.⟧">⟦Ta strona nie używa ciasteczek, trackerów ani zewnętrznych skryptów. <span data-privacy-site>W przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.</span>§This site uses no cookies, trackers or external scripts. <span data-privacy-site>It only remembers your language choice in the browser if you click the PL/EN switch.</span>⟧</p>
     </div>
   </footer>
-  <script src="{{R}}assets/js/app.js?v=20261128a"></script>
+  <script src="{{R}}assets/js/config.js?v=%(v)s"></script>
+  <script src="{{R}}assets/js/app.js?v=%(v)s"></script>
+  <script src="{{R}}assets/js/extras.js?v=%(v)s"></script>
 </body>
 </html>
-''' % {"mail": EMAIL, "cold": COLDDIP}
+''' % {"mail": EMAIL, "cold": COLDDIP, "v": V}
 
-def prose(title_html, inner, crumb):
+GUIDE_CTA = ('''<aside class="guide-cta"><h2>⟦Ice Swim na zegarku Garmin§Ice Swim on your Garmin watch⟧</h2>
+        <p>⟦Aplikacja Connect IQ dla pływaków lodowych — prototyp testowany w symulatorze.§A Connect IQ app for ice swimmers — a prototype tested in the simulator.⟧</p>
+        <div class="btn-row">''' + store_btns("btn", ' data-gc-event="klik-poradnik-sklep"') + '''<a class="btn btn-ghost" href="{{link:home#notify}}">⟦Powiadom mnie / zapis do bety§Notify me / join the beta⟧</a></div></aside>''')
+
+def prose(title_html, inner, crumb, cta=False):
+    inner = inner + ("\n      " + GUIDE_CTA if cta else "")
     return '''  <main id="main">
     <div class="wrap prose">
       <p class="crumbs"><a href="{{link:home}}">Ice Swim</a> › %s</p>

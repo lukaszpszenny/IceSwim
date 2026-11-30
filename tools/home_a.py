@@ -1,5 +1,5 @@
 """Strona główna, część 1: hero, funkcje, jak to działa."""
-from common import EMAIL, COLDDIP
+from common import EMAIL, COLDDIP, store_btns
 
 ICON = {
  "pool": '<path d="M3 8h18M3 13c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/>',
@@ -46,13 +46,19 @@ def hero_how():
           <h1>Ice Swim</h1>
           <p class="tagline">⟦Pływanie lodowe zapisane jak należy: dystanse Ice Cup, ekran bezpieczeństwa IWSA, korekta dystansu, temperatura wody, rekordy PB i statystyki.§Ice swimming recorded properly: Ice Cup distances, IWSA safety screen, distance correction, water temperature, PB records and stats.⟧</p>
           <div class="cta-row">
-            <span class="btn btn-xl btn-soon" role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span>
+            @@STORE@@
             <a class="btn btn-ghost" href="#demo">⟦Wypróbuj demo§Try the demo⟧</a>
           </div>
-          <p class="note">⟦Chcesz przetestować betę? <a href="{{link:support}}">Napisz do mnie</a>.§Want to test the beta? <a href="{{link:support}}">Write to me</a>.⟧</p>
+          <p class="search-note" data-store-note hidden>⟦Albo wyszukaj „Ice Swim” w aplikacji Connect IQ Store na telefonie — Ice Swim instaluje się z niej, nie z Google Play ani App Store.§Or search “Ice Swim” in the Connect IQ Store app on your phone — Ice Swim installs from it, not from Google Play or the App Store.⟧</p>
+          <p class="search-note" data-store-phone hidden>⟦Link otworzy się od razu w aplikacji Connect IQ Store.§The link opens straight in the Connect IQ Store app.⟧</p>
+          <div class="store-qr" data-store-desktop hidden><div class="qr-img" aria-hidden="false"></div><div><p>⟦Zeskanuj telefonem — strona aplikacji otworzy się w Connect IQ Store.§Scan with your phone — the app page opens in the Connect IQ Store.⟧</p><button type="button" class="btn btn-ghost btn-sm" data-copy-store>⟦Kopiuj link§Copy link⟧</button></div></div>
+          <p class="note">⟦Chcesz przetestować betę albo wiedzieć o premierze? <a href="#notify">Zostaw adres</a>.§Want to test the beta or hear about the release? <a href="#notify">Leave your email</a>.⟧</p>
           <p class="byline">⟦Tworzy Łukasz Pszenny, pływak lodowy z Bydgoszczy i autor <a href="@@COLD@@pl/" rel="noopener">Cold Dip</a>.§Made by Łukasz Pszenny, an ice swimmer from Bydgoszcz, Poland, and the author of <a href="@@COLD@@" rel="noopener">Cold Dip</a>.⟧</p>
         </div>
         <div>
+          <!-- Telefony: krótka pętla z prawdziwych zrzutów (tools/make_loop.py). Ładuje się tylko na wąskim ekranie (assets/js/extras.js). -->
+          <figure class="hero-loop"><video class="loop-video" data-src="{{R}}assets/video/ice-swim-loop.mp4" poster="{{R}}assets/video/ice-swim-loop.jpg" width="480" height="480" autoplay muted loop playsinline preload="none" aria-label="⟦Pętla ze zrzutów z symulatora: ekran bezpieczeństwa, pływanie, ostrzeżenie przy 75%, rekord PB§Loop of simulator screenshots: safety screen, swimming, warning at 75%, a personal best⟧"></video><figcaption>⟦Zrzuty z symulatora Garmin (Venu 2 Plus), v0.2.0.§Garmin simulator screenshots (Venu 2 Plus), v0.2.0.⟧</figcaption></figure>
+          <div class="hero-stage-wrap">
           <!-- Prawdziwe zrzuty z symulatora Garmin (fēnix 7, Venu 2 Plus), wersja 0.2.0; źródło: tools/real_screens.py -->
           <div class="watch-stage">
             <img class="w1" src="{{R}}assets/img/screens/bezpieczenstwo-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): ekran bezpieczeństwa IWSA przed wejściem§Simulator screenshot (fēnix 7): IWSA safety screen before entering⟧" decoding="async">
@@ -60,6 +66,7 @@ def hero_how():
             <img class="w3" src="{{R}}assets/img/screens/pb-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): podsumowanie z rekordem PB§Simulator screenshot (fēnix 7): summary with a personal best⟧" decoding="async">
           </div>
           <p class="mock-cap">⟦Prawdziwe zrzuty z symulatora Garmin (Venu 2 Plus, fēnix 7), wersja 0.2.0. Interfejs po polsku.§Real Garmin simulator screenshots (Venu 2 Plus, fēnix 7), version 0.2.0. Polish interface.⟧</p>
+          </div>
         </div>
       </div>
     </section>
@@ -67,13 +74,13 @@ def hero_how():
       <li>⟦Basen i otwarta woda§Pool and open water⟧</li><li>⟦Dystanse ICP 25–1000 m§ICP distances 25–1000 m⟧</li><li>⟦Ekran bezpieczeństwa IWSA§IWSA safety screen⟧</li><li>⟦Korekta dystansu§Distance correction⟧</li><li>⟦Rekordy PB§PB records⟧</li><li>Venu · Forerunner · fēnix</li>
     </ul></div></div>
 
-    <section id="features"><div class="wrap">
+    <section id="features" data-mfold="⟦Pokaż wszystkie funkcje§Show all features⟧"><div class="wrap">
       <h2 class="sec-title">⟦Co potrafi§What it does⟧</h2>
       <p class="sec-lead">⟦Zrobiona pod pływanie w zimnej wodzie — od basenu po przerębel. Ty decydujesz, ile płyniesz.§Built for swimming in cold water — from the pool to the ice hole. You decide how far you swim.⟧</p>
       <div class="features">@@CARDS@@</div>
     </div></section>
 
-    <section id="how" class="alt"><div class="wrap">
+    <section id="how" class="alt" data-mfold="⟦Pokaż wszystkie kroki§Show all steps⟧"><div class="wrap">
       <h2 class="sec-title">⟦Jak to działa§How it works⟧</h2>
       <p class="sec-lead">⟦Od wyboru dystansu do zapisu — w jednym przepływie, na przyciskach.§From picking a distance to saving — in one flow, on buttons.⟧</p>
       <div class="howto-grid">
@@ -97,4 +104,4 @@ def hero_how():
       </div>
     </div></section>
 '''
-    return h.replace("@@COLD@@", COLDDIP).replace("@@CARDS@@", cards())
+    return h.replace("@@STORE@@", store_btns("btn btn-xl")).replace("@@COLD@@", COLDDIP).replace("@@CARDS@@", cards())

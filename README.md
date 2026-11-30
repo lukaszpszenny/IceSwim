@@ -31,11 +31,17 @@ Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice S
 
 Status projektu: prototyp, testy w symulatorze, przed testami na zegarku. Strona nie ma przycisku sklepu (jest „wkrótce”).
 
+## Przełączniki i funkcje pod telefony
+
+`assets/js/config.js` — jedno miejsce na adres sklepu Connect IQ, GoatCounter, Supabase i blok „Postaw kawę” (domyślnie wszystko wyłączone). Opis, SQL i lista decyzji: `docs/KONFIGURACJA.md`.
+`assets/js/extras.js` — przycisk sklepu i link do aplikacji Connect IQ, kod QR na komputerze (`assets/js/qr.js`, Nayuki, MIT), pasek „pobierz” na telefonie, zwijanie długich sekcji, formularz „Powiadom mnie / beta”, kopiowanie, udostępnianie, pętla wideo w hero, opcjonalny licznik.
+Materiały dla klubów: `tools/make_share.py` (plakat A4 z QR + grafika 4:5), pętla hero: `tools/make_loop.py`.
+
 ## Narzędzia (opcjonalne, w `tools/`)
 
 * `build_pages.py` — generuje wszystkie `.html` (PL+EN) z jednego źródła; treść w `tools/home_*.py`, `pages_*.py`; składnia `⟦PL§EN⟧`.
 * `real_screens.py` — zrzuty z symulatora → okrągłe WebP. `brand.py` — ikony, favicon, obraz OG. `make_video.py` — film ze zrzutów (ffmpeg).
-* `screenshots.py` — pełne zrzuty do `preview/`. `test_site.py` — test interakcji (Playwright).
+* `screenshots.py` — pełne zrzuty do `preview/`; `screenshots_mobile.py` — zrzuty nowych elementów na telefonie i QR na komputerze. `test_site.py` (+ `test_mobile_features.py`) — test interakcji i funkcji pod telefony (Playwright).
   Wymagają `pip install playwright` i Chrome; serwer: `python -m http.server 8765`.
 
 ## Do uzupełnienia przed publikacją

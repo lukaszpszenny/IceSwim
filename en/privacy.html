@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy – Ice Swim</title>
   <meta name="description" content="Ice Swim does not collect personal data on its own server. Data stays on the watch and in Garmin Connect.">
@@ -21,6 +22,10 @@
   <meta name="twitter:title" content="Privacy policy – Ice Swim">
   <meta name="twitter:description" content="Ice Swim does not collect personal data on its own server. Data stays on the watch and in Garmin Connect.">
   <meta name="twitter:image" content="https://lukaszpszenny.github.io/IceSwim/assets/img/og-en.jpg">
+  <meta property="og:image:alt" content="Privacy policy – Ice Swim">
+  <meta name="apple-mobile-web-app-title" content="Ice Swim">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://lukaszpszenny.github.io/IceSwim/sitemap.xml">
+  
   <link rel="canonical" href="https://lukaszpszenny.github.io/IceSwim/en/privacy.html">
   <link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/prywatnosc.html">
   <link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/privacy.html">
@@ -29,7 +34,7 @@
   <link rel="icon" type="image/png" href="../assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261128a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130b">
   
 </head>
 <body>
@@ -39,9 +44,9 @@
     <div class="wrap">
       <a class="brand" href="./" aria-label="Ice Swim"><img src="../assets/img/logo.webp" width="36" height="36" alt="" decoding="async">Ice Swim</a>
       <nav class="nav" aria-label="Main navigation"><a href="./#features">Features</a><a href="./#demo">Demo</a><a href="./#gallery">On the watch</a><a href="./#rules">Rules</a><a href="./#watches">Watches</a><a href="./#faq">FAQ</a><a href="support.html">Contact</a></nav>
-      <span class="header-cta" title="The store button will appear after release">Connect IQ — coming soon</span>
+      <a class="header-cta" data-store hidden rel="noopener" target="_blank">Get it on Connect IQ Store</a><span class="header-cta" data-store-soon role="link" aria-disabled="true">Connect IQ — coming soon</span>
       <div class="lang-switch" role="group" aria-label="Language / Język"><a href="../prywatnosc.html" hreflang="pl" lang="pl">PL</a><a href="privacy.html" hreflang="en" lang="en" aria-current="page">EN</a></div>
-      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="./#features">Features</a><a href="./#demo">Demo</a><a href="./#gallery">On the watch</a><a href="./#rules">Rules</a><a href="./#watches">Watches</a><a href="./#faq">FAQ</a><a href="support.html">Contact</a></div></details>
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="./#features">Features</a><a href="./#demo">Demo</a><a href="./#gallery">On the watch</a><a href="./#rules">Rules</a><a href="./#watches">Watches</a><a href="./#faq">FAQ</a><a href="./#notify">Notify me / beta</a><a href="./#clubs">For clubs</a><a href="support.html">Contact</a></div></details>
     </div>
   </header>
   <main id="main">
@@ -62,7 +67,9 @@
       </ul>
       <h2>The website</h2>
       <ul>
-        <li>It uses no cookies, trackers, analytics, external fonts or scripts. It stores nothing in your browser.</li>
+        <li>It uses no cookies, trackers, ads or external fonts and scripts. In your browser it remembers <strong>only your language choice</strong> (localStorage), and only after you click the PL/EN switch. On a first visit to the Polish home page it checks your browser's language list locally and, if Polish is not on it, moves to the English version — nothing is sent anywhere.</li>
+        <li>Optional visit counter: the author may switch on GoatCounter (no cookies, no personal data; it counts visits and button clicks). When it is on, the footer of every page says so.</li>
+        <li>The “Notify me / beta” form by default only opens your mail app with a ready message — the page sends nothing itself. If the author later connects a database, the form will store your email address, watch family and model, an optional message, the language, the sub-page address and utm parameters — only to answer your request (a release notification or the beta). I will delete a submission on request.</li>
         <li>The demos on the page run in your browser; the values you type are not sent anywhere.</li>
         <li>The site is hosted on a third-party platform (e.g. GitHub Pages), which may keep standard technical logs such as IP addresses under its own policy.</li>
       </ul>
@@ -84,9 +91,11 @@
       <p>Guides: <a href="guides/icp-distances-and-iwsa-categories.html">ICP distances and IWSA categories</a> · <a href="guides/gps-in-water-and-distance-correction.html">GPS in water and distance correction</a> · <a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
       <p>By the author of <a href="https://lukaszpszenny.github.io/ColdDip/" rel="noopener">Cold Dip</a> (cold-water dips) — Ice Swim is a separate app for swimming.</p>
       <p class="fine">Ice Swim is an independent app. It is not an official tool or product of Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA or Garmin Ltd., and is not affiliated with them. Garmin, Connect IQ, Venu, Forerunner and fēnix are trademarks of Garmin Ltd. The app is not a medical device and does not replace a doctor's advice — swimming in ice-cold water carries risk; swim sensibly and preferably not alone.</p>
-      <p class="fine">This site uses no cookies, trackers or external scripts and stores nothing in your browser.</p>
+      <p class="fine" data-counter-text="This site counts visits anonymously with GoatCounter — no cookies and no personal data; it only remembers your language choice in the browser if you click the PL/EN switch.">This site uses no cookies, trackers or external scripts. <span data-privacy-site>It only remembers your language choice in the browser if you click the PL/EN switch.</span></p>
     </div>
   </footer>
-  <script src="../assets/js/app.js?v=20261128a"></script>
+  <script src="../assets/js/config.js?v=20261130b"></script>
+  <script src="../assets/js/app.js?v=20261130b"></script>
+  <script src="../assets/js/extras.js?v=20261130b"></script>
 </body>
 </html>

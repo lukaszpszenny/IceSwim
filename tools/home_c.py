@@ -1,5 +1,6 @@
 """Strona główna, część 3: ograniczenia, zegarki, status, poradniki, FAQ, kontakt."""
-from common import EMAIL, COLDDIP
+import json, re
+from common import EMAIL, COLDDIP, SITE, store_btns, sub_lang
 
 def faq_item(q, a):
     return '<details><summary><h3>⟦%s⟧</h3></summary><p class="answer">⟦%s⟧</p></details>' % (q, a)
@@ -17,6 +18,8 @@ FAQ = [
  ("Jak ustawię listę miejsc?§How do I set up my list of places?", "W ustawieniach aplikacji w Garmin Connect Mobile dopisujesz do 8 miejsc (do 24 znaków każde). Na zegarku wybierasz je z listy razem z ostatnio użytymi.§In the app settings in Garmin Connect Mobile you add up to 8 places (up to 24 characters each). On the watch you pick one from the list together with recently used ones."),
  ("Czy da się obsługiwać aplikację w wodzie i na zimnie?§Can I use the app in the water and in the cold?", "Tak. Na ekranie pływania dotyk jest ignorowany (krople), a START i BACK wystarczą. Na Venu, gdy dotyk jest zablokowany, działa tryb tylko na przyciskach: START = +, BACK = −, po 4 s bez ruchu wartość się zatwierdza. Korektę, temperaturę i miejsce ustawiasz po wyjściu z wody.§Yes. On the swim screen touch is ignored (water drops) and START and BACK are enough. On Venu with touch locked there is a button-only mode: START = +, BACK = −, and after 4 s idle the value is confirmed. You set the correction, temperature and place after leaving the water."),
  ("Czym różni się od Cold Dip?§How is it different from Cold Dip?", "<a href=\"@@COLD@@pl/\" rel=\"noopener\">Cold Dip</a> służy do morsowania i zimnych kąpieli. Ice Swim to osobna aplikacja do pływania w zimnej wodzie, z dystansami ICP i statystykami czas–temperatura.§<a href=\"@@COLD@@\" rel=\"noopener\">Cold Dip</a> is for cold-water dips. Ice Swim is a separate app for swimming in cold water, with ICP distances and time–temperature stats."),
+ ("Jak ją zainstaluję?§How will I install it?", "Po publikacji — z aplikacji Connect IQ Store na telefonie (nie z Google Play ani App Store). Link ze strony otwarty na telefonie przeniesie Cię od razu do tej aplikacji; na komputerze zeskanuj kod QR albo skopiuj link i wyślij go sobie na telefon. Na razie sklepu nie ma, więc przycisk jest oznaczony „wkrótce”.§After release — from the Connect IQ Store app on your phone (not from Google Play or the App Store). The link on this page opens straight in that app when you tap it on your phone; on a computer scan the QR code or copy the link and send it to your phone. There is no store listing yet, so the button says “coming soon”."),
+ ("Co dzieje się z adresem e-mail z formularza?§What happens to the email address from the form?", "Domyślnie formularz tylko otwiera Twój program pocztowy z gotową wiadomością — strona niczego sama nie wysyła. Adres służy wyłącznie do odpowiedzi na zgłoszenie (powiadomienie o premierze lub beta), bez newslettera. Na prośbę usunę korespondencję. Szczegóły: polityka prywatności.§By default the form only opens your mail app with a ready message — the page sends nothing itself. The address is used only to answer your request (a release notification or the beta), with no newsletter. I will delete the correspondence on request. Details: the privacy policy."),
  ("Jak dołączyć do bety?§How can I join the beta?", "Napisz na <a href=\"mailto:@@MAIL@@?subject=Ice%20Swim%20beta\">@@MAIL@@</a> i podaj model zegarka. Beta będzie instalowana ze sklepu Connect IQ.§Write to <a href=\"mailto:@@MAIL@@?subject=Ice%20Swim%20beta\">@@MAIL@@</a> and include your watch model. The beta will be installed through the Connect IQ store."),
 ]
 
@@ -33,7 +36,7 @@ def home_tail():
     faqs = "".join(faq_item(q, a) for q, a in FAQ)
     limits = "".join('<article class="card"><h3>⟦%s⟧</h3><p>⟦%s⟧</p></article>' % (t, b) for t, b in LIMITS)
     h = '''
-    <section id="limits" class="alt"><div class="wrap">
+    <section id="limits" class="alt" data-mfold="⟦Pokaż wszystkie ograniczenia§Show all limits⟧"><div class="wrap">
       <h2 class="sec-title">⟦Uczciwie o ograniczeniach§Honest about the limits⟧</h2>
       <p class="sec-lead">⟦Platforma Garmin Connect IQ ma swoje granice. Lepiej znać je z góry.§The Garmin Connect IQ platform has its limits. Better to know them up front.⟧</p>
       <div class="features">@@LIMITS@@</div>
@@ -47,7 +50,7 @@ def home_tail():
       <div class="callout warn" style="margin-top:18px">⟦<strong>Swim 2 nie jest obsługiwany</strong> — to zegarek tylko z tarczami. <strong>Venu (1) i Venu Sq są odłożone</strong> na później (brak wyboru tekstu, mało przycisków). Wersje fēnix 6/7/8/9 i Forerunner obejmują warianty (np. S, X, Pro, Music) z manifestu.§<strong>The Swim 2 is not supported</strong> — it only runs watch faces. <strong>Venu (1) and Venu Sq are postponed</strong> (no text picker, few buttons). The fēnix 6/7/8/9 and Forerunner entries cover the variants (e.g. S, X, Pro, Music) from the manifest.⟧</div>
     </div></section>
 
-    <section id="status" class="alt"><div class="wrap">
+    <section id="status" class="alt" data-mfold="⟦Pokaż status projektu§Show the project status⟧"><div class="wrap">
       <h2 class="sec-title">⟦Status projektu§Project status⟧</h2>
       <ol class="timeline">
         <li class="now"><small>⟦Teraz§Now⟧</small><b>⟦Prototyp v0.2.0§Prototype v0.2.0⟧</b>⟦Aplikacja napisana; testy w symulatorze Garmin (Venu 2 Plus, fēnix 7, FR 55, Venu X1, FR 970).§The app is written; tests in the Garmin simulator (Venu 2 Plus, fēnix 7, FR 55, Venu X1, FR 970).⟧</li>
@@ -57,6 +60,33 @@ def home_tail():
       </ol>
     </div></section>
 
+
+    <section id="notify" class="notify"><div class="wrap"><div class="request-box">
+      <h2 class="sec-title">⟦Powiadom mnie o premierze albo zgłoś się do bety§Notify me at launch or join the beta⟧</h2>
+      <p class="sec-lead">⟦Ice Swim jest prototypem testowanym w symulatorze. Zostaw adres i napisz, jaki masz zegarek — odezwę się, gdy będzie premiera albo beta.§Ice Swim is a prototype tested in the simulator. Leave your email and tell me which watch you have — I will write when the release or the beta is ready.⟧</p>
+      <form class="notify-form" data-ice-form novalidate>
+        <fieldset><legend>⟦Czego chcesz?§What do you want?⟧</legend>
+          <label class="nf-chip"><input type="checkbox" name="want" value="notify" checked><span>⟦Powiadomienie o premierze§Launch notification⟧</span></label>
+          <label class="nf-chip"><input type="checkbox" name="want" value="beta"><span>⟦Chcę testować betę§I want to test the beta⟧</span></label>
+        </fieldset>
+        <fieldset><legend>⟦Jaki masz zegarek?§Which watch do you have?⟧</legend>
+          <label class="nf-chip"><input type="radio" name="family" value="Venu"><span>Venu</span></label>
+          <label class="nf-chip"><input type="radio" name="family" value="Forerunner"><span>Forerunner</span></label>
+          <label class="nf-chip"><input type="radio" name="family" value="fenix"><span>fēnix</span></label>
+          <label class="nf-chip"><input type="radio" name="family" value="other"><span>⟦Inny§Other⟧</span></label>
+        </fieldset>
+        <div class="nf-fields">
+          <label class="nf-field"><span>E-mail</span><input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254"></label>
+          <label class="nf-field"><span>⟦Model zegarka (opcjonalnie)§Watch model (optional)⟧</span><input type="text" name="model" maxlength="120" autocomplete="off" placeholder="Venu 3, FR 265, fēnix 7…"></label>
+          <label class="nf-field nf-wide"><span>⟦Wiadomość (opcjonalnie)§Message (optional)⟧</span><textarea name="message" maxlength="2000" rows="3"></textarea></label>
+        </div>
+        <input class="nf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn nf-submit">⟦Wyślij§Send⟧</button>
+        <p class="nf-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="search-note nf-privacy">⟦Adres służy tylko do odpowiedzi na to zgłoszenie. Bez newslettera; napisz, a usunę. Wolisz zwykły mail? <a href="mailto:@@MAIL@@?subject=Ice%20Swim%20%E2%80%94%20beta" data-mail-alt>@@MAIL@@</a>§The address is used only to answer this request. No newsletter; write to me and I will delete it. Prefer plain email? <a href="mailto:@@MAIL@@?subject=Ice%20Swim%20%E2%80%94%20beta" data-mail-alt>@@MAIL@@</a>⟧</p>
+    </div></div></section>
+
     <section id="guides"><div class="wrap">
       <h2 class="sec-title">⟦Poradnik§Guides⟧</h2>
       <div class="guides">
@@ -65,17 +95,56 @@ def home_tail():
       </div>
     </div></section>
 
-    <section id="faq" class="alt"><div class="wrap">
+    <section id="faq" class="alt" data-mfold="⟦Pokaż wszystkie pytania§Show all questions⟧"><div class="wrap">
       <h2 class="sec-title">FAQ</h2>
       <p class="sec-lead">⟦Najczęstsze pytania przed premierą.§Common questions before release.⟧</p>
       <div class="faq">@@FAQS@@</div>
     </div></section>
 
+
+    <section id="clubs" class="alt"><div class="wrap">
+      <h2 class="sec-title">⟦Dla klubów i grup§For clubs and groups⟧</h2>
+      <p class="sec-lead">⟦Prowadzisz klub, grupę albo fanpage pływaków lodowych? Możesz pokazać Ice Swim swoim członkom. Poniżej gotowy tekst, grafiki i plakat A4 z kodem QR do strony.§Run a club, group or fan page for ice swimmers? Feel free to show Ice Swim to your members. Below: a ready text, graphics and an A4 poster with a QR code to this site.⟧</p>
+      <div class="clubs-box">
+        <div>
+          <label class="share-label" for="club-text">⟦Tekst do skopiowania§Text to copy⟧</label>
+          <textarea id="club-text" class="share-text" rows="9" readonly>⟦❄️ Pływasz lodowo z zegarkiem Garmin? Ice Swim to aplikacja Connect IQ (prototyp, testy w symulatorze): dystanse Ice Cup 25–1000 m, ekran bezpieczeństwa IWSA z orientacyjnym limitem czasu, korekta dystansu po pływaniu, temperatura wody i rekordy PB. Wkrótce w Connect IQ Store. Tworzy pływak lodowy z Bydgoszczy. 👉 @@SITE@@§❄️ Ice swimming with a Garmin watch? Ice Swim is a Connect IQ app (a prototype tested in the simulator): Ice Cup distances 25–1000 m, an IWSA safety screen with an indicative time limit, distance correction after the swim, water temperature and personal bests. Coming soon to the Connect IQ Store. Made by an ice swimmer from Bydgoszcz, Poland. 👉 @@SITE@@en/⟧</textarea>
+          <div class="btn-row clubs-actions">
+            <button type="button" class="btn" data-copy-target="club-text">⟦Kopiuj tekst§Copy text⟧</button>
+            <button type="button" class="btn btn-ghost" data-share data-share-text="⟦Ice Swim — pływanie lodowe na zegarku Garmin§Ice Swim — ice swimming on your Garmin watch⟧">⟦Udostępnij stronę§Share the site⟧</button>
+          </div>
+        </div>
+        <div class="clubs-media">
+          <a class="share-dl" href="{{R}}assets/img/og-⟦pl§en⟧.jpg" download="ice-swim-⟦pl§en⟧-1200x630.jpg"><img src="{{R}}assets/img/og-⟦pl§en⟧.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="⟦Grafika Ice Swim 1200×630§Ice Swim graphic 1200×630⟧"><span>⟦⬇ Grafika 1200×630 (link w poście)§⬇ Graphic 1200×630 (link post)⟧</span></a>
+          <a class="share-dl" href="{{R}}assets/img/share/ice-swim-post-⟦pl§en⟧.jpg" download="ice-swim-post-⟦pl§en⟧.jpg"><img src="{{R}}assets/img/share/ice-swim-post-⟦pl§en⟧.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="⟦Pionowa grafika Ice Swim 4:5§Vertical Ice Swim graphic 4:5⟧"><span>⟦⬇ Grafika 4:5 (post)§⬇ Graphic 4:5 (feed post)⟧</span></a>
+        </div>
+      </div>
+      <div class="clubs-offers">
+        <article class="card"><h3>⟦🖨️ Plakat A4 z kodem QR§🖨️ A4 poster with a QR code⟧</h3><p>⟦Na szatnię, saunę albo tablicę ogłoszeń. Kod QR prowadzi na tę stronę.§For the changing room, the sauna or the club notice board. The QR code leads to this site.⟧</p>
+          <div class="btn-row"><a class="btn btn-sm" href="{{R}}assets/posters/ice-swim-plakat-⟦pl§en⟧.pdf" download>⟦⬇ Pobierz PDF§⬇ Download PDF⟧</a><a class="btn btn-ghost btn-sm" href="{{R}}assets/posters/ice-swim-plakat-⟦pl§en⟧.png" download>⟦⬇ Pobierz PNG§⬇ Download PNG⟧</a></div></article>
+        <article class="card"><h3>⟦⌚ Beta w klubie§⌚ A beta in your club⟧</h3><p>⟦Chcesz, żeby kilku pływaków z klubu przetestowało Ice Swim? Napisz, ile osób i jakie macie zegarki.§Want a few swimmers from your club to test Ice Swim? Write how many people and which watches you have.⟧</p>
+          <a class="btn btn-ghost btn-sm" data-mail-alt href="mailto:@@MAIL@@?subject=Ice%20Swim%20%E2%80%94%20klub&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0A%0A">⟦Napisz o swoim klubie§Write about your club⟧</a></article>
+      </div>
+    </div></section>
+
+    <section id="support" hidden data-flag="showSupport"><div class="wrap"><div class="request-box support-box">
+      <h2 class="sec-title">⟦Postaw kawę§Buy me a coffee⟧</h2>
+      <p class="sec-lead">⟦Jeśli Ice Swim Ci się przyda, możesz wesprzeć jego rozwój.§If Ice Swim turns out useful to you, you can support its development.⟧</p>
+      <a class="btn" id="support-link" href="#">⟦Postaw kawę§Buy me a coffee⟧</a>
+    </div></div></section>
+
     <section id="contact"><div class="wrap"><div class="request-box">
       <h2 class="sec-title">⟦Chcesz testować Ice Swim albo masz pomysł?§Want to test Ice Swim or have an idea?⟧</h2>
       <p class="sec-lead">⟦Szukam pływaków lodowych na betę — basen i otwarta woda, Venu, Forerunner albo fēnix. Napisz i podaj model zegarka.§I am looking for ice swimmers for the beta — pool and open water, Venu, Forerunner or fēnix. Write and include your watch model.⟧</p>
-      <div class="cta-row"><a class="btn" href="mailto:@@MAIL@@?subject=Ice%20Swim%20%E2%80%94%20beta">⟦Napisz do Łukasza§Write to Łukasz⟧</a><a class="btn btn-ghost" href="{{link:support}}">⟦Wsparcie i kontakt§Support and contact⟧</a><span class="btn btn-soon" role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span></div>
+      <div class="cta-row"><a class="btn" data-mail-alt href="mailto:@@MAIL@@?subject=Ice%20Swim%20%E2%80%94%20beta">⟦Napisz do Łukasza§Write to Łukasz⟧</a><a class="btn btn-ghost" href="{{link:support}}">⟦Wsparcie i kontakt§Support and contact⟧</a>@@STORE@@</div>
     </div></div></section>
   </main>
 '''
-    return h.replace("@@LIMITS@@", limits).replace("@@FAQS@@", faqs).replace("@@COLD@@", COLDDIP).replace("@@MAIL@@", EMAIL)
+    return h.replace("@@STORE@@", store_btns("btn")).replace("@@SITE@@", SITE).replace("@@LIMITS@@", limits).replace("@@FAQS@@", faqs).replace("@@COLD@@", COLDDIP).replace("@@MAIL@@", EMAIL)
+
+
+def faq_ld(lang):
+    """FAQPage JSON-LD (jak w Cold Dip) z tych samych pytań i odpowiedzi co sekcja FAQ."""
+    def txt(x): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", sub_lang(x, lang).replace("@@COLD@@", COLDDIP).replace("@@MAIL@@", EMAIL))).strip()
+    ent = [{"@type": "Question", "name": txt(q), "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in FAQ]
+    return '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ent}, ensure_ascii=False)

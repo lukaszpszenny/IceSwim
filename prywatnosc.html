@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polityka prywatności – Ice Swim</title>
   <meta name="description" content="Ice Swim nie zbiera danych osobowych na własnym serwerze. Dane zostają na zegarku i w Garmin Connect.">
@@ -21,6 +22,10 @@
   <meta name="twitter:title" content="Polityka prywatności – Ice Swim">
   <meta name="twitter:description" content="Ice Swim nie zbiera danych osobowych na własnym serwerze. Dane zostają na zegarku i w Garmin Connect.">
   <meta name="twitter:image" content="https://lukaszpszenny.github.io/IceSwim/assets/img/og-pl.jpg">
+  <meta property="og:image:alt" content="Polityka prywatności – Ice Swim">
+  <meta name="apple-mobile-web-app-title" content="Ice Swim">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://lukaszpszenny.github.io/IceSwim/sitemap.xml">
+  
   <link rel="canonical" href="https://lukaszpszenny.github.io/IceSwim/prywatnosc.html">
   <link rel="alternate" hreflang="pl" href="https://lukaszpszenny.github.io/IceSwim/prywatnosc.html">
   <link rel="alternate" hreflang="en" href="https://lukaszpszenny.github.io/IceSwim/en/privacy.html">
@@ -29,7 +34,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261128a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130b">
   
 </head>
 <body>
@@ -39,9 +44,9 @@
     <div class="wrap">
       <a class="brand" href="./" aria-label="Ice Swim"><img src="assets/img/logo.webp" width="36" height="36" alt="" decoding="async">Ice Swim</a>
       <nav class="nav" aria-label="Główna nawigacja"><a href="./#features">Funkcje</a><a href="./#demo">Demo</a><a href="./#gallery">Na zegarku</a><a href="./#rules">Zasady</a><a href="./#watches">Zegarki</a><a href="./#faq">FAQ</a><a href="wsparcie.html">Kontakt</a></nav>
-      <span class="header-cta" title="Przycisk sklepu pojawi się po publikacji">Connect IQ — wkrótce</span>
+      <a class="header-cta" data-store hidden rel="noopener" target="_blank">Pobierz z Connect IQ Store</a><span class="header-cta" data-store-soon role="link" aria-disabled="true">Connect IQ — wkrótce</span>
       <div class="lang-switch" role="group" aria-label="Language / Język"><a href="prywatnosc.html" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="en/privacy.html" hreflang="en" lang="en">EN</a></div>
-      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="./#features">Funkcje</a><a href="./#demo">Demo</a><a href="./#gallery">Na zegarku</a><a href="./#rules">Zasady</a><a href="./#watches">Zegarki</a><a href="./#faq">FAQ</a><a href="wsparcie.html">Kontakt</a></div></details>
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel"><a href="./#features">Funkcje</a><a href="./#demo">Demo</a><a href="./#gallery">Na zegarku</a><a href="./#rules">Zasady</a><a href="./#watches">Zegarki</a><a href="./#faq">FAQ</a><a href="./#notify">Powiadom mnie / beta</a><a href="./#clubs">Dla klubów</a><a href="wsparcie.html">Kontakt</a></div></details>
     </div>
   </header>
   <main id="main">
@@ -62,7 +67,9 @@
       </ul>
       <h2>Strona internetowa</h2>
       <ul>
-        <li>Nie używa ciasteczek, trackerów, analityki ani zewnętrznych czcionek i skryptów. Niczego nie zapisuje w przeglądarce.</li>
+        <li>Nie używa ciasteczek, trackerów, reklam ani zewnętrznych czcionek i skryptów. W przeglądarce zapamiętuje <strong>wyłącznie wybór języka</strong> (localStorage), i to dopiero gdy klikniesz przełącznik PL/EN. Przy pierwszej wizycie na polskiej stronie głównej sprawdza lokalnie listę języków przeglądarki i, gdy nie ma w niej polskiego, przechodzi na wersję angielską — nic nie jest wysyłane.</li>
+        <li>Opcjonalny licznik odwiedzin: autor może włączyć GoatCounter (bez ciasteczek i danych osobowych; liczy wizyty i kliknięcia w przyciski). Gdy będzie włączony, stopka każdej strony mówi o tym wprost.</li>
+        <li>Formularz „Powiadom mnie / beta” domyślnie tylko otwiera Twój program pocztowy z gotową wiadomością — strona niczego sama nie wysyła. Jeśli autor kiedyś podłączy zapis do bazy, formularz zapisze adres e-mail, rodzinę i model zegarka, ewentualną wiadomość, język, adres podstrony i parametry utm — wyłącznie po to, by odpowiedzieć na zgłoszenie (powiadomienie o premierze lub beta). Na prośbę usunę zgłoszenie.</li>
         <li>Demonstracje na stronie liczą się w Twojej przeglądarce; wpisane wartości nigdzie nie są wysyłane.</li>
         <li>Strona jest hostowana na zewnętrznej platformie (np. GitHub Pages), która może zapisywać standardowe logi techniczne, takie jak adres IP, na własnych zasadach.</li>
       </ul>
@@ -84,9 +91,11 @@
       <p>Poradnik: <a href="poradnik/dystanse-icp-i-kategorie-iwsa.html">Dystanse ICP i kategorie IWSA</a> · <a href="poradnik/gps-w-wodzie-i-korekta-dystansu.html">GPS w wodzie i korekta dystansu</a> · <a href="prywatnosc.html">Polityka prywatności</a> · <a href="wsparcie.html">Wsparcie</a></p>
       <p>Tworzone przez autora <a href="https://lukaszpszenny.github.io/ColdDip/pl/" rel="noopener">Cold Dip</a> (morsowanie) — Ice Swim to osobna aplikacja do pływania.</p>
       <p class="fine">Ice Swim jest niezależną aplikacją. Nie jest oficjalnym narzędziem ani produktem Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA ani Garmin Ltd. i nie jest z nimi powiązana. Garmin, Connect IQ, Venu, Forerunner i fēnix są znakami towarowymi Garmin Ltd. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza — pływanie w lodowatej wodzie niesie ryzyko; pływaj rozważnie i najlepiej nie sam.</p>
-      <p class="fine">Ta strona nie używa ciasteczek, trackerów ani zewnętrznych skryptów i niczego nie zapisuje w przeglądarce.</p>
+      <p class="fine" data-counter-text="Ta strona liczy wizyty anonimowo w GoatCounter — bez ciasteczek i bez danych osobowych; w przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.">Ta strona nie używa ciasteczek, trackerów ani zewnętrznych skryptów. <span data-privacy-site>W przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.</span></p>
     </div>
   </footer>
-  <script src="assets/js/app.js?v=20261128a"></script>
+  <script src="assets/js/config.js?v=20261130b"></script>
+  <script src="assets/js/app.js?v=20261130b"></script>
+  <script src="assets/js/extras.js?v=20261130b"></script>
 </body>
 </html>

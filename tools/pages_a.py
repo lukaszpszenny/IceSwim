@@ -1,15 +1,15 @@
 """Podstrony: wsparcie i polityka prywatności."""
-from common import EMAIL, prose
+from common import EMAIL, prose, store_btns
 
 def support():
     inner = '''
       <p>⟦Pytania, błąd, pomysł albo chęć dołączenia do bety — napisz. Odpowiadam osobiście.§A question, a bug, an idea or a wish to join the beta — write to me. I reply personally.⟧</p>
       <div class="request-box" style="margin:24px 0">
-        <div class="mail-row"><a class="btn" href="mailto:@@MAIL@@?subject=Ice%20Swim">⟦Napisz e-mail§Send an email⟧</a><code class="mail">@@MAIL@@</code><button type="button" class="btn btn-ghost" data-copy="@@MAIL@@">⟦Kopiuj adres§Copy address⟧</button></div>
+        <div class="mail-row"><a class="btn" data-mail-alt href="mailto:@@MAIL@@?subject=Ice%20Swim">⟦Napisz e-mail§Send an email⟧</a><code class="mail">@@MAIL@@</code></div>
         <p class="note">⟦W wiadomości podaj model zegarka i wersję aplikacji (gdy już będzie dostępna).§Please include your watch model and the app version (once available).⟧</p>
       </div>
       <h2>⟦Sklep Connect IQ§Connect IQ store⟧</h2>
-      <p><span class="btn btn-soon" role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span></p>
+      <p class="btn-row">@@STORE@@<a class="btn btn-ghost" href="{{link:home#notify}}">⟦Powiadom mnie / zapis do bety§Notify me / join the beta⟧</a></p>
       <p>⟦Ice Swim nie jest jeszcze opublikowana. Link do sklepu pojawi się na stronie głównej i tutaj.§Ice Swim is not published yet. The store link will appear on the home page and here.⟧</p>
       <h2>⟦Beta§Beta⟧</h2>
       <p>⟦Beta będzie instalowana ze sklepu Connect IQ (a nie ręcznym plikiem), żeby pola dodatkowe — poprawiony dystans, temperatura i miejsce — były widoczne w Garmin Connect. Napisz, podając model zegarka.§The beta will be installed through the Connect IQ store (not a manual file) so the additional fields — corrected distance, temperature and place — show up in Garmin Connect. Write to me with your watch model.⟧</p>
@@ -23,7 +23,7 @@ def support():
       </div>
       <h2>⟦Bezpieczeństwo§Safety⟧</h2>
       <p>⟦Pływanie w zimnej wodzie jest ryzykowne. Ice Swim nie jest wyrobem medycznym ani sprzętem ratunkowym i nie ocenia Twojego stanu. Ekran bezpieczeństwa pokazuje tylko orientacyjny limit czasu wg kategorii IWSA i wibruje przy 75% oraz 100%; aplikacja nie namawia, żeby zostać w wodzie. Zadbaj o asekurację, przy dreszczach, drętwieniu lub zawrotach głowy wyjdź z wody, a przy wątpliwościach zdrowotnych skonsultuj się z lekarzem.§Swimming in cold water is risky. Ice Swim is not a medical device or rescue equipment and does not assess your condition. The safety screen only shows an indicative time limit by IWSA category and vibrates at 75% and 100%; the app never urges you to stay in. Arrange safety cover, get out of the water if you feel shivering, numbness or dizziness, and see a doctor if you have health concerns.⟧</p>
-    '''.replace("@@MAIL@@", EMAIL)
+    '''.replace("@@MAIL@@", EMAIL).replace("@@STORE@@", store_btns("btn"))
     return prose("⟦Wsparcie i kontakt§Support and contact⟧", inner, "⟦Wsparcie§Support⟧")
 
 def privacy():
@@ -41,7 +41,9 @@ def privacy():
       </ul>
       <h2>⟦Strona internetowa§The website⟧</h2>
       <ul>
-        <li>⟦Nie używa ciasteczek, trackerów, analityki ani zewnętrznych czcionek i skryptów. Niczego nie zapisuje w przeglądarce.§It uses no cookies, trackers, analytics, external fonts or scripts. It stores nothing in your browser.⟧</li>
+        <li>⟦Nie używa ciasteczek, trackerów, reklam ani zewnętrznych czcionek i skryptów. W przeglądarce zapamiętuje <strong>wyłącznie wybór języka</strong> (localStorage), i to dopiero gdy klikniesz przełącznik PL/EN. Przy pierwszej wizycie na polskiej stronie głównej sprawdza lokalnie listę języków przeglądarki i, gdy nie ma w niej polskiego, przechodzi na wersję angielską — nic nie jest wysyłane.§It uses no cookies, trackers, ads or external fonts and scripts. In your browser it remembers <strong>only your language choice</strong> (localStorage), and only after you click the PL/EN switch. On a first visit to the Polish home page it checks your browser's language list locally and, if Polish is not on it, moves to the English version — nothing is sent anywhere.⟧</li>
+        <li>⟦Opcjonalny licznik odwiedzin: autor może włączyć GoatCounter (bez ciasteczek i danych osobowych; liczy wizyty i kliknięcia w przyciski). Gdy będzie włączony, stopka każdej strony mówi o tym wprost.§Optional visit counter: the author may switch on GoatCounter (no cookies, no personal data; it counts visits and button clicks). When it is on, the footer of every page says so.⟧</li>
+        <li>⟦Formularz „Powiadom mnie / beta” domyślnie tylko otwiera Twój program pocztowy z gotową wiadomością — strona niczego sama nie wysyła. Jeśli autor kiedyś podłączy zapis do bazy, formularz zapisze adres e-mail, rodzinę i model zegarka, ewentualną wiadomość, język, adres podstrony i parametry utm — wyłącznie po to, by odpowiedzieć na zgłoszenie (powiadomienie o premierze lub beta). Na prośbę usunę zgłoszenie.§The “Notify me / beta” form by default only opens your mail app with a ready message — the page sends nothing itself. If the author later connects a database, the form will store your email address, watch family and model, an optional message, the language, the sub-page address and utm parameters — only to answer your request (a release notification or the beta). I will delete a submission on request.⟧</li>
         <li>⟦Demonstracje na stronie liczą się w Twojej przeglądarce; wpisane wartości nigdzie nie są wysyłane.§The demos on the page run in your browser; the values you type are not sent anywhere.⟧</li>
         <li>⟦Strona jest hostowana na zewnętrznej platformie (np. GitHub Pages), która może zapisywać standardowe logi techniczne, takie jak adres IP, na własnych zasadach.§The site is hosted on a third-party platform (e.g. GitHub Pages), which may keep standard technical logs such as IP addresses under its own policy.⟧</li>
       </ul>

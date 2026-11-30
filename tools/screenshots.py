@@ -10,7 +10,7 @@ errors = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for dev, vp, scale in (("desktop", {"width": 1440, "height": 900}, 1), ("mobile", {"width": 390, "height": 844}, 2)):
-        ctx = b.new_context(viewport=vp, device_scale_factor=scale, is_mobile=(dev == "mobile"), has_touch=(dev == "mobile"))
+        ctx = b.new_context(viewport=vp, device_scale_factor=scale, is_mobile=(dev == "mobile"), has_touch=(dev == "mobile"), locale="pl-PL")
         pg = ctx.new_page()
         pg.on("console", lambda m: errors.append((dev, m.type, m.text)) if m.type in ("error", "warning") else None)
         pg.on("pageerror", lambda e: errors.append((dev, "pageerror", str(e))))

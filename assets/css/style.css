@@ -251,3 +251,89 @@ code.mail{background:#06172a;border:1px solid var(--line);border-radius:10px;pad
 
 /* siatki: pozwól dzieciom się kurczyć (tabele przewijają się w .table-wrap) */
 .two>*,.demo-grid>*,.howto-grid>*,.hero-grid>*,.features>*{min-width:0}
+
+/* ===== dodatki pod telefony (v0.3): sklep/QR, pasek pobierania, zwijanie, formularz, kluby ===== */
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:rgba(111,216,255,.18)}
+a,button,summary,label,.tab,.btn{touch-action:manipulation}
+input[type=number],input[type=text],input[type=email],textarea,select,.nf-field input,.nf-field textarea{font-size:16px} /* iOS nie powiększa strony przy fokusie */
+a.header-cta{text-decoration:none;border-style:solid;background:var(--cta-bg);color:var(--cta-text);box-shadow:none}
+a.header-cta:hover{filter:brightness(1.07);color:var(--cta-text)}
+.search-note{color:var(--muted);font-size:.93rem;margin:14px 0 0;max-width:34rem}
+.store-qr{display:flex;gap:16px;align-items:center;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(7,26,45,.6);max-width:30rem}
+.store-qr .qr-img{flex:0 0 118px;width:118px;height:118px;border-radius:10px;overflow:hidden;background:#fff}
+.store-qr .qr-img svg{display:block;width:100%;height:100%}
+.store-qr p{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+.btn-sm{padding:9px 16px;font-size:.9rem}
+.mail-alt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:.88rem}
+.mail-alt .mail-copy{background:none;border:0;color:var(--ice);cursor:pointer;font:inherit;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+.mail-alt a{display:inline-flex;align-items:center;min-height:44px}
+/* pasek „pobierz” na telefonach — pojawia się, gdy przycisk z hero zniknie z ekranu */
+.mobile-cta-bar{display:none}
+@media(max-width:799px){
+  .mobile-cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:999;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(4,16,29,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .mobile-cta-bar.is-on{transform:none}
+  .mobile-cta-bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:var(--cta-bg);color:var(--cta-text)!important;font-weight:800;font-size:1.05rem;text-decoration:none}
+  body.has-mobile-cta{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.mobile-cta-bar{transition:none}}
+/* pętla wideo w hero — tylko wąskie ekrany */
+.hero-loop{display:none;margin:0 auto;max-width:360px}
+.hero-loop video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22px;background:#04101d;border:1px solid var(--line)}
+.hero-loop figcaption{font-size:.78rem;color:#6d8ea4;text-align:center;margin-top:8px}
+@media(max-width:899px){.hero-loop{display:block}.hero-stage-wrap{display:none}}
+/* galeria na telefonie: przesuwana karuzela */
+@media(max-width:699px){
+  .shots{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(210px,72%);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;overscroll-behavior-x:contain}
+  .shot{scroll-snap-align:start}
+}
+/* zwijanie długich sekcji na telefonach */
+.mfold-on .mfold-item{display:none}
+.mfold-btn{margin-top:18px;width:100%}
+/* dotyk: min. 44 px */
+@media(max-width:979px){
+  .lang-switch a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px}
+  .menu summary{width:44px;height:44px}
+  .menu-panel a{min-height:44px;display:flex;align-items:center}
+  .seg button{min-height:44px}
+  .faq summary{min-height:44px}
+}
+/* formularz powiadomienia / bety */
+.notify .request-box{max-width:52rem}
+.notify-form{display:grid;gap:14px;margin-top:6px}
+.notify-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.notify-form legend{font-size:.85rem;color:var(--muted);margin-bottom:6px;padding:0}
+.nf-chip{position:relative}
+.nf-chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.nf-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--ice-soft);font-size:.95rem}
+.nf-chip input:checked+span{background:var(--cta-bg);color:var(--cta-text);font-weight:700;border-color:transparent}
+.nf-chip input:focus-visible+span{outline:2px solid var(--ice);outline-offset:2px}
+.nf-fields{display:grid;gap:12px}
+@media(min-width:640px){.nf-fields{grid-template-columns:1fr 1fr}.nf-fields .nf-wide{grid-column:1/-1}}
+.nf-field{display:grid;gap:5px;font-size:.85rem;color:var(--muted)}
+.nf-field input,.nf-field textarea{width:100%;min-height:46px;background:#06172a;color:var(--frost);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit}
+.nf-field textarea{min-height:84px;resize:vertical}
+.nf-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.nf-submit{justify-self:start}
+@media(max-width:599px){.nf-submit{justify-self:stretch;width:100%}}
+.nf-status{margin:0;min-height:1.3em;font-size:.92rem}
+.nf-status.is-ok{color:var(--ok)}.nf-status.is-err{color:#ffb4a8}
+.nf-privacy{margin-top:14px}
+/* kluby i grupy */
+.clubs-box{display:grid;gap:22px}
+@media(min-width:900px){.clubs-box{grid-template-columns:1.1fr .9fr;align-items:start}}
+.share-label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.share-text{width:100%;min-height:150px;background:#06172a;color:var(--frost);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.95rem;line-height:1.5;resize:vertical}
+.clubs-actions{margin-top:12px}
+.clubs-media{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.share-dl{display:grid;gap:6px;text-decoration:none;color:var(--muted);font-size:.85rem;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.share-dl img{width:100%;border-radius:8px;height:auto}
+.share-dl:hover{background:var(--bg-card-hover)}
+.clubs-offers{display:grid;gap:14px;margin-top:22px}
+@media(min-width:800px){.clubs-offers{grid-template-columns:repeat(2,1fr)}}
+.clubs-offers h3{margin:0 0 6px;font-size:1.05rem}.clubs-offers p{margin:0 0 10px;color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+/* blok „postaw kawę” + CTA w poradnikach */
+.support-box{text-align:center}
+.guide-cta{margin:34px 0 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(111,216,255,.12),rgba(10,32,56,.9))}
+.guide-cta h2{margin:0 0 6px;font-size:1.2rem}.guide-cta p{margin:0 0 12px;color:var(--muted)}

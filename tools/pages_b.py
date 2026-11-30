@@ -26,7 +26,7 @@ def g1():
       <h2>⟦Jak korzysta z tego Ice Swim§How Ice Swim uses this⟧</h2>
       <p>⟦Aplikacja podpowiada dystanse z listy ICP, a na ekranie bezpieczeństwa pokazuje kategorię IWSA z temperatury wody (A: −2…0 °C, B: 0…5 °C, C: 5…10 °C, D: powyżej 10 °C) i orientacyjny limit czasu — 8, 15 albo 30 min, w kategorii D bez limitu. Wibruje przy 75% i 100% limitu, a w statystykach liczy najlepszy czas ogółem i w każdej kategorii. Limity są tylko podpowiedzią: aplikacja nie sędziuje, nie liczy oficjalnych punktów i nie jest powiązana z ICP ani IWSA. Spróbuj <a href="{{link:home#demo}}">demo temperatury i kategorii</a>.§The app suggests distances from the ICP list and on its safety screen shows the IWSA category from the water temperature (A: −2…0 °C, B: 0…5 °C, C: 5…10 °C, D: above 10 °C) and an indicative time limit — 8, 15 or 30 min, none in category D. It vibrates at 75% and 100% of the limit and in its stats counts the best time overall and in each category. The limits are only a hint: the app does not judge, count official points or have any affiliation with ICP or IWSA. Try the <a href="{{link:home#demo}}">temperature and category demo</a>.⟧</p>
     '''
-    return prose("⟦Dystanse ICP i kategorie temperatury IWSA§ICP distances and IWSA temperature categories⟧", inner, "⟦Poradnik§Guides⟧")
+    return prose("⟦Dystanse ICP i kategorie temperatury IWSA§ICP distances and IWSA temperature categories⟧", inner, "⟦Poradnik§Guides⟧", cta=True)
 
 def g2():
     inner = '''
@@ -54,4 +54,4 @@ def g2():
         <li>⟦Spróbuj <a href="{{link:home#demo}}">demo dystansu i tempa</a>, żeby zobaczyć, jak korekta zmienia tempo na 100 m.§Try the <a href="{{link:home#demo}}">distance and pace demo</a> to see how correction changes your pace per 100 m.⟧</li>
       </ul>
     '''
-    return prose("⟦GPS w wodzie i ręczna korekta dystansu§GPS in water and manual distance correction⟧", inner, "⟦Poradnik§Guides⟧")
+    return prose("⟦GPS w wodzie i ręczna korekta dystansu§GPS in water and manual distance correction⟧", inner, "⟦Poradnik§Guides⟧", cta=True)

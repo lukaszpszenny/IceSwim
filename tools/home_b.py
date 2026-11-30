@@ -85,7 +85,7 @@ def demo_gallery():
     <dialog class="lightbox" id="lightbox" aria-label="⟦Podgląd ekranu§Screen preview⟧"><div class="lb"><img id="lb-img" alt="" width="800" height="800"><p id="lb-cap"></p></div>
       <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="⟦Poprzedni§Previous⟧">‹</button><button class="lb-btn lb-next" id="lb-next" type="button" aria-label="⟦Następny§Next⟧">›</button><button class="lb-close" id="lb-close" type="button" aria-label="⟦Zamknij§Close⟧">×</button></dialog>
 
-    <section id="rules"><div class="wrap">
+    <section id="rules" data-mfold="⟦Pokaż zasady i limity§Show the rules and limits⟧"><div class="wrap">
       <h2 class="sec-title">⟦Dystanse i zasady§Distances and rules⟧</h2>
       <p class="sec-lead">⟦Aplikacja używa dystansów z regulaminu Ice Cup Poland (sezon 2026/27) i kategorii temperatury IWSA. To skrót — obowiązuje regulamin imprezy.§The app uses the distances from the Ice Cup Poland rules (2026/27 season) and the IWSA temperature categories. This is a summary — the event rules prevail.⟧</p>
       <div class="two">

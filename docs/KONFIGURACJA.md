@@ -1,0 +1,20 @@
+# Konfiguracja Ice Swim — co wymaga Twojej decyzji lub konta
+
+Wszystkie przełączniki są w **`assets/js/config.js`** (jeden obiekt `ICESWIM_CONFIG`). Zmieniasz wartość, odświeżasz stronę — HTML się nie zmienia.
+**Domyślnie wszystko jest wyłączone**: strona nie robi żadnych żądań poza własnym hostingiem (sprawdza to `tools/test_site.py`).
+
+| Klucz | Domyślnie | Co włącza | Czego potrzeba |
+|---|---|---|---|
+| `storeUrl` | `""` | Przyciski „Pobierz z Connect IQ Store” zamiast plakietek „wkrótce” (nagłówek, hero, kontakt, pasek na telefonie, poradniki, wsparcie). Na telefonie link idzie na `https://apps.garmin.com/apps/<UUID>` (bez prefiksu języka → otwiera się od razu w aplikacji Connect IQ Store, w języku użytkownika). Na komputerze: link z prefiksem `pl-PL`/`en-US`, kod QR „otwórz na telefonie”, przycisk „Kopiuj link”. | Prawdziwy adres aplikacji po publikacji: wklej cały adres ze sklepu albo samo `<UUID>`. |
+| `goatcounterCode` | `""` | Licznik GoatCounter (bez ciasteczek) + zdarzenia kliknięć `klik-…` (sklep, mail, kopiowanie, język, formularz, galeria, wideo…). Stopka sama zmienia zdanie o prywatności. | Konto na goatcounter.com z kodem, np. `iceswim` (**nie** `colddip`). |
+| `notifyUrl`, `notifyKey` | `""` | Formularz „Powiadom mnie / beta” zapisuje zgłoszenia w Supabase zamiast otwierać maila. | Własny projekt Supabase i tabela `iceswim_notify` (SQL: `docs/supabase-iceswim-notify.sql`); `notifyKey` to **publiczny** klucz publishable/anon (RLS = tylko INSERT). |
+| `showSupport`, `supportUrl` | `false`, `""` | Blok „Postaw kawę”. | Link do płatności (Buy Me a Coffee / PayPal) — czy w ogóle chcesz ten blok? |
+
+Bez `notifyUrl`/`notifyKey` formularz nadal działa: otwiera program pocztowy z gotową wiadomością (nic nie jest wysyłane przez stronę).
+
+## Decyzje, które zostawiam Tobie
+1. **Adres strony.** Plakat A4 i grafiki dla klubów mają zaszyty kod QR/adres `https://lukaszpszenny.github.io/IceSwim/` (stała `SITE` w `tools/common.py`). Jeśli repo ma inną nazwę — zmień `SITE`, uruchom `python tools/build_pages.py` i `python tools/make_share.py`.
+2. **Publikacja.** Nic nie opublikowano. Przed publikacją potwierdź adres, e-mail i politykę prywatności (zaktualizowana o: wybór języka w localStorage, opcjonalny licznik i formularz).
+3. **Przekierowanie językowe.** Pierwsza wizyta na polskiej stronie głównej z przeglądarką bez polskiego → `/en/` (roboty i wejścia z tej samej witryny pomijane; nic nie jest zapisywane, dopóki nie klikniesz przełącznika PL/EN). Jeśli wolisz zawsze PL — usuń skrypt `iceswim-lang` z `<head>` strony głównej (`tools/common.py`).
+4. **Google Search Console / weryfikacja.** Cold Dip ma plik `google….html`; dla Ice Swim wymaga to konta Search Console — dodaj plik weryfikacyjny po założeniu usługi.
+5. **Opinie i liczby.** Nie ma sekcji opinii ani licznika pobrań (nie ma ich jeszcze). Gdy się pojawią — dodaj prawdziwe, z linkiem do źródła.

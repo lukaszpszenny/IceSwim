@@ -11,7 +11,7 @@ errs = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
     for lang, path in (("pl", ""), ("en", "en/")):
-        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg = b.new_context(viewport={"width": 1280, "height": 900}, locale="pl-PL").new_page()
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.goto(BASE + path, wait_until="networkidle"); T = lang
         def iw(v):
@@ -54,10 +54,11 @@ with sync_playwright() as p:
         check(f"[{T}] galeria: 15 prawdziwych zrzutów", pg.locator(".shot").count() == 15 and all(pg.evaluate("[...document.querySelectorAll('.shot img')].map(i=>i.complete && i.naturalWidth>0)")))
         pg.close()
     # mobile menu
-    m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True).new_page()
+    m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="pl-PL").new_page()
     m.goto(BASE, wait_until="networkidle"); m.click(".menu summary"); check("[mobile] menu otwiera się", m.locator(".menu-panel").is_visible())
     m.click(".menu-panel a >> nth=1"); m.wait_for_timeout(400); check("[mobile] menu zamyka się po kliknięciu", not m.locator(".menu-panel").is_visible())
     check("[mobile] brak przewijania poziomego", m.evaluate("document.documentElement.scrollWidth") <= 390)
+    exec(open(ROOT / "tools" / "test_mobile_features.py", encoding="utf-8").read())
     b.close()
 # martwe linki wewnętrzne i zasoby
 bad = []
