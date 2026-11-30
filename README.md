@@ -21,7 +21,7 @@ Wyboru języka nie zapisujemy w przeglądarce — strona nie używa ciasteczek, 
 
 ## Prawdziwe zrzuty z symulatora
 
-Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice Swim v0.2.0, dane testowe, interfejs po polsku — strona EN używa tych samych zrzutów):
+Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice Swim v0.3.0, dane testowe, interfejs po polsku — strona EN używa tych samych zrzutów):
 
 * `assets/img/screens/<ekran>-<venu|fenix>.webp` — 15 ekranów × 2 obudowy (Venu 2 Plus 416 px, fēnix 7 260 px), okrągła maska alfa.
   Generuje je `tools/real_screens.py` ze źródeł `/workspace/ice-swim-app/media/{venu2plus,fenix7}/NN_*.png`.

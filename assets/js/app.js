@@ -6,7 +6,7 @@
     pl: {
       dec: ",", cat: { A: "Woda lodowa", B: "Woda mroźna", C: "Woda zimna", D: "Powyżej kategorii IWSA" },
       cats: "Kategoria ", limit: "Orientacyjny limit w aplikacji: ", warn: "wibracja ostrzegawcza przy 75%: ", full: ", przy 100%: ", nolimit: "Brak limitu w aplikacji (powyżej +10 °C).", minu: " min",
-      note: "Granice jak w aplikacji: 0,0 °C = A, 5,0 °C = B, 10,0 °C = C.", out: "Poza zakresem temperatury w aplikacji (−2…15 °C).",
+      note: "Granice jak w aplikacji: 0,0 °C = A, 5,0 °C = B, 10,0 °C = C.", out: "Poza zakresem temperatury w aplikacji (−5…25 °C).",
       sprint: "Sprint (do 100 m)", endurance: "Endurance (od 101 m)", pace: "Tempo", per100: " /100 m",
       limitOk: "Mieści się w limicie 25:00 w wodzie (zasady ICP, skrót).", limitOver: "Powyżej limitu 25:00 w wodzie z zasad ICP (skrót).",
       noTime: "Wpisz czas, np. 3:48.", badTime: "Nie rozumiem tego czasu. Wpisz mm:ss, np. 3:48.", diff: "Różnica względem dystansu z listy: ",
@@ -20,7 +20,7 @@
     en: {
       dec: ".", cat: { A: "Ice water", B: "Freezing water", C: "Cold water", D: "Above the IWSA categories" },
       cats: "Category ", limit: "Indicative limit in the app: ", warn: "warning vibration at 75%: ", full: ", at 100%: ", nolimit: "No limit in the app (above +10 °C).", minu: " min",
-      note: "Boundaries as in the app: 0.0 °C = A, 5.0 °C = B, 10.0 °C = C.", out: "Outside the app's temperature range (−2…15 °C).",
+      note: "Boundaries as in the app: 0.0 °C = A, 5.0 °C = B, 10.0 °C = C.", out: "Outside the app's temperature range (−5…25 °C).",
       sprint: "Sprint (up to 100 m)", endurance: "Endurance (from 101 m)", pace: "Pace", per100: " /100 m",
       limitOk: "Within the 25:00 in-water limit (ICP rules, summary).", limitOver: "Over the 25:00 in-water limit from the ICP rules (summary).",
       noTime: "Enter a time, e.g. 3:48.", badTime: "I can't read that time. Use mm:ss, e.g. 3:48.", diff: "Difference from the list distance: ",
@@ -64,7 +64,7 @@
     v = Math.round(v * 10) / 10;
     tBig.textContent = fmtNum(v, 1) + " °C";
     var html = "";
-    if (v < -2 || v > 15) html = '<span class="cat cat-X">?</span><h3>' + T.out + "</h3>";
+    if (v < -5 || v > 25) html = '<span class="cat cat-X">?</span><h3>' + T.out + "</h3>";
     else {
       var c = v <= 0 ? "A" : v <= 5 ? "B" : v <= 10 ? "C" : "D";
       html = '<span class="cat cat-' + c + '">' + c + "</span><h3>" + T.cats + c + " — " + T.cat[c] + "</h3>";
@@ -76,7 +76,7 @@
   }
   if (tRange) {
     tRange.addEventListener("input", function () { tNum.value = tRange.value; iwsa(); });
-    tNum.addEventListener("input", function () { var v = parseFloat(String(tNum.value).replace(",", ".")); if (!isNaN(v)) tRange.value = Math.max(-2, Math.min(15, v)); iwsa(); });
+    tNum.addEventListener("input", function () { var v = parseFloat(String(tNum.value).replace(",", ".")); if (!isNaN(v)) tRange.value = Math.max(-5, Math.min(25, v)); iwsa(); });
     iwsa();
   }
 
@@ -191,7 +191,7 @@
   });
 
   /* sprawdzanie modelu zegarka */
-  // s = sprawdzony w symulatorze (v0.2.0), m = w manifeście, p = odłożony, n = nieobsługiwany
+  // s = sprawdzony w symulatorze (v0.3.0), m = w manifeście, p = odłożony, n = nieobsługiwany
   var MODELS = [
     ["Venu 2", "m"], ["Venu 2 Plus", "s"], ["Venu 2S", "m"], ["Venu 3", "m"], ["Venu 3S", "m"], ["Venu 4", "m"], ["Venu X1", "s"],
     ["Forerunner 55", "s", "fr55"], ["Forerunner 165", "m", "fr165"], ["Forerunner 170", "m", "fr170"], ["Forerunner 255", "m", "fr255"], ["Forerunner 265", "m", "fr265"], ["Forerunner 570", "m", "fr570"], ["Forerunner 955", "m", "fr955"], ["Forerunner 965", "m", "fr965"], ["Forerunner 970", "s", "fr970"],
@@ -200,7 +200,7 @@
     ["Swim 2", "n"]
   ];
   var ST = { pl: { s: "Sprawdzony w symulatorze", m: "W manifeście", p: "Odłożony", n: "Nieobsługiwany" }, en: { s: "Checked in simulator", m: "In the manifest", p: "Postponed", n: "Not supported" } }[LANG];
-  var NOTE = { pl: { n: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", p: "Odłożony na później — brak wyboru tekstu i mało przycisków.", s: "Zbudowany i przeklikany w symulatorze Garmin; test na zegarku dopiero przed nami.", m: "Jest w manifeście v0.2.0; jeszcze niesprawdzony w symulatorze ani na zegarku." }, en: { n: "Swim 2 only supports watch faces, not apps.", p: "Postponed — no text picker and few buttons.", s: "Built and clicked through in the Garmin simulator; a real-watch test is still ahead.", m: "In the v0.2.0 manifest; not yet checked in the simulator or on a watch." } }[LANG];
+  var NOTE = { pl: { n: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", p: "Odłożony na później — brak wyboru tekstu i mało przycisków.", s: "Zbudowany i przeklikany w symulatorze Garmin; test na zegarku dopiero przed nami.", m: "Jest w manifeście v0.3.0; jeszcze niesprawdzony w symulatorze ani na zegarku." }, en: { n: "Swim 2 only supports watch faces, not apps.", p: "Postponed — no text picker and few buttons.", s: "Built and clicked through in the Garmin simulator; a real-watch test is still ahead.", m: "In the v0.3.0 manifest; not yet checked in the simulator or on a watch." } }[LANG];
   function norm(s) { return s.toLowerCase().replace(/ē/g, "e").replace(/[^a-z0-9]+/g, ""); }
   var q = $("#model-q"), ql = $("#model-list");
   function renderModels() {

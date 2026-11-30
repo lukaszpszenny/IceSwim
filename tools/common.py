@@ -6,7 +6,7 @@ SITE = "https://lukaszpszenny.github.io/IceSwim/"   # ZAŁOŻENIE: repo nazywa s
 EMAIL = "lukasz.pszenny@gmail.com"                  # ten sam adres jest publicznie na stronie Cold Dip
 COLDDIP = "https://lukaszpszenny.github.io/ColdDip/"
 UPDATED = "2026-11-30"
-V = "20261130d"   # wersja assetów (cache-busting)
+V = "20261130e"   # wersja assetów (cache-busting)
 EXTRA_LD = {}    # klucz strony -> funkcja(lang) zwracająca dodatkowe <script type="application/ld+json">
 
 def store_btns(cls="btn btn-xl", extra=""):

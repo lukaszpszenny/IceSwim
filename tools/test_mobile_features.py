@@ -102,7 +102,7 @@ check("[wideo hero] reduced-motion: bez autoodtwarzania, z kontrolkami", st[0] a
 c = ctx(phone=True, ua=IPH); pg = page(c)
 check("[galeria] telefon: przesuwana karuzela (scroll-snap)", pg.evaluate("(()=>{const s=document.querySelector('.shots');const cs=getComputedStyle(s);return s.scrollWidth>s.clientWidth*2&&cs.overflowX==='auto'&&cs.scrollSnapType.startsWith('x')})()"))
 check("[zwijanie] funkcje: 6 kart + przycisk", vis(pg, "#features .card") == 6 and vis(pg, "#features .mfold-btn") == 1)
-pg.click("#features .mfold-btn"); check("[zwijanie] przycisk rozwija wszystkie karty", vis(pg, "#features .card") == 12 and vis(pg, "#features .mfold-btn") == 0)
+pg.click("#features .mfold-btn"); check("[zwijanie] przycisk rozwija wszystkie karty", vis(pg, "#features .card") == 13 and vis(pg, "#features .mfold-btn") == 0)
 check("[zwijanie] FAQ: pierwsze 6 pytań", vis(pg, "#faq details") == 6)
 check("[zwijanie] zasady i status zwinięte", vis(pg, "#rules table") == 0 and vis(pg, "#status .timeline") == 0)
 pg.goto(BASE + "#rules", wait_until="networkidle"); pg.wait_for_timeout(300)

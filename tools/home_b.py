@@ -15,6 +15,7 @@ SHOTS = [
  ("historia", "Pełna historia pływań (Pro)§Full swim history (Pro)"),
  ("free-historia", "Wersja darmowa: 5 ostatnich pływań§Free: the last 5 swims"),
  ("statystyki", "Statystyki: najlepszy w kategoriach (Pro)§Stats: best in each category (Pro)"),
+ ("jednostki-f", "Jednostki zegarka: temperatura w °F§Watch units: temperature in °F"),
  ("pro-blokada", "Ekran Pro: odblokowanie§Pro screen: unlocking"),
  ("pro-odblokowane", "Pro odblokowane kodem klubowym§Pro unlocked with a club code"),
  ("ow", "Otwarta woda§Open water"),
@@ -40,8 +41,8 @@ def demo_gallery():
           <div class="demo-grid">
             <div>
               <div class="field"><label class="f" for="temp-num">⟦Temperatura wody, °C§Water temperature, °C⟧</label><div class="temp-big" id="temp-big" aria-hidden="true">2,4 °C</div>
-                <input type="range" id="temp-range" min="-2" max="15" step="0.1" value="2.4" aria-label="⟦Temperatura wody§Water temperature⟧">
-                <input type="number" id="temp-num" min="-2" max="15" step="0.1" value="2.4" inputmode="decimal"></div>
+                <input type="range" id="temp-range" min="-5" max="25" step="0.1" value="2.4" aria-label="⟦Temperatura wody§Water temperature⟧">
+                <input type="number" id="temp-num" min="-5" max="25" step="0.1" value="2.4" inputmode="decimal"></div>
               <p class="note">⟦Tak ekran bezpieczeństwa w aplikacji dobiera kategorię i orientacyjny limit: A (−2…0 °C) 8 min, B (0…5 °C) 15 min, C (5…10 °C) 30 min, D (powyżej 10 °C) bez limitu. To podpowiedź, nie ocena Twojego stanu ani oficjalne narzędzie.§This is how the app's safety screen picks the category and an indicative limit: A (−2…0 °C) 8 min, B (0…5 °C) 15 min, C (5…10 °C) 30 min, D (above 10 °C) no limit. It is a hint, not an assessment of your condition nor an official tool.⟧</p>
             </div>
             <div class="result" id="temp-out" aria-live="polite"></div>
@@ -78,7 +79,7 @@ def demo_gallery():
     <section id="gallery" class="alt"><div class="wrap">
       <div class="gallery-head">
         <div><h2 class="sec-title">⟦Na zegarku§On the watch⟧</h2>
-        <p class="sec-lead" style="margin:0">⟦Prawdziwe zrzuty z symulatora Garmin, wersja 0.2.0 — kliknij, żeby powiększyć. Przełącznik zmienia zegarek: Venu 2 Plus albo fēnix 7.§Real Garmin simulator screenshots, version 0.2.0 — click to enlarge. The switch changes the watch: Venu 2 Plus or fēnix 7.⟧</p></div>
+        <p class="sec-lead" style="margin:0">⟦Prawdziwe zrzuty z symulatora Garmin, wersja 0.3.0 — kliknij, żeby powiększyć. Przełącznik zmienia zegarek: Venu 2 Plus albo fēnix 7.§Real Garmin simulator screenshots, version 0.3.0 — click to enlarge. The switch changes the watch: Venu 2 Plus or fēnix 7.⟧</p></div>
         <div class="seg" role="group" aria-label="⟦Styl zegarka§Watch style⟧"><button type="button" data-bezel="venu" aria-pressed="true">Venu</button><button type="button" data-bezel="fenix" aria-pressed="false">fēnix</button></div>
       </div>
       <!-- Prawdziwe zrzuty z symulatora (tools/real_screens.py). -->

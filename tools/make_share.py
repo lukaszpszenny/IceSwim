@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Materiały dla klubów i grup: plakat A4 z kodem QR (PDF + PNG) oraz grafika 4:5 do postów — PL i EN.
-Prawdziwe zrzuty z symulatora (Venu 2 Plus, v0.2.0). QR prowadzi na adres strony (SITE z tools/common.py).
+Prawdziwe zrzuty z symulatora (Venu 2 Plus, v0.3.0). QR prowadzi na adres strony (SITE z tools/common.py).
 Wynik: assets/posters/ice-swim-plakat-{pl,en}.{pdf,png}, assets/img/share/ice-swim-post-{pl,en}.jpg"""
 import sys, pathlib, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -23,12 +23,12 @@ def sc(n): return (IMG/"screens"/f"{n}-venu.webp").as_uri()
 TXT = {
  "pl": dict(sub="Pływanie lodowe na zegarku Garmin", url=SITE.replace("https://", ""),
    b=["Dystanse Ice Cup 25–1000 m, basen i otwarta woda", "Ekran bezpieczeństwa IWSA: kategoria, orientacyjny limit, wibracja przy 75% i 100%", "Korekta dystansu po pływaniu — GPS to tylko podpowiedź", "Rekordy PB wg dystansu, trybu i temperatury wody"],
-   badge="Prototyp v0.2.0 · testy w symulatorze · wkrótce w Connect IQ Store", scan="Zeskanuj, żeby wejść na stronę",
+   badge="Prototyp v0.3.0 · testy w symulatorze · wkrótce w Connect IQ Store", scan="Zeskanuj, żeby wejść na stronę",
    fine="Niezależna aplikacja — niepowiązana z Ice Cup Poland, IWSA ani Garmin. Zrzuty z symulatora Garmin, dane testowe. Nie jest wyrobem medycznym.",
    post="Ice Swim", post2="Dystanse Ice Cup, ekran bezpieczeństwa IWSA, korekta dystansu, rekordy PB.", post3="Prototyp · testy w symulatorze · wkrótce"),
  "en": dict(sub="Ice swimming on your Garmin watch", url=SITE.replace("https://", "") + "en/",
    b=["Ice Cup distances 25–1000 m, pool and open water", "IWSA safety screen: category, indicative limit, vibration at 75% and 100%", "Distance correction after the swim — GPS is only a hint", "Personal bests by distance, mode and water temperature"],
-   badge="Prototype v0.2.0 · tested in the simulator · coming soon to Connect IQ Store", scan="Scan to open the website",
+   badge="Prototype v0.3.0 · tested in the simulator · coming soon to Connect IQ Store", scan="Scan to open the website",
    fine="Independent app — not affiliated with Ice Cup Poland, IWSA or Garmin. Garmin simulator screenshots, test data (Polish interface). Not a medical device.",
    post="Ice Swim", post2="Ice Cup distances, IWSA safety screen, distance correction, personal bests.", post3="Prototype · tested in the simulator · coming soon")}
 BASE = '''<meta charset="utf-8"><style>
