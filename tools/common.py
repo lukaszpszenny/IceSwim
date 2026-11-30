@@ -6,7 +6,7 @@ SITE = "https://lukaszpszenny.github.io/IceSwim/"   # ZAŁOŻENIE: repo nazywa s
 EMAIL = "lukasz.pszenny@gmail.com"                  # ten sam adres jest publicznie na stronie Cold Dip
 COLDDIP = "https://lukaszpszenny.github.io/ColdDip/"
 UPDATED = "2026-11-30"
-V = "20261130b"   # wersja assetów (cache-busting)
+V = "20261130d"   # wersja assetów (cache-busting)
 EXTRA_LD = {}    # klucz strony -> funkcja(lang) zwracająca dodatkowe <script type="application/ld+json">
 
 def store_btns(cls="btn btn-xl", extra=""):
@@ -107,7 +107,7 @@ def head(lang, key, cur):
 '''
 
 NAV = [("features", "Funkcje§Features"), ("demo", "Demo§Demo"), ("gallery", "Na zegarku§On the watch"), ("rules", "Zasady§Rules"), ("watches", "Zegarki§Watches"), ("faq", "FAQ§FAQ")]
-NAV_MENU_EXTRA = [("notify", "Powiadom mnie / beta§Notify me / beta"), ("clubs", "Dla klubów§For clubs")]
+NAV_MENU_EXTRA = [("pro", "Darmowa i Pro§Free and Pro"), ("notify", "Powiadom mnie / beta§Notify me / beta"), ("clubs", "Dla klubów§For clubs")]
 def header(lang):
     items = "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV)
     items_menu = items + "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV_MENU_EXTRA) + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'

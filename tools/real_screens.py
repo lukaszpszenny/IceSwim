@@ -11,7 +11,7 @@ SCREENS = {  # nazwa -> plik źródłowy
  "home": "01_home", "rodzaj": "02_rodzaj", "dystans": "04_dystans", "temperatura": "06_temperatura",
  "bezpieczenstwo": "08_bezpieczenstwo", "plywanie": "11_plywanie-dlugosci", "ostrzezenie75": "12_plywanie-ostrzezenie-75",
  "limit": "13_plywanie-limit-iwsa", "koniec": "14_koniec-pytanie", "korekta": "16_korekta-ustawiona", "zapis": "19_zapis",
- "pb": "20_podsumowanie-pb", "historia": "22_historia", "statystyki": "25_statystyki-szczegoly", "ow": "34_ow-plywanie",
+ "pb": "20_podsumowanie-pb", "free-historia": "36_free-historia-5", "pro-blokada": "38_free-statystyki-zablokowane", "pro-odblokowane": "40_pro-odblokowane-kodem-klubowym", "historia": "22_historia", "statystyki": "25_statystyki-szczegoly", "ow": "34_ow-plywanie",
 }
 def circ(im):
     im = im.convert("RGBA"); s = im.size[0]

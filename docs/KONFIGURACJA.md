@@ -18,3 +18,9 @@ Bez `notifyUrl`/`notifyKey` formularz nadal działa: otwiera program pocztowy z 
 3. **Przekierowanie językowe.** Pierwsza wizyta na polskiej stronie głównej z przeglądarką bez polskiego → `/en/` (roboty i wejścia z tej samej witryny pomijane; nic nie jest zapisywane, dopóki nie klikniesz przełącznika PL/EN). Jeśli wolisz zawsze PL — usuń skrypt `iceswim-lang` z `<head>` strony głównej (`tools/common.py`).
 4. **Google Search Console / weryfikacja.** Cold Dip ma plik `google….html`; dla Ice Swim wymaga to konta Search Console — dodaj plik weryfikacyjny po założeniu usługi.
 5. **Opinie i liczby.** Nie ma sekcji opinii ani licznika pobrań (nie ma ich jeszcze). Gdy się pojawią — dodaj prawdziwe, z linkiem do źródła.
+
+## Wersja darmowa / Pro i kod klubowy
+
+- Tabela „Wersja darmowa i Pro” to sekcja `#pro` (`tools/home_a_pro.html`); treść zgodna z README aplikacji (commit 86996e1). Cena: „cena wkrótce” — nie wpisuj kwoty, dopóki zakup KiezelPay nie działa.
+- **Nie publikuj kodu klubowego** na stronie ani w repozytorium. Strona opisuje tylko, jak kod działa i że kluby partnerskie dostają go e-mailem. `tools/test_site.py` sprawdza, że w repo nie ma hasha ani wzorca kodu.
+- Zrzuty Pro (`free-historia`, `pro-blokada`, `pro-odblokowane`) generuje `tools/real_screens.py` z `ice-swim-app/media/`.

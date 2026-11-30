@@ -11,9 +11,12 @@ SHOTS = [
  ("koniec", "Zakończyć pływanie?§Finish the swim?"),
  ("korekta", "Korekta dystansu§Distance correction"),
  ("zapis", "Zapis: zapisz, edytuj, wróć§Save: save, edit, go back"),
- ("pb", "Podsumowanie z rekordem PB§Summary with a personal best"),
- ("historia", "Historia pływań§Swim history"),
- ("statystyki", "Statystyki: najlepszy w kategoriach§Stats: best in each category"),
+ ("pb", "Podsumowanie z rekordem PB (Pro)§Summary with a personal best (Pro)"),
+ ("historia", "Pełna historia pływań (Pro)§Full swim history (Pro)"),
+ ("free-historia", "Wersja darmowa: 5 ostatnich pływań§Free: the last 5 swims"),
+ ("statystyki", "Statystyki: najlepszy w kategoriach (Pro)§Stats: best in each category (Pro)"),
+ ("pro-blokada", "Ekran Pro: odblokowanie§Pro screen: unlocking"),
+ ("pro-odblokowane", "Pro odblokowane kodem klubowym§Pro unlocked with a club code"),
  ("ow", "Otwarta woda§Open water"),
 ]
 def shots():

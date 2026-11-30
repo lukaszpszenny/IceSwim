@@ -185,6 +185,14 @@ th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vert
 th{color:var(--ice);font-weight:700;background:rgba(111,216,255,.06);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td{color:var(--muted)} td strong,td:first-child{color:var(--frost)}
+.pro-table table{min-width:0;table-layout:fixed}
+.pro-table th,.pro-table td{padding:10px 8px}
+.pro-table th:first-child{width:52%}
+@media(min-width:700px){.pro-table th,.pro-table td{padding:11px 14px}}
+.pro-table tbody th{white-space:normal;background:none;color:var(--frost);font-weight:500}
+.pro-table th:nth-child(n+2),.pro-table td{text-align:center}
+.pro-table td.yes{color:var(--ice);font-weight:700}.pro-table td.no{color:var(--muted);opacity:.7}
+.pro-table thead th:last-child{color:#fff}
 .two{display:grid;gap:22px}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
 h3.sub{margin:0 0 10px;font-size:1.1rem}

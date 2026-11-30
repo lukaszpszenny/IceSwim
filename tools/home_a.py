@@ -25,11 +25,11 @@ CARDS = [
  ("list", "Dystanse Ice Cup§Ice Cup distances", "Lista 25, 50, 100, 250, 500, 750 i 1000 m jak w regulaminie ICP — albo „bez celu”. Aplikacja pamięta ostatni wybór.§The list 25, 50, 100, 250, 500, 750 and 1000 m as in the ICP rules — or “no target”. The app remembers your last choice."),
  ("shield", "Ekran bezpieczeństwa IWSA§IWSA safety screen", "Przed wejściem: kategoria A/B/C/D z temperatury wody, orientacyjny limit czasu i przypomnienie o asekuracji. Można go wyłączyć w ustawieniach.§Before you enter: category A/B/C/D from the water temperature, an indicative time limit and a reminder to have safety cover. It can be switched off in the settings."),
  ("bell", "Wibracja przy 75% i 100%§Vibration at 75% and 100%", "Zegarek wibruje przy 75% i 100% orientacyjnego limitu (A: 8 min, B: 15, C: 30), potem co minutę. Na basenie także po przepłynięciu planowanego dystansu.§The watch vibrates at 75% and 100% of the indicative limit (A: 8 min, B: 15, C: 30), then every minute. In the pool also when the planned distance is done."),
- ("heart", "Tętno na żywo§Live heart rate", "Tętno z czujnika zegarka widać na ekranie pływania, a średnie zapisuje się w historii.§Heart rate from the watch sensor shows on the swim screen and the average is stored in the history."),
+ ("heart", "Tętno na żywo§Live heart rate", "Pro: tętno z czujnika zegarka widać na ekranie pływania, a średnie zapisuje się w historii.§Pro: heart rate from the watch sensor shows on the swim screen and the average is stored in the history."),
  ("ruler", "Korekta po wyjściu z wody§Correction after the swim", "Dystans (krok 1 → 5 → 10 m przy przytrzymaniu), temperatura wody (0,1 → 0,5 → 1,0 °C, od −2 do 15 °C) i miejsce. Domyślna temperatura: z ostatniego pływania w tym miejscu, inaczej 2,0 °C.§Distance (step 1 → 5 → 10 m when held), water temperature (0.1 → 0.5 → 1.0 °C, from −2 to 15 °C) and place. Default temperature: from your last swim at that place, otherwise 2.0 °C."),
- ("trophy", "Rekordy PB§Personal bests", "PB osobno dla dystansu, trybu (basen / otwarta woda) i kategorii temperatury: „NOWY REKORD”, „PB w kat. B”, „+0:05 do PB”. Liczą się pływania w ±10% planowanego dystansu.§PB separately for distance, mode (pool / open water) and temperature category: “NEW RECORD”, “PB in cat. B”, “+0:05 to PB”. Swims within ±10% of the planned distance count."),
- ("chart", "Historia i statystyki§History and stats", "Do 100 ostatnich pływań oraz najlepszy czas ogółem i w każdej kategorii IWSA — z poprawionego dystansu i zatrzymanego czasu.§Up to 100 recent swims and the best time overall and in each IWSA category — from the corrected distance and the stopped time."),
- ("pin", "Miejsce§Place", "Lista miejsc ustawiana w Garmin Connect Mobile (do 8, po 24 znaki) plus ostatnio użyte; na zegarku wybierasz z listy.§A list of places set in Garmin Connect Mobile (up to 8, 24 characters each) plus recently used; on the watch you pick from the list."),
+ ("trophy", "Rekordy PB§Personal bests", "Pro: PB osobno dla dystansu, trybu (basen / otwarta woda) i kategorii temperatury: „NOWY REKORD”, „PB w kat. B”, „+0:05 do PB”. Liczą się pływania w ±10% planowanego dystansu.§Pro: PB separately for distance, mode (pool / open water) and temperature category: “NEW RECORD”, “PB in cat. B”, “+0:05 to PB”. Swims within ±10% of the planned distance count."),
+ ("chart", "Historia i statystyki§History and stats", "Ostatnie 5 pływań za darmo; w Pro do 100 oraz statystyki: najlepszy czas ogółem i w każdej kategorii IWSA — z poprawionego dystansu i zatrzymanego czasu.§The last 5 swims are free; Pro keeps up to 100 and adds stats: the best time overall and in each IWSA category — from the corrected distance and the stopped time."),
+ ("pin", "Miejsce§Place", "Lista miejsc ustawiana w Garmin Connect Mobile (3 za darmo, do 8 w Pro, po 24 znaki) plus ostatnio użyte; na zegarku wybierasz z listy.§A list of places set in Garmin Connect Mobile (3 free, up to 8 in Pro, 24 characters each) plus recently used; on the watch you pick from the list."),
  ("undo", "„Zakończyć?” i „Wróć do pływania”§“Finish?” and “Back to swimming”", "Przycisk Wstecz w wodzie nie zamyka aplikacji — pyta „Zakończyć pływanie?” i zatrzymuje Twój czas. Na ekranie zapisu możesz zapisać, edytować, odrzucić albo wrócić do pływania.§The Back button in the water does not close the app — it asks “Finish the swim?” and freezes your time. On the save screen you can save, edit, discard or go back to swimming."),
  ("btn", "Sterowanie przyciskami§Button controls", "Dotyk na ekranie pływania jest ignorowany (krople). Na Venu, gdy dotyk jest zablokowany: START = +, BACK = −, po 4 s bez ruchu wartość się zatwierdza.§Touch on the swim screen is ignored (water drops). On Venu with touch locked: START = +, BACK = −, and after 4 s idle the value is confirmed."),
  ("swim", "Zapis jako pływanie§Recorded as a swim", "Aktywność trafia do Garmin Connect jako pływanie, z polami dodatkowymi: poprawiony dystans, temperatura, miejsce, czas pływania i planowany dystans.§The activity goes to Garmin Connect as a swim, with extra fields: corrected distance, temperature, place, swim time and planned distance."),
@@ -71,7 +71,7 @@ def hero_how():
       </div>
     </section>
     <div class="band"><div class="wrap"><ul class="chips">
-      <li>⟦Basen i otwarta woda§Pool and open water⟧</li><li>⟦Dystanse ICP 25–1000 m§ICP distances 25–1000 m⟧</li><li>⟦Ekran bezpieczeństwa IWSA§IWSA safety screen⟧</li><li>⟦Korekta dystansu§Distance correction⟧</li><li>⟦Rekordy PB§PB records⟧</li><li>Venu · Forerunner · fēnix</li>
+      <li>⟦Basen i otwarta woda§Pool and open water⟧</li><li>⟦Dystanse ICP 25–1000 m§ICP distances 25–1000 m⟧</li><li>⟦Ekran bezpieczeństwa IWSA§IWSA safety screen⟧</li><li>⟦Korekta dystansu§Distance correction⟧</li><li>⟦Rekordy PB (Pro)§PB records (Pro)⟧</li><li>Venu · Forerunner · fēnix</li>
     </ul></div></div>
 
     <section id="features" data-mfold="⟦Pokaż wszystkie funkcje§Show all features⟧"><div class="wrap">
@@ -80,6 +80,7 @@ def hero_how():
       <div class="features">@@CARDS@@</div>
     </div></section>
 
+    @@PRO@@
     <section id="how" class="alt" data-mfold="⟦Pokaż wszystkie kroki§Show all steps⟧"><div class="wrap">
       <h2 class="sec-title">⟦Jak to działa§How it works⟧</h2>
       <p class="sec-lead">⟦Od wyboru dystansu do zapisu — w jednym przepływie, na przyciskach.§From picking a distance to saving — in one flow, on buttons.⟧</p>
@@ -104,4 +105,4 @@ def hero_how():
       </div>
     </div></section>
 '''
-    return h.replace("@@STORE@@", store_btns("btn btn-xl")).replace("@@COLD@@", COLDDIP).replace("@@CARDS@@", cards())
+    return h.replace("@@STORE@@", store_btns("btn btn-xl")).replace("@@COLD@@", COLDDIP).replace("@@CARDS@@", cards()).replace("@@PRO@@", open(__import__("os").path.join(__import__("os").path.dirname(__file__), "home_a_pro.html"), encoding="utf-8").read())

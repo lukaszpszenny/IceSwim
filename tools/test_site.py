@@ -51,7 +51,15 @@ with sync_playwright() as p:
         check(f"[{T}] wideo gra (t={ct:.1f}s, dł. {dur:.1f}s)", ct > 1 and 15 < dur < 25)
         pg.click(".player-btn"); check(f"[{T}] wideo pauza", pg.evaluate("document.querySelector('.player video').paused"))
         check(f"[{T}] brak napisów o makietach", not re.search(r"makiet|mockup", pg.content(), re.I))
-        check(f"[{T}] galeria: 15 prawdziwych zrzutów", pg.locator(".shot").count() == 15 and all(pg.evaluate("[...document.querySelectorAll('.shot img')].map(i=>i.complete && i.naturalWidth>0)")))
+        check(f"[{T}] galeria: 18 prawdziwych zrzutów", pg.locator(".shot").count() == 18 and all(pg.evaluate("[...document.querySelectorAll('.shot img')].map(i=>i.complete && i.naturalWidth>0)")))
+        # Free vs Pro (tabela, FAQ, kluby)
+        check(f"[{T}] tabela Free vs Pro (10 wierszy, kolumny Free/Pro)", pg.locator("#pro .pro-table tbody tr").count() == 10 and pg.locator("#pro .pro-table thead th").count() == 3)
+        check(f"[{T}] tabela Pro: Free 5 pływań, Pro do 100, miejsca 3/8", all(x in pg.inner_text("#pro .pro-table") for x in ("3", "8")) and bool(re.search(r"5 ostatnich|last 5", pg.inner_text("#pro .pro-table"))) and bool(re.search(r"do 100|up to 100", pg.inner_text("#pro .pro-table"))))
+        ft = pg.locator(".faq").text_content()
+        check(f"[{T}] FAQ: odblokowanie Pro i kod klubowy, cena wkrótce", all(x in ft for x in ("kzl.io/code", "Kod klubowy")) and bool(re.search(r"cena wkrótce|coming soon", ft, re.I)))
+        check(f"[{T}] FAQ: bez fałszywej ceny", not re.search(r"\d+[.,]\d{2}\s*(USD|EUR|PLN|zł|€|\$)|\$\s*\d|\d\s*(USD|EUR|PLN|zł)", pg.content()))
+        check(f"[{T}] kluby: kod klubowy + mail", pg.locator("#clubs a[href*='kod%20klubowy']").count() == 2)
+        check(f"[{T}] JSON-LD FAQ zawiera Pro", "kzl.io/code" in pg.evaluate("[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join('')"))
         pg.close()
     # mobile menu
     m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="pl-PL").new_page()
@@ -74,5 +82,21 @@ for f in ROOT.rglob("*.html"):
     for m in re.finditer(r'href="[^"]*#([\w-]+)"', html):
         pass
 check("brak martwych linków/zasobów wewnętrznych", not bad, bad[:10])
+# Pro: strona prywatności wspomina KiezelPay; kod klubowy nigdy nie jest publikowany
+import hashlib
+pri = [ROOT / "prywatnosc.html", ROOT / "en" / "privacy.html"]
+for f in pri:
+    t = f.read_text(encoding="utf-8")
+    check(f"prywatność ({f.name}): KiezelPay + kod klubowy lokalnie", "KiezelPay" in t and bool(re.search(r"lokalnie|locally", t)), str(f))
+pro_mc = pathlib.Path("/workspace/ice-swim-app/code/source/Pro.mc")
+leak = []
+if pro_mc.exists():
+    hashes = re.findall(r'"([0-9a-f]{64})"', pro_mc.read_text(encoding="utf-8"))
+    for f in ROOT.rglob("*"):
+        if f.suffix in (".html", ".md", ".py", ".js", ".json", ".txt", ".xml") and ".git" not in f.parts:
+            try: t = f.read_text(encoding="utf-8")
+            except Exception: continue
+            if any(h in t for h in hashes) or re.search(r"KOD-[A-Z0-9]{3,}|iceswim\.club", t): leak.append(str(f.relative_to(ROOT)))
+check("strona nie zawiera kodu klubowego ani jego hasha", not leak, leak[:5])
 check("brak błędów JS/konsoli", not errs, errs[:5])
 print("WYNIK:", "OK" if ok else "BŁĘDY"); sys.exit(0 if ok else 1)
