@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Krótka pętla (~9 s, kwadrat 480 px) do hero na telefonach: prawdziwe zrzuty z symulatora Garmin (Venu 2 Plus, v0.3.0),
+"""Krótka pętla (~9 s, kwadrat 480 px) do hero na telefonach: zrzuty ekranu aplikacji (Venu 2 Plus, 1.0.0),
 płynne przejścia, ostatnia klatka = pierwsza (bez skoku przy zapętleniu). Wynik: assets/video/ice-swim-loop.mp4 + .jpg (plakat)."""
 import pathlib, subprocess, tempfile
 from PIL import Image, ImageDraw

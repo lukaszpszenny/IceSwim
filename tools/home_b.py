@@ -16,14 +16,14 @@ SHOTS = [
  ("free-historia", "Wersja darmowa: 5 ostatnich pływań§Free: the last 5 swims"),
  ("statystyki", "Statystyki: najlepszy w kategoriach (Pro)§Stats: best in each category (Pro)"),
  ("jednostki-f", "Jednostki zegarka: temperatura w °F§Watch units: temperature in °F"),
- ("pro-blokada", "Ekran Pro: odblokowanie§Pro screen: unlocking"),
- ("pro-odblokowane", "Pro odblokowane kodem klubowym§Pro unlocked with a club code"),
+ ("pro-blokada", "Ekran Pro: cena i odblokowanie§Pro screen: price and unlocking"),
+ ("pro-odblokowane", "Pro odblokowane po zakupie§Pro unlocked after purchase"),
  ("ow", "Otwarta woda§Open water"),
 ]
 def shots():
     out = []
     for n, cap in SHOTS:
-        out.append('<figure class="shot"><button type="button" aria-label="⟦Powiększ§Enlarge⟧: ⟦%s⟧"><img src="{{R}}assets/img/screens/%s-venu.webp" data-base="{{R}}assets/img/screens/%s" width="416" height="416" loading="lazy" decoding="async" alt="⟦Zrzut z symulatora§Simulator screenshot⟧: ⟦%s⟧"></button><figcaption>⟦%s⟧</figcaption></figure>' % (cap, n, n, cap, cap))
+        out.append('<figure class="shot"><button type="button" aria-label="⟦Powiększ§Enlarge⟧: ⟦%s⟧"><img src="{{R}}assets/img/screens/%s-venu.webp" data-base="{{R}}assets/img/screens/%s" width="416" height="416" loading="lazy" decoding="async" alt="⟦Zrzut ekranu§Screenshot⟧: ⟦%s⟧"></button><figcaption>⟦%s⟧</figcaption></figure>' % (cap, n, n, cap, cap))
     return "".join(out)
 
 def demo_gallery():
@@ -79,12 +79,12 @@ def demo_gallery():
     <section id="gallery" class="alt"><div class="wrap">
       <div class="gallery-head">
         <div><h2 class="sec-title">⟦Na zegarku§On the watch⟧</h2>
-        <p class="sec-lead" style="margin:0">⟦Prawdziwe zrzuty z symulatora Garmin, wersja 0.3.0 — kliknij, żeby powiększyć. Przełącznik zmienia zegarek: Venu 2 Plus albo fēnix 7.§Real Garmin simulator screenshots, version 0.3.0 — click to enlarge. The switch changes the watch: Venu 2 Plus or fēnix 7.⟧</p></div>
+        <p class="sec-lead" style="margin:0">⟦Zrzuty ekranu aplikacji, wersja 1.0 — kliknij, żeby powiększyć. Przełącznik zmienia zegarek: Venu 2 Plus albo fēnix 7.§App screenshots, version 1.0 — click to enlarge. The switch changes the watch: Venu 2 Plus or fēnix 7.⟧</p></div>
         <div class="seg" role="group" aria-label="⟦Styl zegarka§Watch style⟧"><button type="button" data-bezel="venu" aria-pressed="true">Venu</button><button type="button" data-bezel="fenix" aria-pressed="false">fēnix</button></div>
       </div>
-      <!-- Prawdziwe zrzuty z symulatora (tools/real_screens.py). -->
+      <!-- Zrzuty ekranu aplikacji (tools/real_screens.py). -->
       <div class="shots">@@SHOTS@@</div>
-      <p class="shots-note">⟦Zrzuty pochodzą z symulatora, nie z zegarka. Dane na ekranach są testowe, a interfejs jest po polsku (aplikacja ma też angielski). Test na prawdziwym zegarku dopiero przed nami.§The screenshots come from the simulator, not a watch. The data on screen is test data and the interface is in Polish (the app also has English). A test on a real watch is still ahead.⟧</p>
+      <p class="shots-note">⟦Dane na ekranach są przykładowe, a interfejs jest po polsku (aplikacja ma też angielski).§The data on screen is sample data and the interface is in Polish (the app also has English).⟧</p>
     </div></section>
     <dialog class="lightbox" id="lightbox" aria-label="⟦Podgląd ekranu§Screen preview⟧"><div class="lb"><img id="lb-img" alt="" width="800" height="800"><p id="lb-cap"></p></div>
       <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="⟦Poprzedni§Previous⟧">‹</button><button class="lb-btn lb-next" id="lb-next" type="button" aria-label="⟦Następny§Next⟧">›</button><button class="lb-close" id="lb-close" type="button" aria-label="⟦Zamknij§Close⟧">×</button></dialog>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Krótki film (~20 s) ze ZRZUTÓW z symulatora Garmin (Venu 2 Plus, v0.3.0), składany przez ffmpeg.
+"""Krótki film (~20 s) ze ZRZUTÓW ekranu aplikacji (Venu 2 Plus, 1.0.0), składany przez ffmpeg.
 Wynik: assets/video/ice-swim-promo-{pl,en}.mp4 + plakat .jpg. Bez żadnych twierdzeń o wynikach/użytkownikach.
 Zrzuty: assets/img/screens/*-venu.webp (tools/real_screens.py)."""
 import pathlib, subprocess, tempfile
@@ -26,8 +26,8 @@ SC = {
         ("zapis","7","Save or go back to swimming","Save, edit, discard or go back"),
         ("pb","8","PB in the temperature category","The gap to your record at this distance"),
         ("statystyki","9","Stats","Best time in each IWSA category")]}
-TXT = {"pl": ("Pływanie lodowe na zegarku Garmin", "Prototyp v0.3.0 · wkrótce w Connect IQ", "Zrzuty z symulatora Garmin (Venu 2 Plus) · v0.3.0 · dane testowe · interfejs po polsku"),
-       "en": ("Ice swimming on your Garmin watch", "Prototype v0.3.0 · coming soon to Connect IQ", "Garmin simulator screenshots (Venu 2 Plus) · v0.3.0 · test data · Polish interface")}
+TXT = {"pl": ("Pływanie lodowe na zegarku Garmin", "Wersja 1.0 · Connect IQ Store", "Zrzuty ekranu aplikacji (Venu 2 Plus) · wersja 1.0 · dane przykładowe · interfejs po polsku"),
+       "en": ("Ice swimming on your Garmin watch", "Version 1.0 · Connect IQ Store", "App screenshots (Venu 2 Plus) · version 1.0 · sample data · Polish interface")}
 CSS = '''body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Inter,sans-serif;color:#eaf8ff;position:relative;
 background:radial-gradient(900px 600px at 80% 20%,#1d6a99 0,transparent 60%),radial-gradient(800px 500px at 0% 100%,#0d3a5e 0,transparent 55%),#04101d}
 .lanes{position:absolute;inset:0;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 70px,#6fd8ff 70px 72px)}

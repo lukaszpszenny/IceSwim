@@ -22,7 +22,7 @@ def vis(pg, sel): return pg.locator(sel + ":visible").count()
 c = ctx(); ext = []
 c.on("request", lambda r: ext.append(r.url) if not r.url.startswith(BASE) else None)
 pg = page(c)
-check("[domyślnie] plakietka „wkrótce”, brak przycisków sklepu", vis(pg, "[data-store-soon]") >= 2 and vis(pg, "[data-store]") == 0)
+check("[domyślnie] plakietka „Szukaj w Connect IQ Store”, brak przycisków sklepu", vis(pg, "[data-store-soon]") >= 2 and vis(pg, "[data-store]") == 0)
 check("[domyślnie] brak zewnętrznych żądań (prywatność)", not ext, ext[:3])
 check("[domyślnie] brak GoatCounter", pg.evaluate("typeof window.goatcounter") == "undefined")
 check("[domyślnie] blok „postaw kawę” ukryty", vis(pg, "#support") == 0)
@@ -59,7 +59,7 @@ for name, ua, ph in (("iPhone", IPH, True), ("Android", AND, True)):
     hrefs = pg.evaluate("[...document.querySelectorAll('[data-store]')].filter(a=>a.offsetParent!==null||a.closest('.header')).map(a=>a.getAttribute('href'))")
     allh = pg.evaluate("[...document.querySelectorAll('[data-store]')].map(a=>a.getAttribute('href'))")
     check(f"[sklep/{name}] link do aplikacji Connect IQ bez prefiksu języka", allh and all(h == "https://apps.garmin.com/apps/" + UUID for h in allh), allh[:2])
-    check(f"[sklep/{name}] plakietki „wkrótce” ukryte, przycisk widoczny", vis(pg, "[data-store-soon]") == 0 and vis(pg, ".hero [data-store]") == 1)
+    check(f"[sklep/{name}] plakietki „Szukaj w Connect IQ Store” ukryte, przycisk widoczny", vis(pg, "[data-store-soon]") == 0 and vis(pg, ".hero [data-store]") == 1)
     check(f"[sklep/{name}] wskazówka „otworzy się w aplikacji”, brak QR", vis(pg, "[data-store-phone]") == 1 and vis(pg, "[data-store-desktop]") == 0)
     pg.evaluate("window.scrollTo(0,2500)"); pg.wait_for_timeout(500)
     check(f"[sklep/{name}] pasek na telefonie prowadzi do sklepu", pg.evaluate("(()=>{const b=document.querySelector('.mobile-cta-bar');return b.classList.contains('is-on')&&b.querySelector('a').href==='https://apps.garmin.com/apps/%s'})()" % UUID))
@@ -76,7 +76,7 @@ c = ctx(permissions=["clipboard-read", "clipboard-write"]); with_cfg(c, storeUrl
 pg.click("[data-copy-store]"); pg.wait_for_timeout(300)
 check("[sklep] „Kopiuj link” kopiuje adres bez prefiksu języka", pg.evaluate("navigator.clipboard.readText()") == "https://apps.garmin.com/apps/" + UUID); c.close()
 c = ctx(); with_cfg(c, storeUrl="javascript:alert(1)"); pg = page(c)
-check("[sklep] niepoprawny storeUrl jest ignorowany (zostaje „wkrótce”)", vis(pg, "[data-store]") == 0 and vis(pg, "[data-store-soon]") >= 2); c.close()
+check("[sklep] niepoprawny storeUrl jest ignorowany (zostaje plakietka)", vis(pg, "[data-store]") == 0 and vis(pg, "[data-store-soon]") >= 2); c.close()
 c = ctx(phone=True, ua=IPH); with_cfg(c, storeUrl=UUID); pg = page(c, "poradnik/gps-w-wodzie-i-korekta-dystansu.html")
 check("[sklep] CTA w poradniku też przełącza się na przycisk", vis(pg, ".guide-cta [data-store]") == 1 and vis(pg, ".guide-cta [data-store-soon]") == 0); c.close()
 
@@ -125,7 +125,7 @@ check("[e-mail] przycisk Napisz ma „Kopiuj adres” i „Gmail”", pg.locator
 pg.locator("#contact .mail-copy").click(); pg.wait_for_timeout(200); check("[e-mail] „Kopiuj adres” kopiuje adres", pg.evaluate("navigator.clipboard.readText()") == "lukasz.pszenny@gmail.com")
 pg.click("[data-copy-target]"); pg.wait_for_timeout(200)
 check("[kluby] „Kopiuj tekst” kopiuje tekst z linkiem do strony", "IceSwim/" in pg.evaluate("navigator.clipboard.readText()") and "Ice Swim" in pg.evaluate("navigator.clipboard.readText()"))
-txt = pg.input_value("#club-text"); check("[kluby] tekst nie twierdzi o oficjalności ani nie podaje liczb", "oficjaln" not in txt.lower() and "użytkowni" not in txt.lower() and "prototyp" in txt.lower())
+txt = pg.input_value("#club-text"); check("[kluby] tekst nie twierdzi o oficjalności ani nie podaje liczb", "oficjaln" not in txt.lower() and "użytkowni" not in txt.lower() and "garmin" in txt.lower())
 check("[kluby] pliki do pobrania istnieją (plakat PDF/PNG, grafika 4:5)", all((ROOT / f).stat().st_size > 10000 for f in ("assets/posters/ice-swim-plakat-pl.pdf", "assets/posters/ice-swim-plakat-pl.png", "assets/posters/ice-swim-plakat-en.pdf", "assets/img/share/ice-swim-post-pl.jpg", "assets/img/share/ice-swim-post-en.jpg", "assets/video/ice-swim-loop.mp4")))
 c.close()
 c = ctx(); c.add_init_script("window.__shared=null;navigator.share=function(d){window.__shared=d;return Promise.resolve()}"); pg = page(c)
@@ -134,7 +134,7 @@ check("[udostępnianie] Web Share API dostaje adres kanoniczny", sh and sh["url"
 c = ctx(permissions=["clipboard-read", "clipboard-write"]); c.add_init_script("Object.defineProperty(navigator,'share',{value:undefined})"); pg = page(c)
 pg.click("[data-share]"); pg.wait_for_timeout(200); check("[udostępnianie] bez Web Share kopiuje link", pg.evaluate("navigator.clipboard.readText()").endswith("/IceSwim/")); c.close()
 
-# --- formularz „Powiadom mnie / beta”
+# --- formularz „Napisz do mnie”
 c = ctx(); pg = page(c)
 def fill(pg, email="jan@example.com", fam="Venu", model="Venu 3", msg="Test"):
     pg.fill("#notify input[name=email]", email); pg.fill("#notify input[name=model]", model); pg.fill("#notify textarea", msg)
@@ -142,9 +142,9 @@ def fill(pg, email="jan@example.com", fam="Venu", model="Venu 3", msg="Test"):
 pg.click("#notify .nf-submit"); check("[formularz] brak zegarka → komunikat", "zegarka" in pg.inner_text("#notify .nf-status").lower())
 fill(pg, email="zly", fam="Venu"); pg.click("#notify .nf-submit"); check("[formularz] zły e-mail → komunikat", "e-mail" in pg.inner_text("#notify .nf-status").lower())
 fill(pg); pg.uncheck("#notify input[name=want][value=notify]", force=True); pg.click("#notify .nf-submit"); check("[formularz] bez wyboru celu → komunikat", pg.inner_text("#notify .nf-status").strip() != "" and pg.get_attribute("#notify form", "data-last-mailto") is None)
-pg.check("#notify input[name=want][value=beta]", force=True); pg.click("#notify .nf-submit")
+pg.check("#notify input[name=want][value=bug]", force=True); pg.click("#notify .nf-submit")
 mt = pg.get_attribute("#notify form", "data-last-mailto") or ""
-check("[formularz] bez konta: gotowy mailto z danymi, bez wysyłki na serwer", mt.startswith("mailto:lukasz.pszenny@gmail.com?subject=") and "jan%40example.com" in mt and "beta" in mt and "pocztowy" in pg.inner_text("#notify .nf-status"), mt[:80])
+check("[formularz] bez konta: gotowy mailto z danymi, bez wysyłki na serwer", mt.startswith("mailto:lukasz.pszenny@gmail.com?subject=") and "jan%40example.com" in mt and "bug" in mt and "pocztowy" in pg.inner_text("#notify .nf-status"), mt[:80])
 c.close()
 for status_code, ok_expected in ((201, True), (500, False)):
     c = ctx(); with_cfg(c, notifyUrl="https://example.invalid/rest/v1/iceswim_notify", notifyKey="test-publishable-key"); got = {}

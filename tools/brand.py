@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ikony, favicon i obraz OG dla Ice Swim (z assets/img/logo.svg i zrzutów z symulatora)."""
+"""Ikony, favicon i obraz OG dla Ice Swim (z assets/img/logo.svg i zrzutów ekranu aplikacji)."""
 import pathlib
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -16,10 +16,10 @@ def og_html(lang):
     <div style="position:absolute;left:70px;top:190px;width:560px">
       <div style="font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.03em">{"Pływanie lodowe na zegarku Garmin" if P else "Ice swimming on your Garmin watch"}</div>
       <div style="margin-top:22px;font-size:24px;color:#9fc4d8">{"Dystanse Ice Cup, korekta dystansu, temperatura wody, miejsce i statystyki." if P else "Ice Cup distances, distance correction, water temperature, place and stats."}</div>
-      <div style="margin-top:34px;display:inline-block;padding:12px 24px;border-radius:99px;border:2px solid #6fd8ff;color:#6fd8ff;font-size:24px;font-weight:700">{"Wkrótce w Connect IQ" if P else "Coming soon to Connect IQ"}</div></div>
+      <div style="margin-top:34px;display:inline-block;padding:12px 24px;border-radius:99px;border:2px solid #6fd8ff;color:#6fd8ff;font-size:24px;font-weight:700">{"Aplikacja Connect IQ · wersja 1.0" if P else "Connect IQ app · version 1.0"}</div></div>
     <img src="{watch2.as_uri()}" style="position:absolute;right:290px;top:190px;width:300px;transform:rotate(-6deg);border-radius:50%;box-shadow:0 0 0 6px #1b2b3a">
     <img src="{watch.as_uri()}" style="position:absolute;right:30px;top:220px;width:350px;transform:rotate(5deg);border-radius:50%;box-shadow:0 0 0 8px #1b2b3a">
-    <div style="position:absolute;right:30px;bottom:18px;font-size:15px;color:#7ea3b8">{"zrzuty z symulatora Garmin" if P else "Garmin simulator screenshots"}</div></body>'''
+    <div style="position:absolute;right:30px;bottom:18px;font-size:15px;color:#7ea3b8">{"zrzuty ekranu aplikacji" if P else "app screenshots"}</div></body>'''
 def main():
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])

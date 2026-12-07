@@ -1,5 +1,5 @@
 /* Ice Swim — dodatki strony pod telefony: przycisk sklepu i link do aplikacji Connect IQ, kod QR na komputerze,
-   pasek „pobierz” na telefonie, zwijanie długich sekcji, formularz „Powiadom mnie / beta”, kopiowanie, udostępnianie,
+   pasek „pobierz” na telefonie, zwijanie długich sekcji, formularz „Napisz do mnie”, kopiowanie, udostępnianie,
    pętla wideo, opcjonalny licznik GoatCounter. Przełączniki: assets/js/config.js (domyślnie wszystko wyłączone). */
 (function () {
   "use strict";
@@ -7,16 +7,16 @@
   var SELF = document.currentScript && document.currentScript.src;
   var LANG = (document.documentElement.lang || "pl").slice(0, 2) === "en" ? "en" : "pl";
   var TX = {
-    pl: { barStore: "Pobierz — Connect IQ Store", barSoon: "Powiadom mnie o premierze", copied: "Skopiowano ✓", copyLink: "Kopiuj link", sharedCopy: "Link skopiowany ✓",
-      email: "Podaj poprawny adres e-mail.", pick: "Wybierz rodzinę zegarka.", want: "Zaznacz, o co chodzi (powiadomienie lub beta).", sending: "Wysyłam…",
-      ok: "Dziękuję! Odezwę się, gdy będzie premiera lub beta.", err: "Nie udało się wysłać. Spróbuj ponownie albo napisz na ",
+    pl: { barStore: "Pobierz — Connect IQ Store", barSoon: "Napisz do mnie", copied: "Skopiowano ✓", copyLink: "Kopiuj link", sharedCopy: "Link skopiowany ✓",
+      email: "Podaj poprawny adres e-mail.", pick: "Wybierz rodzinę zegarka.", want: "Zaznacz, o co chodzi.", sending: "Wysyłam…",
+      ok: "Dziękuję! Odpiszę najszybciej, jak się da.", err: "Nie udało się wysłać. Spróbuj ponownie albo napisz na ",
       mailto: "Otworzyłem Twój program pocztowy z gotową wiadomością — wystarczy ją wysłać. (Formularz nie wysyła danych na żaden serwer.)",
-      qrAlt: "Kod QR: otwórz Ice Swim w Connect IQ Store na telefonie", subjN: "Ice Swim — powiadom mnie / beta", more: " ▾" },
-    en: { barStore: "Get it — Connect IQ Store", barSoon: "Notify me at launch", copied: "Copied ✓", copyLink: "Copy link", sharedCopy: "Link copied ✓",
-      email: "Please enter a valid email address.", pick: "Please pick a watch family.", want: "Tick what you want (a notification or the beta).", sending: "Sending…",
-      ok: "Thank you! I will write when the release or the beta is ready.", err: "Could not send. Try again or write to ",
+      qrAlt: "Kod QR: otwórz Ice Swim w Connect IQ Store na telefonie", subjN: "Ice Swim — wiadomość", more: " ▾" },
+    en: { barStore: "Get it — Connect IQ Store", barSoon: "Write to me", copied: "Copied ✓", copyLink: "Copy link", sharedCopy: "Link copied ✓",
+      email: "Please enter a valid email address.", pick: "Please pick a watch family.", want: "Tick what it is about.", sending: "Sending…",
+      ok: "Thank you! I will reply as soon as I can.", err: "Could not send. Try again or write to ",
       mailto: "I opened your mail app with a ready message — just send it. (The form does not send any data to a server.)",
-      qrAlt: "QR code: open Ice Swim in the Connect IQ Store on your phone", subjN: "Ice Swim — notify me / beta", more: " ▾" }
+      qrAlt: "QR code: open Ice Swim in the Connect IQ Store on your phone", subjN: "Ice Swim — message", more: " ▾" }
   }[LANG];
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -208,7 +208,7 @@
     var s = ev.target.closest("section[id], header, footer, aside"); gcEvent(n, s ? (s.id ? "#" + s.id : s.tagName.toLowerCase()) : "");
   }, true);
 
-  /* ---------- formularz „Powiadom mnie / beta” ---------- */
+  /* ---------- formularz „Napisz do mnie” ---------- */
   var UTMK = "iceswim-utm";
   function utm() {
     if (!cfg.notifyUrl) return "";

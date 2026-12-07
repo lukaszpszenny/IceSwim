@@ -5,9 +5,9 @@ Wszystkie przełączniki są w **`assets/js/config.js`** (jeden obiekt `ICESWIM_
 
 | Klucz | Domyślnie | Co włącza | Czego potrzeba |
 |---|---|---|---|
-| `storeUrl` | `""` | Przyciski „Pobierz z Connect IQ Store” zamiast plakietek „wkrótce” (nagłówek, hero, kontakt, pasek na telefonie, poradniki, wsparcie). Na telefonie link idzie na `https://apps.garmin.com/apps/<UUID>` (bez prefiksu języka → otwiera się od razu w aplikacji Connect IQ Store, w języku użytkownika). Na komputerze: link z prefiksem `pl-PL`/`en-US`, kod QR „otwórz na telefonie”, przycisk „Kopiuj link”. | Prawdziwy adres aplikacji po publikacji: wklej cały adres ze sklepu albo samo `<UUID>`. |
+| `storeUrl` | `""` | Przyciski „Pobierz z Connect IQ Store” zamiast neutralnych plakietek „Szukaj Ice Swim w Connect IQ Store” (nagłówek, hero, kontakt, pasek na telefonie, poradniki, wsparcie). Na telefonie link idzie na `https://apps.garmin.com/apps/<UUID>` (bez prefiksu języka → otwiera się od razu w aplikacji Connect IQ Store, w języku użytkownika). Na komputerze: link z prefiksem `pl-PL`/`en-US`, kod QR „otwórz na telefonie”, przycisk „Kopiuj link”. | Prawdziwy adres aplikacji po publikacji: wklej cały adres ze sklepu albo samo `<UUID>`. |
 | `goatcounterCode` | `""` | Licznik GoatCounter (bez ciasteczek) + zdarzenia kliknięć `klik-…` (sklep, mail, kopiowanie, język, formularz, galeria, wideo…). Stopka sama zmienia zdanie o prywatności. | Konto na goatcounter.com z kodem, np. `iceswim` (**nie** `colddip`). |
-| `notifyUrl`, `notifyKey` | `""` | Formularz „Powiadom mnie / beta” zapisuje zgłoszenia w Supabase zamiast otwierać maila. | Własny projekt Supabase i tabela `iceswim_notify` (SQL: `docs/supabase-iceswim-notify.sql`); `notifyKey` to **publiczny** klucz publishable/anon (RLS = tylko INSERT). |
+| `notifyUrl`, `notifyKey` | `""` | Formularz „Napisz do mnie” zapisuje zgłoszenia w Supabase zamiast otwierać maila. | Własny projekt Supabase i tabela `iceswim_notify` (SQL: `docs/supabase-iceswim-notify.sql`); `notifyKey` to **publiczny** klucz publishable/anon (RLS = tylko INSERT). |
 | `showSupport`, `supportUrl` | `false`, `""` | Blok „Postaw kawę”. | Link do płatności (Buy Me a Coffee / PayPal) — czy w ogóle chcesz ten blok? |
 
 Bez `notifyUrl`/`notifyKey` formularz nadal działa: otwiera program pocztowy z gotową wiadomością (nic nie jest wysyłane przez stronę).
@@ -21,6 +21,6 @@ Bez `notifyUrl`/`notifyKey` formularz nadal działa: otwiera program pocztowy z 
 
 ## Wersja darmowa / Pro i kod klubowy
 
-- Tabela „Wersja darmowa i Pro” to sekcja `#pro` (`tools/home_a_pro.html`); treść zgodna z README aplikacji (commit 86996e1). Cena: „cena wkrótce” — nie wpisuj kwoty, dopóki zakup KiezelPay nie działa.
+- Tabela „Wersja darmowa i Pro” to sekcja `#pro` (`tools/home_a_pro.html`); treść zgodna z README aplikacji (commit 86996e1). Cena: Pro 4,99 USD jednorazowo (KiezelPay); zniżka klubowa −50% to kod rabatowy wpisywany przy płatności u KiezelPay, aplikacja nie ma pola na kod.
 - **Nie publikuj kodu klubowego** na stronie ani w repozytorium. Strona opisuje tylko, jak kod działa i że kluby partnerskie dostają go e-mailem. `tools/test_site.py` sprawdza, że w repo nie ma hasha ani wzorca kodu.
 - Zrzuty Pro (`free-historia`, `pro-blokada`, `pro-odblokowane`) generuje `tools/real_screens.py` z `ice-swim-app/media/`.

@@ -56,14 +56,26 @@ with sync_playwright() as p:
         check(f"[{T}] galeria: 19 prawdziwych zrzutów", pg.locator(".shot").count() == 19 and all(pg.evaluate("[...document.querySelectorAll('.shot img')].map(i=>i.complete && i.naturalWidth>0)")))
         # Free vs Pro (tabela, FAQ, kluby)
         _b = pg.locator("body").text_content()
-        check(f"[{T}] v0.3.0 na stronie, nigdzie v0.2.0 ani zakres −2…15", "v0.3.0" in _b and "0.2.0" not in _b and not re.search(r"od −2 do 15|from −2 to 15|−2…15 °C", _b))
-        check(f"[{T}] treść v0.3.0: nazwa aktywności, cofnięcie 5 s, °F/yd/mi, 30 s, godzina", all(re.search(x, _b) for x in (r"Pływanie lodowe", r"5 s", r"°F", r"yd", r"30 s", r"12 / 24")))
+        check(f"[{T}] wersja 1.0, bez starych wersji i zakresu −2…15", ("1.0" in _b) and "0.3.0" not in _b and "0.2.0" not in _b and not re.search(r"od −2 do 15|from −2 to 15|−2…15 °C", _b))
+        check(f"[{T}] brak słów: prototyp/beta/wkrótce/symulator/wczesna wersja", not re.search(r"prototyp|prototype|\bbeta\b|\bbet[aęy]\b|wkrótce|coming soon|symulator|simulator|wczesn|early (version|access)|pre-release", pg.content(), re.I))
+        check(f"[{T}] treść 1.0: nazwa aktywności, cofnięcie 5 s, °F/yd/mi, 30 s, godzina", all(re.search(x, _b) for x in (r"Pływanie lodowe", r"5 s", r"°F", r"yd", r"30 s", r"12 / 24")))
         check(f"[{T}] tabela Free vs Pro (10 wierszy, kolumny Free/Pro)", pg.locator("#pro .pro-table tbody tr").count() == 10 and pg.locator("#pro .pro-table thead th").count() == 3)
         check(f"[{T}] tabela Pro: Free 5 pływań, Pro do 100, miejsca 3/8", all(x in pg.inner_text("#pro .pro-table") for x in ("3", "8")) and bool(re.search(r"5 ostatnich|last 5", pg.inner_text("#pro .pro-table"))) and bool(re.search(r"do 100|up to 100", pg.inner_text("#pro .pro-table"))))
         ft = pg.locator(".faq").text_content()
-        check(f"[{T}] FAQ: odblokowanie Pro i kod klubowy, cena wkrótce", all(x in ft for x in ("kzl.io/code", "Kod klubowy")) and bool(re.search(r"cena wkrótce|coming soon", ft, re.I)))
-        check(f"[{T}] FAQ: bez fałszywej ceny", not re.search(r"\d+[.,]\d{2}\s*(USD|EUR|PLN|zł|€|\$)|\$\s*\d|\d\s*(USD|EUR|PLN|zł)", pg.content()))
-        check(f"[{T}] kluby: kod klubowy + mail", pg.locator("#clubs a[href*='kod%20klubowy']").count() == 2)
+        check(f"[{T}] FAQ: zakup Pro (kzl.io/code), cena 4,99 i zniżka −50% jako kod rabatowy", "kzl.io/code" in ft and bool(re.search(r"4,99 USD|\$4\.99", ft)) and bool(re.search(r"kod rabatowy|discount code", ft)))
+        _pt = pg.locator("#pro").text_content()
+        check(f"[{T}] cena Pro 4,99 USD i zniżka klubów −50% w sekcji Pro", bool(re.search(r"4,99 USD|\$4\.99", _pt)) and bool(re.search(r"50%", _pt)) and "kzl.io/code" in _pt)
+        check(f"[{T}] w aplikacji nie ma pola na kod klubowy (strona nie każe go wpisywać w ustawieniach)", not re.search(r"Ustawienia → „Kod klubowy”|Settings → “Kod klubowy”", pg.content()))
+        check(f"[{T}] kluby: prośba o kod rabatowy (mailto)", pg.locator("#clubs a[href*='kod%20rabatowy']").count() >= 1)
+        APPS = {"colddip": ("https://apps.garmin.com/en-US/apps/b386c269-1eec-45a3-be73-6c3a3b51d8b0", "https://lukaszpszenny.github.io/ColdDip/" + ("pl/" if lang == "pl" else "")),
+                "heatdip": ("https://apps.garmin.com/apps/96ae292c-ebd3-4a0f-be77-13867fdfbe71", "https://lukaszpszenny.github.io/HeatDip/" + ("pl/" if lang == "pl" else ""))}
+        hrefs = pg.evaluate("[...document.querySelectorAll('#apps a')].map(a=>a.getAttribute('href'))")
+        FACES = ["https://apps.garmin.com/apps/fb505708-8386-4fbe-9d02-ecb85294f434", "https://apps.garmin.com/en-US/apps/fe325c7e-b38d-4a9a-b43e-f5b09780f3a8", "https://apps.garmin.com/apps/d3247a43-3e45-467b-ab33-db968f41af99"]
+        check(f"[{T}] inne aplikacje: Cold Dip i Heat Dip (sklep + strona w tym języku)", all(u in hrefs for v in APPS.values() for u in v), hrefs)
+        check(f"[{T}] tarcze: Mors – tarcza, Mors Level, Heat Dip Face z linkami do sklepu", all(u in hrefs for u in FACES) and all(n in pg.locator("#apps").text_content() for n in ("Mors – tarcza", "Mors Level", "Heat Dip Face")))
+        check(f"[{T}] sekcja aplikacji: obrazki załadowane", all(pg.evaluate("[...document.querySelectorAll('#apps img')].map(i=>(i.scrollIntoView(),true))")) and (pg.wait_for_timeout(600) or True) and all(pg.evaluate("[...document.querySelectorAll('#apps img')].map(i=>i.complete && i.naturalWidth>0)")) and pg.locator("#apps img").count() == 5)
+        fl = pg.evaluate("[...document.querySelectorAll('.footer-apps a')].map(a=>a.getAttribute('href'))")
+        check(f"[{T}] stopka: linki do Cold Dip i Heat Dip (strona i sklep)", all(u in fl for v in APPS.values() for u in v), fl)
         check(f"[{T}] JSON-LD FAQ zawiera Pro", "kzl.io/code" in pg.evaluate("[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join('')"))
         pg.close()
     # mobile menu
@@ -92,7 +104,7 @@ import hashlib
 pri = [ROOT / "prywatnosc.html", ROOT / "en" / "privacy.html"]
 for f in pri:
     t = f.read_text(encoding="utf-8")
-    check(f"prywatność ({f.name}): KiezelPay + kod klubowy lokalnie", "KiezelPay" in t and bool(re.search(r"lokalnie|locally", t)), str(f))
+    check(f"prywatność ({f.name}): KiezelPay + kod rabatowy tylko u KiezelPay", "KiezelPay" in t and "kzl.io/code" in t and not re.search(r"wkrótce|coming soon|beta", t, re.I), str(f))
 pro_mc = pathlib.Path("/workspace/ice-swim-app/code/source/Pro.mc")
 leak = []
 if pro_mc.exists():

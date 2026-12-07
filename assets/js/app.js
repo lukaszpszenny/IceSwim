@@ -191,16 +191,16 @@
   });
 
   /* sprawdzanie modelu zegarka */
-  // s = sprawdzony w symulatorze (v0.3.0), m = w manifeście, p = odłożony, n = nieobsługiwany
+  // s = obsługiwany, p = nieobsługiwany (Venu 1 / Sq), n = tylko tarcze (Swim 2)
   var MODELS = [
-    ["Venu 2", "m"], ["Venu 2 Plus", "s"], ["Venu 2S", "m"], ["Venu 3", "m"], ["Venu 3S", "m"], ["Venu 4", "m"], ["Venu X1", "s"],
-    ["Forerunner 55", "s", "fr55"], ["Forerunner 165", "m", "fr165"], ["Forerunner 170", "m", "fr170"], ["Forerunner 255", "m", "fr255"], ["Forerunner 265", "m", "fr265"], ["Forerunner 570", "m", "fr570"], ["Forerunner 955", "m", "fr955"], ["Forerunner 965", "m", "fr965"], ["Forerunner 970", "s", "fr970"],
-    ["fēnix 6", "m"], ["fēnix 7", "s"], ["fēnix 8", "m"], ["fēnix 9", "m"], ["fēnix E", "m"],
+    ["Venu 2", "s"], ["Venu 2 Plus", "s"], ["Venu 2S", "s"], ["Venu 3", "s"], ["Venu 3S", "s"], ["Venu 4", "s"], ["Venu X1", "s"],
+    ["Forerunner 55", "s", "fr55"], ["Forerunner 165", "s", "fr165"], ["Forerunner 170", "s", "fr170"], ["Forerunner 255", "s", "fr255"], ["Forerunner 265", "s", "fr265"], ["Forerunner 570", "s", "fr570"], ["Forerunner 955", "s", "fr955"], ["Forerunner 965", "s", "fr965"], ["Forerunner 970", "s", "fr970"],
+    ["fēnix 6", "s"], ["fēnix 7", "s"], ["fēnix 8", "s"], ["fēnix 9", "s"], ["fēnix E", "s"],
     ["Venu (1)", "p"], ["Venu Sq", "p"], ["Venu Sq 2", "p"],
     ["Swim 2", "n"]
   ];
-  var ST = { pl: { s: "Sprawdzony w symulatorze", m: "W manifeście", p: "Odłożony", n: "Nieobsługiwany" }, en: { s: "Checked in simulator", m: "In the manifest", p: "Postponed", n: "Not supported" } }[LANG];
-  var NOTE = { pl: { n: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", p: "Odłożony na później — brak wyboru tekstu i mało przycisków.", s: "Zbudowany i przeklikany w symulatorze Garmin; test na zegarku dopiero przed nami.", m: "Jest w manifeście v0.3.0; jeszcze niesprawdzony w symulatorze ani na zegarku." }, en: { n: "Swim 2 only supports watch faces, not apps.", p: "Postponed — no text picker and few buttons.", s: "Built and clicked through in the Garmin simulator; a real-watch test is still ahead.", m: "In the v0.3.0 manifest; not yet checked in the simulator or on a watch." } }[LANG];
+  var ST = { pl: { s: "Obsługiwany", p: "Nieobsługiwany", n: "Nieobsługiwany" }, en: { s: "Supported", p: "Not supported", n: "Not supported" } }[LANG];
+  var NOTE = { pl: { n: "Swim 2 obsługuje tylko tarcze, nie aplikacje.", p: "Brak wyboru tekstu i mało przycisków — Ice Swim nie działa na tym zegarku.", s: "Ice Swim działa na tym zegarku." }, en: { n: "Swim 2 only supports watch faces, not apps.", p: "No text picker and few buttons — Ice Swim does not run on this watch.", s: "Ice Swim runs on this watch." } }[LANG];
   function norm(s) { return s.toLowerCase().replace(/ē/g, "e").replace(/[^a-z0-9]+/g, ""); }
   var q = $("#model-q"), ql = $("#model-list");
   function renderModels() {

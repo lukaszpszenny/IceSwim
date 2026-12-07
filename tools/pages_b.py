@@ -46,7 +46,7 @@ def g2():
         <li>⟦Tempo i porównania liczą się z poprawionego dystansu i zatrzymanego czasu.§Pace and comparisons use the corrected distance and the stopped time.⟧</li>
       </ul>
       <h2>⟦Co zobaczysz w Garmin Connect§What you will see in Garmin Connect⟧</h2>
-      <p>⟦Garmin Connect pokaże dystans i czas natywne dla sesji — aplikacja nie może ich podmienić. Poprawiony dystans, temperaturę wody, miejsce i czas pływania zapisujemy w polach dodatkowych aktywności; zwykle są widoczne po instalacji aplikacji ze sklepu lub bety.§Garmin Connect will show the session's native distance and time — the app cannot replace them. We store the corrected distance, water temperature, place and swim time in additional activity fields; they are usually visible when the app is installed from the store or a beta.⟧</p>
+      <p>⟦Garmin Connect pokaże dystans i czas natywne dla sesji — aplikacja nie może ich podmienić. Poprawiony dystans, temperaturę wody, miejsce i czas pływania zapisujemy w polach dodatkowych aktywności; zwykle są widoczne po instalacji aplikacji ze sklepu.§Garmin Connect will show the session's native distance and time — the app cannot replace them. We store the corrected distance, water temperature, place and swim time in additional activity fields; they are usually visible when the app is installed from the store.⟧</p>
       <h2>⟦Wskazówki§Tips⟧</h2>
       <ul>
         <li>⟦Jeśli to możliwe, płyń po zmierzonej trasie (boje, brzeg, znany odcinek).§If possible, swim a measured course (buoys, shoreline, a known stretch).⟧</li>

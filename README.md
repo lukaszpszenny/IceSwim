@@ -19,9 +19,9 @@ tożsamością (lodowy błękit, motyw torów pływackich i kryształu lodu).
 Wszystkie linki są względne, więc strona działa zarówno na domenie głównej, jak i jako projekt GitHub Pages (`użytkownik.github.io/IceSwim/`).
 Wyboru języka nie zapisujemy w przeglądarce — strona nie używa ciasteczek, localStorage ani trackerów.
 
-## Prawdziwe zrzuty z symulatora
+## Zrzuty ekranu aplikacji
 
-Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice Swim v0.3.0, dane testowe, interfejs po polsku — strona EN używa tych samych zrzutów):
+Ekrany zegarka na stronie to **prawdziwe zrzuty ekranu aplikacji** (Ice Swim 1.0.0, Venu 2 Plus i fēnix 7, przykładowe dane, interfejs po polsku — strona EN używa tych samych zrzutów):
 
 * `assets/img/screens/<ekran>-<venu|fenix>.webp` — 15 ekranów × 2 obudowy (Venu 2 Plus 416 px, fēnix 7 260 px), okrągła maska alfa.
   Generuje je `tools/real_screens.py` ze źródeł `/workspace/ice-swim-app/media/{venu2plus,fenix7}/NN_*.png`.
@@ -29,24 +29,24 @@ Ekrany zegarka na stronie to **prawdziwe zrzuty z symulatora Connect IQ** (Ice S
 * `assets/video/ice-swim-promo-<pl|en>.mp4` + `.jpg` (plakat) — film ~20 s ze zrzutów (`tools/make_video.py`, ffmpeg, ~0,4 MB).
 * `assets/img/og-<pl|en>.jpg` — obraz do udostępniania (`tools/brand.py`).
 
-Status projektu: prototyp, testy w symulatorze, przed testami na zegarku. Strona nie ma przycisku sklepu (jest „wkrótce”).
+Aplikacja: Ice Swim 1.0.0 (Free + Pro 4,99 USD, KiezelPay). Dopóki `storeUrl` w `assets/js/config.js` jest pusty, zamiast przycisku sklepu strona pokazuje neutralną plakietkę „Szukaj Ice Swim w Connect IQ Store”.
 
 ## Przełączniki i funkcje pod telefony
 
 `assets/js/config.js` — jedno miejsce na adres sklepu Connect IQ, GoatCounter, Supabase i blok „Postaw kawę” (domyślnie wszystko wyłączone). Opis, SQL i lista decyzji: `docs/KONFIGURACJA.md`.
-`assets/js/extras.js` — przycisk sklepu i link do aplikacji Connect IQ, kod QR na komputerze (`assets/js/qr.js`, Nayuki, MIT), pasek „pobierz” na telefonie, zwijanie długich sekcji, formularz „Powiadom mnie / beta”, kopiowanie, udostępnianie, pętla wideo w hero, opcjonalny licznik.
+`assets/js/extras.js` — przycisk sklepu i link do aplikacji Connect IQ, kod QR na komputerze (`assets/js/qr.js`, Nayuki, MIT), pasek „pobierz” na telefonie, zwijanie długich sekcji, formularz „Napisz do mnie”, kopiowanie, udostępnianie, pętla wideo w hero, opcjonalny licznik.
 Materiały dla klubów: `tools/make_share.py` (plakat A4 z QR + grafika 4:5), pętla hero: `tools/make_loop.py`.
 
 ## Narzędzia (opcjonalne, w `tools/`)
 
 * `build_pages.py` — generuje wszystkie `.html` (PL+EN) z jednego źródła; treść w `tools/home_*.py`, `pages_*.py`; składnia `⟦PL§EN⟧`.
-* `real_screens.py` — zrzuty z symulatora → okrągłe WebP. `brand.py` — ikony, favicon, obraz OG. `make_video.py` — film ze zrzutów (ffmpeg).
+* `real_screens.py` — zrzuty ekranu → okrągłe WebP. `brand.py` — ikony, favicon, obraz OG. `make_video.py` — film ze zrzutów (ffmpeg).
 * `screenshots.py` — pełne zrzuty do `preview/`; `screenshots_mobile.py` — zrzuty nowych elementów na telefonie i QR na komputerze. `test_site.py` (+ `test_mobile_features.py`) — test interakcji i funkcji pod telefony (Playwright).
   Wymagają `pip install playwright` i Chrome; serwer: `python -m http.server 8765`.
 
 ## Do uzupełnienia przed publikacją
 
-1. **Adres sklepu Connect IQ** — przyciski „Connect IQ — wkrótce” (`btn-soon`) w `tools/home_a.py`, `home_c.py`, `pages_a.py`, `common.py` (nagłówek). Po publikacji zamień `<span class="btn btn-soon">` na `<a class="btn" href="…">`.
+1. **Adres sklepu Connect IQ** — plakietki „Szukaj Ice Swim w Connect IQ Store” (`btn-soon`) w `tools/home_a.py`, `home_c.py`, `pages_a.py`, `common.py` (nagłówek). Po publikacji zamień `<span class="btn btn-soon">` na `<a class="btn" href="…">`.
 2. **Adres strony** — w `tools/common.py` stała `SITE` (`https://lukaszpszenny.github.io/IceSwim/` to założenie, że repo nazywa się `IceSwim`). Po zmianie uruchom `build_pages.py` (aktualizuje canonical, hreflang, OG, `sitemap.xml`, `robots.txt`).
 3. **Kontakt** — `lukasz.pszenny@gmail.com` (ten sam adres jest publicznie na stronie Cold Dip). Zmień w `common.py` (`EMAIL`).
 4. **Polityka prywatności** — robocza; autor powinien ją przejrzeć (opisuje brak serwera/konta, dane w Garmin Connect i brak trackerów na stronie).

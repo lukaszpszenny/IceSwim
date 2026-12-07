@@ -4,15 +4,21 @@ import os, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://lukaszpszenny.github.io/IceSwim/"   # ZAŁOŻENIE: repo nazywa się IceSwim — zmień, jeśli inaczej
 EMAIL = "lukasz.pszenny@gmail.com"                  # ten sam adres jest publicznie na stronie Cold Dip
-COLDDIP = "https://lukaszpszenny.github.io/ColdDip/"
-UPDATED = "2026-11-30"
-V = "20261130e"   # wersja assetów (cache-busting)
+COLDDIP = "https://lukaszpszenny.github.io/ColdDip/"       # strona Cold Dip: EN w korzeniu, PL w /pl/
+HEATDIP = "https://lukaszpszenny.github.io/HeatDip/"       # strona Heat Dip: EN w korzeniu, PL w /pl/ (/en/ tylko przekierowuje)
+COLDDIP_STORE = "https://apps.garmin.com/en-US/apps/b386c269-1eec-45a3-be73-6c3a3b51d8b0"
+HEATDIP_STORE = "https://apps.garmin.com/apps/96ae292c-ebd3-4a0f-be77-13867fdfbe71"
+FACE_MORS_STORE = "https://apps.garmin.com/apps/fb505708-8386-4fbe-9d02-ecb85294f434"            # Mors – tarcza (jak na stronie Cold Dip)
+FACE_LEVEL_STORE = "https://apps.garmin.com/en-US/apps/fe325c7e-b38d-4a9a-b43e-f5b09780f3a8"     # Mors Level (jak na stronie Cold Dip)
+FACE_HEAT_STORE = "https://apps.garmin.com/apps/d3247a43-3e45-467b-ab33-db968f41af99"            # Heat Dip Face – Sauna (jak na stronie Heat Dip)
+UPDATED = "2026-12-07"
+V = "20261207a"   # wersja assetów (cache-busting)
 EXTRA_LD = {}    # klucz strony -> funkcja(lang) zwracająca dodatkowe <script type="application/ld+json">
 
 def store_btns(cls="btn btn-xl", extra=""):
     """Przycisk sklepu (ukryty, dopóki w assets/js/config.js nie ma storeUrl) + plakietka „wkrótce” (widoczna, dopóki go nie ma)."""
     return ('<a class="%s" data-store hidden rel="noopener"%s>⟦Pobierz z Connect IQ Store§Get it on Connect IQ Store⟧</a>'
-            '<span class="%s btn-soon" data-store-soon role="link" aria-disabled="true">⟦Connect IQ — wkrótce§Connect IQ — coming soon⟧</span>') % (cls, extra, cls)
+            '<span class="%s btn-soon" data-store-soon role="link" aria-disabled="true">⟦Szukaj „Ice Swim” w Connect IQ Store§Search “Ice Swim” in the Connect IQ Store⟧</span>') % (cls, extra, cls)
 
 PAGES = {
  "home":    {"pl": "index.html", "en": "en/index.html"},
@@ -23,8 +29,8 @@ PAGES = {
 }
 META = {
  "home": ("Ice Swim – pływanie lodowe na zegarku Garmin§Ice Swim – ice swimming on your Garmin watch",
-          "Aplikacja Connect IQ dla pływaków lodowych: dystanse Ice Cup 25–1000 m, korekta dystansu, temperatura wody, miejsce i statystyki czasów względem temperatury. Wkrótce.§Connect IQ app for ice swimmers: Ice Cup distances 25–1000 m, distance correction, water temperature, place and time-vs-temperature stats. Coming soon."),
- "support": ("Wsparcie i kontakt – Ice Swim§Support and contact – Ice Swim", "Kontakt z autorem Ice Swim, zapisy do bety i rozwiązywanie problemów.§Contact the Ice Swim author, join the beta and troubleshoot."),
+          "Aplikacja Connect IQ dla pływaków lodowych: dystanse Ice Cup 25–1000 m, korekta dystansu, temperatura wody, miejsce i statystyki czasów względem temperatury. Wersja darmowa i Pro.§Connect IQ app for ice swimmers: Ice Cup distances 25–1000 m, distance correction, water temperature, place and time-vs-temperature stats. Free and Pro versions."),
+ "support": ("Wsparcie i kontakt – Ice Swim§Support and contact – Ice Swim", "Kontakt z autorem Ice Swim, pomoc i rozwiązywanie problemów.§Contact the Ice Swim author, get help and troubleshoot."),
  "privacy": ("Polityka prywatności – Ice Swim§Privacy policy – Ice Swim", "Ice Swim nie zbiera danych osobowych na własnym serwerze. Dane zostają na zegarku i w Garmin Connect.§Ice Swim does not collect personal data on its own server. Data stays on the watch and in Garmin Connect."),
  "g1": ("Dystanse ICP i kategorie IWSA – poradnik Ice Swim§ICP distances and IWSA categories – Ice Swim guide", "Skrót zasad: dystanse Ice Cup Poland 25–1000 m, kategorie temperatury IWSA A/B/C i limity endurance.§Summary: Ice Cup Poland distances 25–1000 m, IWSA temperature categories A/B/C and endurance limits."),
  "g2": ("GPS w wodzie i ręczna korekta dystansu – poradnik Ice Swim§GPS in water and manual distance correction – Ice Swim guide", "Dlaczego GPS na nadgarstku myli się w wodzie i jak Ice Swim pozwala skorygować dystans.§Why wrist GPS drifts in water and how Ice Swim lets you correct the distance."),
@@ -107,7 +113,7 @@ def head(lang, key, cur):
 '''
 
 NAV = [("features", "Funkcje§Features"), ("demo", "Demo§Demo"), ("gallery", "Na zegarku§On the watch"), ("rules", "Zasady§Rules"), ("watches", "Zegarki§Watches"), ("faq", "FAQ§FAQ")]
-NAV_MENU_EXTRA = [("pro", "Darmowa i Pro§Free and Pro"), ("notify", "Powiadom mnie / beta§Notify me / beta"), ("clubs", "Dla klubów§For clubs")]
+NAV_MENU_EXTRA = [("pro", "Darmowa i Pro§Free and Pro"), ("apps", "Inne aplikacje§Other apps"), ("notify", "Napisz do mnie§Write to me"), ("clubs", "Dla klubów§For clubs")]
 def header(lang):
     items = "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV)
     items_menu = items + "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV_MENU_EXTRA) + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'
@@ -135,7 +141,7 @@ def footer():
         <address><a href="mailto:%(mail)s">%(mail)s</a></address>
       </div>
       <p>⟦Poradnik: <a href="{{link:g1}}">Dystanse ICP i kategorie IWSA</a> · <a href="{{link:g2}}">GPS w wodzie i korekta dystansu</a> · <a href="{{link:privacy}}">Polityka prywatności</a> · <a href="{{link:support}}">Wsparcie</a>§Guides: <a href="{{link:g1}}">ICP distances and IWSA categories</a> · <a href="{{link:g2}}">GPS in water and distance correction</a> · <a href="{{link:privacy}}">Privacy policy</a> · <a href="{{link:support}}">Support</a>⟧</p>
-      <p>⟦Tworzone przez autora <a href="%(cold)spl/" rel="noopener">Cold Dip</a> (morsowanie) — Ice Swim to osobna aplikacja do pływania.§By the author of <a href="%(cold)s" rel="noopener">Cold Dip</a> (cold-water dips) — Ice Swim is a separate app for swimming.⟧</p>
+      <p class="footer-apps">⟦Inne aplikacje autora: <a href="%(cold)spl/" rel="noopener">Cold Dip</a> (morsowanie · <a href="%(coldstore)s" rel="noopener" target="_blank">Connect IQ</a>) · <a href="%(heat)spl/" rel="noopener">Heat Dip</a> (saunowanie · <a href="%(heatstore)s" rel="noopener" target="_blank">Connect IQ</a>) · <a href="{{link:home#apps}}">tarcze zegarka</a>§More apps by the author: <a href="%(cold)s" rel="noopener">Cold Dip</a> (cold-water dips · <a href="%(coldstore)s" rel="noopener" target="_blank">Connect IQ</a>) · <a href="%(heat)s" rel="noopener">Heat Dip</a> (sauna · <a href="%(heatstore)s" rel="noopener" target="_blank">Connect IQ</a>) · <a href="{{link:home#apps}}">watch faces</a>⟧</p>
       <p class="fine">⟦Ice Swim jest niezależną aplikacją. Nie jest oficjalnym narzędziem ani produktem Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA ani Garmin Ltd. i nie jest z nimi powiązana. Garmin, Connect IQ, Venu, Forerunner i fēnix są znakami towarowymi Garmin Ltd. Aplikacja nie jest wyrobem medycznym i nie zastępuje porady lekarza — pływanie w lodowatej wodzie niesie ryzyko; pływaj rozważnie i najlepiej nie sam.§Ice Swim is an independent app. It is not an official tool or product of Ice Cup Poland (<a href="https://www.icp.org.pl" rel="noopener">icp.org.pl</a>), IWSA or Garmin Ltd., and is not affiliated with them. Garmin, Connect IQ, Venu, Forerunner and fēnix are trademarks of Garmin Ltd. The app is not a medical device and does not replace a doctor's advice — swimming in ice-cold water carries risk; swim sensibly and preferably not alone.⟧</p>
       <p class="fine" data-counter-text="⟦Ta strona liczy wizyty anonimowo w GoatCounter — bez ciasteczek i bez danych osobowych; w przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.§This site counts visits anonymously with GoatCounter — no cookies and no personal data; it only remembers your language choice in the browser if you click the PL/EN switch.⟧">⟦Ta strona nie używa ciasteczek, trackerów ani zewnętrznych skryptów. <span data-privacy-site>W przeglądarce zapamiętuje tylko wybór języka, jeśli klikniesz przełącznik PL/EN.</span>§This site uses no cookies, trackers or external scripts. <span data-privacy-site>It only remembers your language choice in the browser if you click the PL/EN switch.</span>⟧</p>
     </div>
@@ -145,11 +151,11 @@ def footer():
   <script src="{{R}}assets/js/extras.js?v=%(v)s"></script>
 </body>
 </html>
-''' % {"mail": EMAIL, "cold": COLDDIP, "v": V}
+''' % {"mail": EMAIL, "cold": COLDDIP, "heat": HEATDIP, "coldstore": COLDDIP_STORE, "heatstore": HEATDIP_STORE, "v": V}
 
 GUIDE_CTA = ('''<aside class="guide-cta"><h2>⟦Ice Swim na zegarku Garmin§Ice Swim on your Garmin watch⟧</h2>
-        <p>⟦Aplikacja Connect IQ dla pływaków lodowych — prototyp testowany w symulatorze.§A Connect IQ app for ice swimmers — a prototype tested in the simulator.⟧</p>
-        <div class="btn-row">''' + store_btns("btn", ' data-gc-event="klik-poradnik-sklep"') + '''<a class="btn btn-ghost" href="{{link:home#notify}}">⟦Powiadom mnie / zapis do bety§Notify me / join the beta⟧</a></div></aside>''')
+        <p>⟦Aplikacja Connect IQ dla pływaków lodowych: dystanse ICP, ekran bezpieczeństwa IWSA i korekta dystansu.§A Connect IQ app for ice swimmers: ICP distances, the IWSA safety screen and distance correction.⟧</p>
+        <div class="btn-row">''' + store_btns("btn", ' data-gc-event="klik-poradnik-sklep"') + '''<a class="btn btn-ghost" href="{{link:home#notify}}">⟦Napisz do autora§Contact the author⟧</a></div></aside>''')
 
 def prose(title_html, inner, crumb, cta=False):
     inner = inner + ("\n      " + GUIDE_CTA if cta else "")
@@ -193,7 +199,7 @@ def build(BODY):
     (ROOT / "site.webmanifest").write_text('''{
   "name": "Ice Swim",
   "short_name": "Ice Swim",
-  "description": "Aplikacja Garmin Connect IQ dla pływaków lodowych (wkrótce).",
+  "description": "Aplikacja Garmin Connect IQ dla pływaków lodowych.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",

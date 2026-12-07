@@ -43,7 +43,7 @@ def hero_how():
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="badge">⟦Prototyp v0.3.0 · testy w symulatorze§Prototype v0.3.0 · tested in the simulator⟧</span>
+          <span class="badge">⟦Wersja 1.0 · Venu · Forerunner · fēnix§Version 1.0 · Venu · Forerunner · fēnix⟧</span>
           <h1>Ice Swim</h1>
           <p class="tagline">⟦Pływanie lodowe zapisane jak należy: dystanse Ice Cup, ekran bezpieczeństwa IWSA, korekta dystansu, temperatura wody, rekordy PB i statystyki.§Ice swimming recorded properly: Ice Cup distances, IWSA safety screen, distance correction, water temperature, PB records and stats.⟧</p>
           <div class="cta-row">
@@ -53,20 +53,20 @@ def hero_how():
           <p class="search-note" data-store-note hidden>⟦Albo wyszukaj „Ice Swim” w aplikacji Connect IQ Store na telefonie — Ice Swim instaluje się z niej, nie z Google Play ani App Store.§Or search “Ice Swim” in the Connect IQ Store app on your phone — Ice Swim installs from it, not from Google Play or the App Store.⟧</p>
           <p class="search-note" data-store-phone hidden>⟦Link otworzy się od razu w aplikacji Connect IQ Store.§The link opens straight in the Connect IQ Store app.⟧</p>
           <div class="store-qr" data-store-desktop hidden><div class="qr-img" aria-hidden="false"></div><div><p>⟦Zeskanuj telefonem — strona aplikacji otworzy się w Connect IQ Store.§Scan with your phone — the app page opens in the Connect IQ Store.⟧</p><button type="button" class="btn btn-ghost btn-sm" data-copy-store>⟦Kopiuj link§Copy link⟧</button></div></div>
-          <p class="note">⟦Chcesz przetestować betę albo wiedzieć o premierze? <a href="#notify">Zostaw adres</a>.§Want to test the beta or hear about the release? <a href="#notify">Leave your email</a>.⟧</p>
+          <p class="note">⟦Pytanie, pomysł albo kod dla klubu? <a href="#notify">Napisz do mnie</a>.§A question, an idea or a club code? <a href="#notify">Write to me</a>.⟧</p>
           <p class="byline">⟦Tworzy Łukasz Pszenny, pływak lodowy z Bydgoszczy i autor <a href="@@COLD@@pl/" rel="noopener">Cold Dip</a>.§Made by Łukasz Pszenny, an ice swimmer from Bydgoszcz, Poland, and the author of <a href="@@COLD@@" rel="noopener">Cold Dip</a>.⟧</p>
         </div>
         <div>
           <!-- Telefony: krótka pętla z prawdziwych zrzutów (tools/make_loop.py). Ładuje się tylko na wąskim ekranie (assets/js/extras.js). -->
-          <figure class="hero-loop"><video class="loop-video" data-src="{{R}}assets/video/ice-swim-loop.mp4" poster="{{R}}assets/video/ice-swim-loop.jpg" width="480" height="480" autoplay muted loop playsinline preload="none" aria-label="⟦Pętla ze zrzutów z symulatora: ekran bezpieczeństwa, pływanie, ostrzeżenie przy 75%, rekord PB§Loop of simulator screenshots: safety screen, swimming, warning at 75%, a personal best⟧"></video><figcaption>⟦Zrzuty z symulatora Garmin (Venu 2 Plus), v0.3.0.§Garmin simulator screenshots (Venu 2 Plus), v0.3.0.⟧</figcaption></figure>
+          <figure class="hero-loop"><video class="loop-video" data-src="{{R}}assets/video/ice-swim-loop.mp4" poster="{{R}}assets/video/ice-swim-loop.jpg" width="480" height="480" autoplay muted loop playsinline preload="none" aria-label="⟦Pętla ze zrzutów ekranu: ekran bezpieczeństwa, pływanie, ostrzeżenie przy 75%, rekord PB§Loop of screenshots: safety screen, swimming, warning at 75%, a personal best⟧"></video><figcaption>⟦Zrzuty ekranu aplikacji (Venu 2 Plus). Dane przykładowe.§App screenshots (Venu 2 Plus). Sample data.⟧</figcaption></figure>
           <div class="hero-stage-wrap">
-          <!-- Prawdziwe zrzuty z symulatora Garmin (fēnix 7, Venu 2 Plus), wersja 0.3.0; źródło: tools/real_screens.py -->
+          <!-- Zrzuty ekranu aplikacji (fēnix 7, Venu 2 Plus), wersja 1.0.0; źródło: tools/real_screens.py -->
           <div class="watch-stage">
-            <img class="w1" src="{{R}}assets/img/screens/bezpieczenstwo-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): ekran bezpieczeństwa IWSA przed wejściem§Simulator screenshot (fēnix 7): IWSA safety screen before entering⟧" decoding="async">
-            <img class="w2" src="{{R}}assets/img/screens/plywanie-venu.webp" width="416" height="416" alt="⟦Zrzut z symulatora (Venu 2 Plus): ekran pływania z czasem, długościami i tętnem§Simulator screenshot (Venu 2 Plus): swim screen with time, lengths and heart rate⟧" fetchpriority="high">
-            <img class="w3" src="{{R}}assets/img/screens/pb-fenix.webp" width="260" height="260" alt="⟦Zrzut z symulatora (fēnix 7): podsumowanie z rekordem PB§Simulator screenshot (fēnix 7): summary with a personal best⟧" decoding="async">
+            <img class="w1" src="{{R}}assets/img/screens/bezpieczenstwo-fenix.webp" width="260" height="260" alt="⟦Zrzut ekranu (fēnix 7): ekran bezpieczeństwa IWSA przed wejściem§Screenshot (fēnix 7): IWSA safety screen before entering⟧" decoding="async">
+            <img class="w2" src="{{R}}assets/img/screens/plywanie-venu.webp" width="416" height="416" alt="⟦Zrzut ekranu (Venu 2 Plus): ekran pływania z czasem, długościami i tętnem§Screenshot (Venu 2 Plus): swim screen with time, lengths and heart rate⟧" fetchpriority="high">
+            <img class="w3" src="{{R}}assets/img/screens/pb-fenix.webp" width="260" height="260" alt="⟦Zrzut ekranu (fēnix 7): podsumowanie z rekordem PB§Screenshot (fēnix 7): summary with a personal best⟧" decoding="async">
           </div>
-          <p class="mock-cap">⟦Prawdziwe zrzuty z symulatora Garmin (Venu 2 Plus, fēnix 7), wersja 0.3.0. Interfejs po polsku.§Real Garmin simulator screenshots (Venu 2 Plus, fēnix 7), version 0.3.0. Polish interface.⟧</p>
+          <p class="mock-cap">⟦Zrzuty ekranu aplikacji (Venu 2 Plus, fēnix 7), wersja 1.0. Interfejs po polsku, dane przykładowe.§App screenshots (Venu 2 Plus, fēnix 7), version 1.0. Polish interface, sample data.⟧</p>
           </div>
         </div>
       </div>
@@ -87,13 +87,13 @@ def hero_how():
       <p class="sec-lead">⟦Od wyboru dystansu do zapisu — w jednym przepływie, na przyciskach.§From picking a distance to saving — in one flow, on buttons.⟧</p>
       <div class="howto-grid">
         <div>
-          <!-- Film złożony ze zrzutów z symulatora Garmin (ffmpeg, tools/make_video.py). -->
+          <!-- Film złożony ze zrzutów ekranu aplikacji (ffmpeg, tools/make_video.py). -->
           <div class="player">
-            <video src="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.mp4" poster="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.jpg" width="1280" height="720" preload="none" playsinline controls aria-label="⟦Film ze zrzutów z symulatora: Ice Swim od wyboru dystansu do rekordu PB§Video from simulator screenshots: Ice Swim from distance selection to a personal best⟧"></video>
+            <video src="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.mp4" poster="{{R}}assets/video/ice-swim-promo-⟦pl§en⟧.jpg" width="1280" height="720" preload="none" playsinline controls aria-label="⟦Film ze zrzutów ekranu: Ice Swim od wyboru dystansu do rekordu PB§Video from screenshots: Ice Swim from distance selection to a personal best⟧"></video>
             <button class="player-big" type="button" aria-label="⟦Odtwórz film§Play video⟧"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
             <div class="player-ui"><button class="player-btn" type="button" aria-label="⟦Odtwórz§Play⟧"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="player-bar" tabindex="0" role="slider" aria-label="⟦Postęp filmu§Video progress⟧"><i></i></div><span class="player-time">0:00</span></div>
           </div>
-          <p class="player-cap">⟦Animacja (~20 s) ze zrzutów z symulatora Garmin (Venu 2 Plus), wersja 0.3.0. Dane w zrzutach są testowe.§Animation (~20 s) built from Garmin simulator screenshots (Venu 2 Plus), version 0.3.0. The data in the screenshots is test data.⟧</p>
+          <p class="player-cap">⟦Animacja (~20 s) ze zrzutów ekranu aplikacji (Venu 2 Plus), wersja 1.0. Dane w zrzutach są przykładowe.§Animation (~20 s) built from app screenshots (Venu 2 Plus), version 1.0. The data in the screenshots is sample data.⟧</p>
         </div>
         <ol class="steps">
           <li>⟦<b>Wybierz tryb, dystans, miejsce i temperaturę wody</b>: basen lub otwarta woda, dystans z listy ICP.§<b>Pick the mode, distance, place and water temperature</b>: pool or open water, a distance from the ICP list.⟧</li>
