@@ -357,3 +357,19 @@ a.header-cta:hover{filter:brightness(1.07);color:var(--cta-text)}
 .app-card .app-price{color:var(--ice);font-weight:600;font-size:.9rem}
 .app-card .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .footer-apps a{white-space:nowrap}
+
+/* wyróżnione pozycje menu: Darmowa i Pro, Inne aplikacje, Dla klubów (menu mobilne + pasek pod nagłówkiem na desktopie) */
+.nav-hl{display:inline-flex;align-items:center;gap:9px;font-weight:750;color:var(--ice)!important;border:1px solid rgba(111,216,255,.45);background:linear-gradient(135deg,rgba(111,216,255,.16),rgba(127,240,224,.07));text-decoration:none;white-space:nowrap}
+.nav-hl::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px rgba(127,240,224,.85)}
+.nav-hl:hover,.nav-hl:focus-visible{background:linear-gradient(135deg,rgba(111,216,255,.3),rgba(127,240,224,.16));border-color:var(--ice);color:var(--frost)!important}
+.menu-panel a.nav-hl{display:flex;margin:3px 0;border-radius:999px;padding:10px 14px}
+.hl-bar{display:none}
+@media(min-width:980px){
+  .header{height:auto;flex-direction:column;align-items:stretch}
+  .header>.wrap{min-height:var(--header-h)}
+  .hl-bar{display:block;border-top:1px solid var(--line);background:rgba(4,16,29,.35)}
+  .hl-bar .wrap{display:flex;justify-content:center;gap:10px;padding:7px 0}
+  .hl-bar .nav-hl{border-radius:999px;padding:5px 14px;font-size:.88rem}
+  section{scroll-margin-top:calc(var(--header-h) + 52px)}
+}
+@media(min-width:980px){html{scroll-padding-top:calc(var(--header-h) + 52px)}}

@@ -114,9 +114,13 @@ def head(lang, key, cur):
 
 NAV = [("features", "Funkcje§Features"), ("demo", "Demo§Demo"), ("gallery", "Na zegarku§On the watch"), ("rules", "Zasady§Rules"), ("watches", "Zegarki§Watches"), ("faq", "FAQ§FAQ")]
 NAV_MENU_EXTRA = [("pro", "Darmowa i Pro§Free and Pro"), ("apps", "Inne aplikacje§Other apps"), ("notify", "Napisz do mnie§Write to me"), ("clubs", "Dla klubów§For clubs")]
+NAV_HL = {"pro", "apps", "clubs"}   # pozycje wyróżnione: menu mobilne + pasek pod nagłówkiem (desktop)
 def header(lang):
+    def a_nav(a, lbl):
+        return '<a href="{{link:home#%s}}"%s>⟦%s⟧</a>' % (a, ' class="nav-hl"' if a in NAV_HL else "", lbl)
     items = "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV)
-    items_menu = items + "".join('<a href="{{link:home#%s}}">⟦%s⟧</a>' % (a, lbl) for a, lbl in NAV_MENU_EXTRA) + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'
+    items_menu = items + "".join(a_nav(a, lbl) for a, lbl in NAV_MENU_EXTRA) + '<a href="{{link:support}}">⟦Kontakt§Contact⟧</a>'
+    hl_items = "".join(a_nav(a, lbl) for a, lbl in NAV_MENU_EXTRA if a in NAV_HL)
     cur_pl = ' aria-current="page"' if lang == "pl" else ""
     cur_en = ' aria-current="page"' if lang == "en" else ""
     return '''<body>
@@ -130,8 +134,9 @@ def header(lang):
       <div class="lang-switch" role="group" aria-label="Language / Język"><a href="{{ALTPL}}" hreflang="pl" lang="pl"%s>PL</a><a href="{{ALTEN}}" hreflang="en" lang="en"%s>EN</a></div>
       <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="menu-panel">%s</div></details>
     </div>
+    <nav class="hl-bar" aria-label="⟦Wyróżnione sekcje§Highlighted sections⟧"><div class="wrap">%s</div></nav>
   </header>
-''' % (items, store_btns('header-cta', ' target="_blank"').replace('class="header-cta btn-soon"', 'class="header-cta"'), cur_pl, cur_en, items_menu)
+''' % (items, store_btns('header-cta', ' target="_blank"').replace('class="header-cta btn-soon"', 'class="header-cta"'), cur_pl, cur_en, items_menu, hl_items)
 
 def footer():
     return '''  <footer class="footer">
