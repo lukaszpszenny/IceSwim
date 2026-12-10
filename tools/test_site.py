@@ -7,11 +7,16 @@ BASE = "http://127.0.0.1:8765/"; ROOT = pathlib.Path(__file__).resolve().parent.
 ok = True
 def check(name, cond, info=""):
     global ok; ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name, info if not cond else "")
+def stub_counter(c):
+    """Licznik jest włączony; testy nie wołają prawdziwego GoatCounter."""
+    c.route("**://gc.zgo.at/**", lambda r: r.fulfill(status=200, content_type="application/javascript", body="window.goatcounter=window.goatcounter||{count:function(){}}"))
+    c.route("**://*.goatcounter.com/**", lambda r: r.fulfill(status=204, body=""))
+    return c
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
     for lang, path in (("pl", ""), ("en", "en/")):
-        pg = b.new_context(viewport={"width": 1280, "height": 900}, locale="pl-PL").new_page()
+        pg = stub_counter(b.new_context(viewport={"width": 1280, "height": 900}, locale="pl-PL")).new_page()
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.goto(BASE + path, wait_until="networkidle"); T = lang
         def iw(v):
@@ -79,7 +84,7 @@ with sync_playwright() as p:
         check(f"[{T}] JSON-LD FAQ zawiera Pro", "kzl.io/code" in pg.evaluate("[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join('')"))
         pg.close()
     # mobile menu
-    m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="pl-PL").new_page()
+    m = stub_counter(b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="pl-PL")).new_page()
     m.goto(BASE, wait_until="networkidle"); m.click(".menu summary"); check("[mobile] menu otwiera się", m.locator(".menu-panel").is_visible())
     m.click(".menu-panel a >> nth=1"); m.wait_for_timeout(400); check("[mobile] menu zamyka się po kliknięciu", not m.locator(".menu-panel").is_visible())
     check("[mobile] brak przewijania poziomego", m.evaluate("document.documentElement.scrollWidth") <= 390)
@@ -115,5 +120,17 @@ if pro_mc.exists():
             except Exception: continue
             if any(h in t for h in hashes) or re.search(r"KOD-[A-Z0-9]{3,}|iceswim\.club", t): leak.append(str(f.relative_to(ROOT)))
 check("strona nie zawiera kodu klubowego ani jego hasha", not leak, leak[:5])
+missing = []
+for f in ROOT.rglob("*.html"):
+    if ".git" in f.parts or "tools" in f.parts or f.name == "404.html": continue
+    t = f.read_text(encoding="utf-8")
+    if not ("assets/js/config.js?v=20261210b" in t and "assets/js/app.js?" in t and "assets/js/extras.js?" in t):
+        missing.append(str(f.relative_to(ROOT)))
+check("każda strona (PL/EN, w tym prywatność) ładuje config.js, app.js i extras.js", not missing, missing)
+cfgjs = (ROOT / "assets/js/config.js").read_text(encoding="utf-8")
+check("goatcounterCode to iceswim", 'goatcounterCode: "iceswim"' in cfgjs)
+for f, phrase, gone in ((ROOT / "prywatnosc.html", "strona liczy wizyty anonimowo w GoatCounter", "autor może włączyć"), (ROOT / "en/privacy.html", "counts visits anonymously with GoatCounter", "may switch on")):
+    t = f.read_text(encoding="utf-8")
+    check(f"prywatność ({f.name}): tekst o liczeniu wizyt w GoatCounter", phrase in t and gone not in t)
 check("brak błędów JS/konsoli", not errs, errs[:5])
 print("WYNIK:", "OK" if ok else "BŁĘDY"); sys.exit(0 if ok else 1)
