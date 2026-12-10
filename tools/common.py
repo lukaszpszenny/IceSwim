@@ -12,13 +12,15 @@ FACE_MORS_STORE = "https://apps.garmin.com/apps/fb505708-8386-4fbe-9d02-ecb85294
 FACE_LEVEL_STORE = "https://apps.garmin.com/en-US/apps/fe325c7e-b38d-4a9a-b43e-f5b09780f3a8"     # Mors Level (jak na stronie Cold Dip)
 FACE_HEAT_STORE = "https://apps.garmin.com/apps/d3247a43-3e45-467b-ab33-db968f41af99"            # Heat Dip Face – Sauna (jak na stronie Heat Dip)
 UPDATED = "2026-12-07"
-V = "20261207a"   # wersja assetów (cache-busting)
+V = "20261210a"   # wersja assetów (cache-busting)
 EXTRA_LD = {}    # klucz strony -> funkcja(lang) zwracająca dodatkowe <script type="application/ld+json">
 
 def store_btns(cls="btn btn-xl", extra=""):
-    """Przycisk sklepu (ukryty, dopóki w assets/js/config.js nie ma storeUrl) + plakietka „wkrótce” (widoczna, dopóki go nie ma)."""
-    return ('<a class="%s" data-store hidden rel="noopener"%s>⟦Pobierz z Connect IQ Store§Get it on Connect IQ Store⟧</a>'
-            '<span class="%s btn-soon" data-store-soon role="link" aria-disabled="true">⟦Szukaj „Ice Swim” w Connect IQ Store§Search “Ice Swim” in the Connect IQ Store⟧</span>') % (cls, extra, cls)
+    """Przycisk sklepu + zapasowa plakietka „Szukaj Ice Swim w Connect IQ Store” (widoczna tylko, gdy storeUrl w assets/js/config.js jest pusty).
+    Aplikacja jest w sklepie (od 9.12.2026): przycisk ma od razu w HTML adres sklepu i nie jest ukryty, więc działa też bez JavaScriptu.
+    extras.js potem dopasowuje adres (telefon: bez prefiksu języka; komputer: pl-PL / en-US)."""
+    return ('<a class="%s" data-store href="https://apps.garmin.com/apps/e45fbc53-3df4-4989-8a03-32d0640432e2" rel="noopener"%s>⟦Pobierz z Connect IQ Store§Get it on Connect IQ Store⟧</a>'
+            '<span class="%s btn-soon" data-store-soon hidden role="link" aria-disabled="true">⟦Szukaj „Ice Swim” w Connect IQ Store§Search “Ice Swim” in the Connect IQ Store⟧</span>') % (cls, extra, cls)
 
 PAGES = {
  "home":    {"pl": "index.html", "en": "en/index.html"},

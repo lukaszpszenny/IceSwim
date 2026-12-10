@@ -51,7 +51,7 @@ def hero_how():
             <a class="btn btn-ghost" href="#demo">⟦Wypróbuj demo§Try the demo⟧</a>
           </div>
           <p class="search-note" data-store-note hidden>⟦Albo wyszukaj „Ice Swim” w aplikacji Connect IQ Store na telefonie — Ice Swim instaluje się z niej, nie z Google Play ani App Store.§Or search “Ice Swim” in the Connect IQ Store app on your phone — Ice Swim installs from it, not from Google Play or the App Store.⟧</p>
-          <p class="search-note" data-store-phone hidden>⟦Link otworzy się od razu w aplikacji Connect IQ Store.§The link opens straight in the Connect IQ Store app.⟧</p>
+          <p class="search-note phone-only" data-store-phone hidden>⟦Link otworzy się od razu w aplikacji Connect IQ Store.§The link opens straight in the Connect IQ Store app.⟧</p>
           <div class="store-qr" data-store-desktop hidden><div class="qr-img" aria-hidden="false"></div><div><p>⟦Zeskanuj telefonem — strona aplikacji otworzy się w Connect IQ Store.§Scan with your phone — the app page opens in the Connect IQ Store.⟧</p><button type="button" class="btn btn-ghost btn-sm" data-copy-store>⟦Kopiuj link§Copy link⟧</button></div></div>
           <p class="note">⟦Pytanie, pomysł albo kod dla klubu? <a href="#notify">Napisz do mnie</a>.§A question, an idea or a club code? <a href="#notify">Write to me</a>.⟧</p>
           <p class="byline">⟦Tworzy Łukasz Pszenny, pływak lodowy z Bydgoszczy i autor <a href="@@COLD@@pl/" rel="noopener">Cold Dip</a>.§Made by Łukasz Pszenny, an ice swimmer from Bydgoszcz, Poland, and the author of <a href="@@COLD@@" rel="noopener">Cold Dip</a>.⟧</p>

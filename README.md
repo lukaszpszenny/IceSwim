@@ -29,7 +29,7 @@ Ekrany zegarka na stronie to **prawdziwe zrzuty ekranu aplikacji** (Ice Swim 1.0
 * `assets/video/ice-swim-promo-<pl|en>.mp4` + `.jpg` (plakat) — film ~20 s ze zrzutów (`tools/make_video.py`, ffmpeg, ~0,4 MB).
 * `assets/img/og-<pl|en>.jpg` — obraz do udostępniania (`tools/brand.py`).
 
-Aplikacja: Ice Swim 1.0.0 (Free + Pro 4,99 USD, KiezelPay). Dopóki `storeUrl` w `assets/js/config.js` jest pusty, zamiast przycisku sklepu strona pokazuje neutralną plakietkę „Szukaj Ice Swim w Connect IQ Store”.
+Aplikacja: Ice Swim 1.0.0 (Free + Pro 4,99 USD, KiezelPay). Aplikacja jest w Connect IQ Store od 9.12.2026, a od 10.12.2026 `storeUrl` w `assets/js/config.js` wskazuje na https://apps.garmin.com/apps/e45fbc53-3df4-4989-8a03-32d0640432e2 — strona pokazuje przyciski „Pobierz z Connect IQ Store” (wpisane też na stałe w HTML, działają bez JavaScriptu). Gdyby `storeUrl` znów był pusty, zamiast przycisku wróciłaby neutralna plakietka „Szukaj Ice Swim w Connect IQ Store”.
 
 ## Przełączniki i funkcje pod telefony
 
@@ -46,7 +46,7 @@ Materiały dla klubów: `tools/make_share.py` (plakat A4 z QR + grafika 4:5), p�
 
 ## Do uzupełnienia przed publikacją
 
-1. **Adres sklepu Connect IQ** — plakietki „Szukaj Ice Swim w Connect IQ Store” (`btn-soon`) w `tools/home_a.py`, `home_c.py`, `pages_a.py`, `common.py` (nagłówek). Po publikacji zamień `<span class="btn btn-soon">` na `<a class="btn" href="…">`.
+1. ~~**Adres sklepu Connect IQ**~~ — zrobione 10.12.2026: `storeUrl` ustawiony, a przyciski w `tools/common.py` (`store_btns`) mają adres sklepu w HTML.
 2. **Adres strony** — w `tools/common.py` stała `SITE` (`https://lukaszpszenny.github.io/IceSwim/` to założenie, że repo nazywa się `IceSwim`). Po zmianie uruchom `build_pages.py` (aktualizuje canonical, hreflang, OG, `sitemap.xml`, `robots.txt`).
 3. **Kontakt** — `lukasz.pszenny@gmail.com` (ten sam adres jest publicznie na stronie Cold Dip). Zmień w `common.py` (`EMAIL`).
 4. **Polityka prywatności** — robocza; autor powinien ją przejrzeć (opisuje brak serwera/konta, dane w Garmin Connect i brak trackerów na stronie).

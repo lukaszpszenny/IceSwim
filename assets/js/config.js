@@ -16,7 +16,7 @@
  * supportUrl       Pełny link do płatności. Puste = blok ukryty.
  * Uwaga: nie używamy kluczy ani adresów z Cold Dip — to osobny projekt. */
 window.ICESWIM_CONFIG = {
-  storeUrl: "",
+  storeUrl: "https://apps.garmin.com/apps/e45fbc53-3df4-4989-8a03-32d0640432e2",
   goatcounterCode: "",
   notifyUrl: "",
   notifyKey: "",

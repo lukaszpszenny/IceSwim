@@ -373,3 +373,6 @@ a.header-cta:hover{filter:brightness(1.07);color:var(--cta-text)}
   section{scroll-margin-top:calc(var(--header-h) + 52px)}
 }
 @media(min-width:980px){html{scroll-padding-top:calc(var(--header-h) + 52px)}}
+
+/* Na telefonie w hero wystarczy jedna notka pod przyciskiem sklepu: „Link otworzy się od razu…”. Ogólne „Albo wyszukaj…” zostaje na komputerze (obok QR), żeby pętla wideo nie spadała pod ekran. */
+@media(max-width:899px){.hero [data-store-note]{display:none}}

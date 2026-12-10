@@ -18,15 +18,23 @@ def page(c, path=""):
     pg.goto(BASE + path, wait_until="networkidle"); pg.add_style_tag(content="html{scroll-behavior:auto!important}"); pg.wait_for_timeout(300); return pg
 def vis(pg, sel): return pg.locator(sel + ":visible").count()
 
-# --- domyślnie: sklep wyłączony, zero zewnętrznych żądań, brak licznika
+# --- domyślnie: sklep Connect IQ włączony (storeUrl w config.js od 10.12.2026), zero zewnętrznych żądań, brak licznika
+REAL_STORE = "https://apps.garmin.com/apps/e45fbc53-3df4-4989-8a03-32d0640432e2"
 c = ctx(); ext = []
 c.on("request", lambda r: ext.append(r.url) if not r.url.startswith(BASE) else None)
 pg = page(c)
-check("[domyślnie] plakietka „Szukaj w Connect IQ Store”, brak przycisków sklepu", vis(pg, "[data-store-soon]") >= 2 and vis(pg, "[data-store]") == 0)
+check("[domyślnie] przycisk „Pobierz z Connect IQ Store” widoczny i prowadzi do sklepu, plakietka „Szukaj” ukryta", vis(pg, ".hero [data-store]") == 1 and vis(pg, "[data-store-soon]") == 0 and pg.get_attribute(".hero [data-store]", "href") in (REAL_STORE, REAL_STORE.replace("apps.garmin.com/", "apps.garmin.com/pl-PL/")), pg.get_attribute(".hero [data-store]", "href"))
+for _f in ("index.html", "en/index.html"):
+    _src = (ROOT / _f).read_text(encoding="utf-8")
+    _m = re.search(r'<a class="btn btn-xl" data-store([^>]*)>', _src)
+    check(f"[domyślnie/{_f}] w samym HTML (bez JS) przycisk w hero ma link do sklepu i nie jest ukryty", _m and f'href="{REAL_STORE}"' in _m.group(1) and " hidden" not in _m.group(1), _m and _m.group(1))
+    _soons = re.findall(r'<span class="[^"]*" data-store-soon([^>]*)>', _src)
+    check(f"[domyślnie/{_f}] w samym HTML plakietki „Szukaj” są ukryte", _soons and all(" hidden" in x for x in _soons), _soons)
+pg.goto(BASE, wait_until="networkidle")
 check("[domyślnie] brak zewnętrznych żądań (prywatność)", not ext, ext[:3])
 check("[domyślnie] brak GoatCounter", pg.evaluate("typeof window.goatcounter") == "undefined")
 check("[domyślnie] blok „postaw kawę” ukryty", vis(pg, "#support") == 0)
-check("[domyślnie] brak QR sklepu (script qr.js nie ładowany)", pg.locator("script[src*='qr.js']").count() == 0)
+check("[domyślnie] komputer: kod QR sklepu narysowany (lokalny qr.js)", pg.locator("[data-store-desktop] svg path").count() == 1)
 check("[domyślnie] komputer: brak paska pobierania", vis(pg, ".mobile-cta-bar") == 0)
 check("[domyślnie] komputer: brak wideo w hero (nie ładuje pętli)", pg.evaluate("!document.querySelector('video.loop-video').getAttribute('src')"))
 check("[domyślnie] stopka: tylko wybór języka", "GoatCounter" not in pg.inner_text("footer"))
@@ -81,7 +89,7 @@ c = ctx(phone=True, ua=IPH); with_cfg(c, storeUrl=UUID); pg = page(c, "poradnik/
 check("[sklep] CTA w poradniku też przełącza się na przycisk", vis(pg, ".guide-cta [data-store]") == 1 and vis(pg, ".guide-cta [data-store-soon]") == 0); c.close()
 
 # --- pasek „pobierz” na telefonie bez sklepu → zapis na powiadomienie
-c = ctx(phone=True, ua=IPH); pg = page(c)
+c = ctx(phone=True, ua=IPH); with_cfg(c, storeUrl=""); pg = page(c)
 check("[pasek] na górze strony ukryty", not pg.evaluate("document.querySelector('.mobile-cta-bar').classList.contains('is-on')"))
 pg.evaluate("window.scrollTo(0,2500)"); pg.wait_for_timeout(500)
 check("[pasek] po przewinięciu pojawia się i prowadzi do #notify", pg.evaluate("document.querySelector('.mobile-cta-bar').classList.contains('is-on')") and pg.get_attribute(".mobile-cta-bar a", "href") == "#notify")
