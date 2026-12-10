@@ -26,7 +26,7 @@ def support():
 
 def privacy():
     inner = '''
-      <p><em>⟦Ostatnia aktualizacja: 7 grudnia 2026§Last updated: 7 December 2026⟧</em></p>
+      <p><em>⟦Ostatnia aktualizacja: 10 grudnia 2026§Last updated: 10 December 2026⟧</em></p>
       <h2>⟦Kto odpowiada§Who is responsible⟧</h2>
       <p>⟦Autor aplikacji i strony: Łukasz Pszenny, Bydgoszcz, <a href="mailto:@@MAIL@@">@@MAIL@@</a>.§Author of the app and site: Łukasz Pszenny, Bydgoszcz, Poland, <a href="mailto:@@MAIL@@">@@MAIL@@</a>.⟧</p>
       <h2>⟦Aplikacja Ice Swim§The Ice Swim app⟧</h2>
