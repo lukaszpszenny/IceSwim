@@ -1,12 +1,12 @@
 # Konfiguracja Ice Swim — co wymaga Twojej decyzji lub konta
 
 Wszystkie przełączniki są w **`assets/js/config.js`** (jeden obiekt `ICESWIM_CONFIG`). Zmieniasz wartość, odświeżasz stronę — HTML się nie zmienia.
-**Domyślnie wszystko jest wyłączone**: strona nie robi żadnych żądań poza własnym hostingiem (sprawdza to `tools/test_site.py`).
+Licznik GoatCounter (`iceswim`) jest włączony. Poza nim strona nie robi żądań poza własnym hostingiem (sprawdza to `tools/test_site.py`).
 
 | Klucz | Domyślnie | Co włącza | Czego potrzeba |
 |---|---|---|---|
 | `storeUrl` | `""` | Przyciski „Pobierz z Connect IQ Store” zamiast neutralnych plakietek „Szukaj Ice Swim w Connect IQ Store” (nagłówek, hero, kontakt, pasek na telefonie, poradniki, wsparcie). Na telefonie link idzie na `https://apps.garmin.com/apps/<UUID>` (bez prefiksu języka → otwiera się od razu w aplikacji Connect IQ Store, w języku użytkownika). Na komputerze: link z prefiksem `pl-PL`/`en-US`, kod QR „otwórz na telefonie”, przycisk „Kopiuj link”. | Prawdziwy adres aplikacji po publikacji: wklej cały adres ze sklepu albo samo `<UUID>`. |
-| `goatcounterCode` | `""` | Licznik GoatCounter (bez ciasteczek) + zdarzenia kliknięć `klik-…` (sklep, mail, kopiowanie, język, formularz, galeria, wideo…). Stopka sama zmienia zdanie o prywatności. | Konto na goatcounter.com z kodem, np. `iceswim` (**nie** `colddip`). |
+| `goatcounterCode` | `iceswim` | Licznik GoatCounter (bez ciasteczek) + zdarzenia kliknięć `klik-…` (sklep, mail, kopiowanie, język, formularz, galeria, wideo…). Wizyta idzie ze ścieżką strony (`/IceSwim/…`), więc w panelu widać ją osobno od stron Cold Dip. Stopka sama zmienia zdanie o prywatności. | Konto https://iceswim.goatcounter.com (kod `iceswim`, **nie** `colddip`). |
 | `notifyUrl`, `notifyKey` | `""` | Formularz „Napisz do mnie” zapisuje zgłoszenia w Supabase zamiast otwierać maila. | Własny projekt Supabase i tabela `iceswim_notify` (SQL: `docs/supabase-iceswim-notify.sql`); `notifyKey` to **publiczny** klucz publishable/anon (RLS = tylko INSERT). |
 | `showSupport`, `supportUrl` | `false`, `""` | Blok „Postaw kawę”. | Link do płatności (Buy Me a Coffee / PayPal) — czy w ogóle chcesz ten blok? |
 
